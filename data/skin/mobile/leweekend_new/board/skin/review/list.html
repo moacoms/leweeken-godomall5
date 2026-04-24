@@ -1,0 +1,143 @@
+{*** 목록 | board/skin/gallery/list.php ***}
+{?gd_get('mypageFl')=='y'}
+<style>
+.js_page_reload { font-size:0; line-height:0; }
+.js_page_reload:before { content:'나의 상품리뷰'; font-size:16px; }
+</style>
+{/}
+<!--{? req.writable == 'y'}-->
+<!-- 모아컴즈 : 20220525 : 작성 가능한 리뷰 -->
+<link rel="stylesheet" type="text/css" href="{=setBrowserCache('../../../css/mypage/mypage.css')}"/>
+<link rel="stylesheet" type="text/css" href="{=setBrowserCache('../../../css/moacoms/mc_review_writable.css')}"/>
+<script type="text/javascript" src="{=setBrowserCache('../../../js/moacoms/mc_review_writable.js')}"></script>
+<!--{/}-->
+<div class="list_gallery list_review">
+	<div id="boardlist" class="boardlist">
+		<form name="frmList" id="frmList" action="../board/list.php" method="get" style="display:none;">
+			<input type="hidden" name="bdId" value="{bdList.cfg.bdId}"/>
+			<input type="hidden" name="memNo" value="{req.memNo}"/>
+			<input type="hidden" name="noheader" value="{req.noheader}"/>
+            <!--{? req.writable == 'y'}-->
+            <input type="hidden" name="totalPage" value="{writable.totalPage}"/>
+            <!--{ : }-->
+            <input type="hidden" name="totalPage" value="{bdList.cnt.totalPage}"/>
+			<!--{ / }-->
+			<input type="hidden" name="mypageFl" value="{mypageFl}"/>
+			<div class="board_search">
+				<input type="hidden" name="searchField" value="subject_contents"/>
+				<div class="search_input"><input type="search" name="searchWord" value="{=req.searchWord}" placeholder="{=__('검색 단어를 입력해 주세요.')}"/></div>
+				<div class="search_btn"><button type="submit" class="board_search_btn">{=__('검 색')}</button></div>
+			</div>
+		</form>
+		<!--div class="title_area">
+			<h2>리뷰 작성하고 <b>최대 1만원 적립금</b> 받기!</h2>
+			<a href="#">자세한 내용 보기</a>
+		</div-->
+
+		<div class="review_tab">
+			<ul>
+				<li class="{? req.writable == 'y'}on{/}"><a href="../board/list.php?bdId=goodsreview&mypageFl=y&writable=y">작성 가능한 리뷰 ({writable.total})</a></li>
+				<li class="{? req.writable != 'y'}on{/}"><a href="../board/list.php?bdId=goodsreview&mypageFl=y">작성한 리뷰 ({bdList.cnt.total})</a></li>
+			</ul>
+		</div>
+
+		<!--{? req.writable == 'y'}-->
+		<!-- 모아컴즈 : 20220525 : 작성 가능한 리뷰 출력 -->
+		<div id="mypageOrderlist">
+			<!-- 주문상품 리스트 -->
+			{=includeFile('mypage/_order_goods_list.html')}
+			<!--// 주문상품 리스트 -->
+			<div id="orderlist_more"></div>
+            <div class="page_btn_box">
+                <button type="button" class="prev_btn" data-page="{req.page - 1}">{=__('이전')}</button>
+                <span class="page_number"><strong>{req.page}</strong> / {writable.totalPage}</span>
+                <button type="button" class="next_btn" data-page="{req.page + 1}">{=__('이후')}</button>
+            </div>
+		</div>
+<!--		<div class="btn more_btn_box">-->
+<!--			<button type="button" class="more_btn" data-page="1" data-mode="{mode}">{=__('더보기')}</button>-->
+<!--		</div>-->
+		<!-- // 모아컴즈 : 20220525 : 작성 가능한 리뷰 출력 -->
+		<!--{ : }-->
+		<div class="goods_area">
+			<!--{ ? bdList.list }-->
+			<ul class="goods_gallery_ul goods_gallery_num1">
+				<!--{ @ bdList.list }-->
+				<li>
+					<div class="goods_gallery_date"><span>{=gd_date_format('Y-m-d',.regDt)}</span><span>{=.orderNo}</span></div>
+					<div class="goods_gallery_goods">
+						<a href="javascript:gd_btn_view('{req.bdId}', {.sno}, '{.auth.view}','{.blockFl}')">
+							<img src="<!--{?.blockFl =='y'}-->{=c.PATH_MOBILE_SKIN}/img/etc/blockimg.png<!--{:}-->{.viewListImage}<!--{/}-->" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="goodsimg">
+							<b>{.brandNm}</b>
+							<span>{.goodsNm}</span>
+						</a>
+					</div>
+					<div class="goods_gallery_content">
+						<div class="goods_list_info"><!--{ ? .blockFl =='y'}-->차단 한 회원이 작성한 게시물입니다.<!--{ : }-->{.contents}<!--{ / }--></div>
+						{?.saveFileNm}<div class="goods_list_img">{@explode('^|^',.saveFileNm)}<div><img src="/data/board/{.bdUploadPath}{..value_}" alt="{=__('이미지')}"></div>{/}</div>{/}
+					</div>
+					<div class="goods_gallery_btn">
+						<a onclick="gd_btn_modify_write('{req.bdId}',{.sno},'{.auth.modify}')">수정</a>
+						<a onclick="gd_btn_delete('{req.bdId}',{.sno},'{.auth.delete}')">삭제</a>
+					</div>
+				</li>
+				<!--{ / }-->
+			</ul>
+			<div class="page_btn_box">
+				<button type="button" class="prev_btn" data-page="{req.page - 1}">{=__('이전')}</button>
+				<span class="page_number"><strong>{req.page}</strong> / {bdList.cnt.totalPage}</span>
+				<button type="button" class="next_btn" data-page="{req.page + 1}">{=__('이후')}</button>
+			</div>
+			<!--{ / }-->
+			<!--{ ? !bdList.list }-->
+			<div class="no_list">
+				{=__('게시글이 존재하지 않습니다.')}
+			</div>
+			<!--{ / }-->
+		</div>
+		<!--{ / }-->
+	</div>
+	<form id="frmWritePassword">
+		<div class="cite_layer dn js_list_password_layer">
+			<div class="wrap">
+				<h4>{=__('비밀번호 인증')}</h4>
+				<div>
+					<p>{=__('비밀번호를 입력해 주세요.')}</p>
+					<input type="password" name="writerPw" class="text"/>
+					<div class="btn_box"><a href="javascript:void(0)" class="layer_close_btn js_submit ly_pwok_btn">{=__('확인')}</a></div>
+				</div>
+				<button type="button" class="close" title="{=__('닫기')}">{=__('닫기')}</button>
+			</div>
+		</div>
+	</form>
+	<div id="layerDim" class="dn">&nbsp;</div>
+</div>
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_view.js" charset="utf-8"></script>
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+        $('.prev_btn').on('click', function() {
+            if ($(this).data('page') > 0) {
+                url = gd_replace_url_param(location.href, 'page', $('.prev_btn').data('page'));
+                location.href = url;
+            }
+        });
+
+        $('.next_btn').on('click', function() {
+            if ($(this).data('page') <= $('input[name="totalPage"]').val()) {
+                url = gd_replace_url_param(location.href, 'page', $('.next_btn').data('page'));
+                location.href = url;
+            }
+        });
+
+        $('.goods_gallery_img img.goodsimg').error(function () {
+            $(this).attr('src', 'img/etc/noimg.png');
+        })
+
+            .each(function () {
+                $(this).attr("src", $(this).attr("src"));
+            });
+    });
+    //-->
+</script>

@@ -1,0 +1,308 @@
+{*** 상품리스트 | goods/goods_list.php ***}
+{#header}
+<div class="goods_list">
+	<!--{ ? goodsCategoryListBn}-->
+	<div class="le_goods_list_swiper_bn">{=includeWidget('proc/_slider_banner.html', 'bannerCode', goodsCategoryListBn,'le_goods_list','y')}</div>
+	<!--{ / }-->
+	<!-- 설문조사 배너 -->{=pollViewBanner()}<!-- 설문조사 배너 -->
+	<!-- gd5 상단 하위 카테고리 -->
+	<!--{ ? themeInfo.cateHtml1Mobile }--><div>{=stripslashes(str_replace('&nbsp;', ' ', themeInfo.cateHtml1Mobile))}</div><!--{ / }-->
+
+	{*<!--{ ? themeInfo.recomDisplayMobileFl == 'y'  && widgetGoodsList}-->
+	<div class="goods_list_recom">
+		<!--{ ? themeInfo.cateHtml2Mobile }-->
+		<div class="user_tune">{=stripslashes(str_replace('&nbsp;', ' ', themeInfo.cateHtml2Mobile))}</div>
+		<!--{ / }-->
+
+		<h3>{=__('추천상품')}
+			<div class="more_btn_box">
+				<a class="recommend_more_btn" href="../goods/goods_recom.php?{cateType}Cd={=cateCd}">{=__('더보기')}</a>
+			</div>
+		</h3>
+		<!-- 추천상품 -->
+		<ul class="recommend_prd_list">
+			{=includeWidget('goods/_goods_display.html')}
+		</ul>
+		<!-- 추천상품 -->
+	</div>
+	<!--{ / }-->*}
+	<div id="goodslist" class="goods_list_content">
+		<!--{ ? themeInfo.cateHtml3Mobile }--><div>{=stripslashes(str_replace('&nbsp;', ' ', themeInfo.cateHtml3Mobile))}</div><!--{ / }-->
+		<div class="goods_top_box">
+			<div class="inner">
+				<div class="goods_arr_box">
+					<span class="tc">{=__('총')} <strong>{=number_format(gd_isset(page->recode['total']))}</strong> {=__('개')}</span>
+					<div class="goods_sort">
+						<div class="inp_sel">
+							<select name="goods_sort" onchange="gd_get_list(1,true);">
+								<option value="">{=__('상품정렬')}</option>
+								<option value="wishCnt">{=__('인기순')}</option>
+								<!--<option value="likeLatestDt">{=__('최신하트')}</option>-->
+								<option value="date">{=__('신상품순')}</option>
+								<option value="price_asc">{=__('낮은가격순')}</option>
+								<option value="price_dsc">{=__('높은가격순')}</option>
+							</select>
+						</div>
+						<ul class="goods_filter">
+							{?!gd_get('brandCd')}
+							<li><a data-target="brand"><img src="../img/icon_filter_brand.png" alt="브랜드 필터"/></a></li>
+							{/}
+							<li ><a data-target="detail"><img src="../img/icon_filter_detail.png" alt="상세 필터"/></a></li>
+						</ul>
+					</div>
+					<div class="goods_view_type">
+						<input type="hidden" name="displayType" value="{themeInfo.displayType}" />
+						<ul>
+							<li><button class="<!--{ ? themeInfo.displayType =='02' }-->on<!--{ / }-->" data-key="02" >list</button></li>
+							<li><button class="<!--{ ? themeInfo.displayType =='09' }-->on<!--{ / }-->" data-key="09">gallery_type1</button></li>
+							<li><button class="<!--{ ? themeInfo.displayType =='01' }-->on<!--{ / }-->" data-key="01">gallery_type2</button></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="goods_list_box">
+			<!--{ ? themeInfo.recomDisplayMobileFl == 'y'  && widgetGoodsList}-->
+			<ul class="recommend_prd_list">{=includeWidget('goods/_goods_display.html')}</ul>
+			<!--{ / }-->
+			<ul class="goods_product_list">{ # goodsTemplate }</ul>
+			<div class="btn_box">
+				<button type="button" class="more_btn" data-page="2" >{=__('더보기')}</button>
+			</div>
+			<div class="loading_img"></div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+	<!--
+	<!--{ ? cateType == 'cate' }-->
+	var keyValue = 'C{gGlobal.locale}{cateCd}';
+	<!--{ : }-->
+	var keyValue = 'B{gGlobal.locale}{brandCd}';
+	<!--{ / }-->
+
+	var key = {
+		html: 'html' + keyValue,
+		page: 'page' + keyValue,
+		viewType: 'viewType' + keyValue,
+		sortType: 'sortType' + keyValue,
+		endFlag: 'endflag' + keyValue,
+	};
+
+	var gdStorage = gd_load_session(key.html);
+	var gdPage = gd_load_session(key.page);
+	var gdViewType = gd_load_session(key.viewType);
+	var gdSortType = gd_load_session(key.sortType);
+	var endFlag = gd_load_session(key.endFlag);
+
+	var btn_more_flag = false;
+	var goods_list_cnt = $('.goods_search .goods_list_box .goods_list_info').length;
+
+	$(document).ready(function(){
+		//console.log(gdStorage);
+		if (gdStorage) {
+			$(".goods_product_list").html(gdStorage);
+			$('.btn_box button').data('page',parseInt(gdPage)+1);
+			$('.goods_view_type ul li button [data-key!="' + gdViewType + '"]').removeClass('on');
+			$('.goods_view_type ul li button [data-key="' + gdViewType + '"]').addClass('on');
+			$('input[name="displayType"]').val(gdViewType);
+			$('select[name="goods_sort"]>option[value="' + gdSortType + '"]').prop('selected', true);
+		}
+		$('.btn_box button.more_btn').on('click', function(e){
+			gd_get_list($(this).data('page'),false);
+		});
+
+		$('.goods_view_type ul li').on('click', function(e){
+			$(".goods_view_type ul li button").removeClass('on');
+			$('input[name="displayType"]').val($(this).find('button').data('key'));
+			$(this).find('button').addClass('on');
+			gd_get_list('1',true);
+		});
+
+		$(document).on('click','.btn_alert_login',function (e){
+			alert("{=__('로그인하셔야 본 서비스를 이용하실 수 있습니다.')}");
+			document.location.href = "../member/login.php";
+			return false;
+		});
+
+		$('body').on('click', '.js_option_layer', function(e){
+			var params = {
+				type : $(this).data('type'),
+				sno: $(this).data('sno'),
+				goodsNo: $(this).data('goodsno')
+			};
+
+			$('#popupOption').modal({
+				remote: '../goods/layer_option.php',
+				cache: false,
+				params: params,
+				type : 'POST',
+				show: true
+			});
+		});
+		$('.goods_list_navi > .navi_box > li:last-child').click(function(){
+			if($('.goods_list_navi').hasClass('opened')){
+				$('.goods_list_navi').removeClass('opened');
+				$('.goods_list_navi > .navi_category').slideUp('fast');
+			} else {
+				$('.goods_list_navi').addClass('opened');
+				$('.goods_list_navi > .navi_category').slideDown('fast');
+			}
+		});
+
+		var goods_list_total_cnt = 0;
+		if ($('.goods_list .goods_list_content .goods_top_box .goods_arr_box .tc strong').length>0){
+			goods_list_total_cnt = Number($('.goods_list .goods_list_content .goods_top_box .goods_arr_box .tc strong').text().replace(',', ''))
+		}
+
+
+      if (goods_list_total_cnt < {themeInfo.lineCnt * themeInfo.rowCnt}) {
+        $('.btn_box button').hide();
+      }
+
+
+		// $(window).scroll(function (e) {
+		// 	var scroll_y = $(window).scrollTop();
+		// 	if($('.goods_list .btn_box').offset().top < scroll_y+$(window).height() && !btn_more_flag){
+		// 		if (goods_list_total_cnt > goods_list_cnt){
+		// 			btn_more_flag = true;
+		// 			gd_get_list($('.btn_box button.more_btn').data('page'),false);
+		// 		}
+		// 	}
+        //
+		// 	if($('.goods_list .goods_list_content .goods_top_box').offset().top < scroll_y+50){
+		// 		$('.goods_list .goods_list_content .goods_top_box .inner').addClass('top_fixed');
+		// 		$('.goods_list .goods_list_content .goods_top_box .inner').css('top',$('#header_wrap header .header_box .head_2').height());
+        //
+		// 		if ($('body').hasClass('scroll_up')){
+		// 			$('.goods_top_box .inner.top_fixed').css('top',$('#header_wrap header').height()+'px');
+		// 		}
+		// 	} else {
+		// 		$('.goods_list .goods_list_content .goods_top_box .inner').removeClass('top_fixed');
+		// 	}
+		// }).scroll();
+
+	});
+
+	function before_more_btn() {
+        $('.goods_product_list').on('click', function(){return false;})
+        $('.btn_box button').hide();
+        $('.loading_img').append('<img src="../img/icon/icon_loading.gif" alt="{=__(\'로딩 중\')}">');
+	}
+
+	function after_more_btn() {
+        $('.goods_product_list').off('click');
+        $('.btn_box button').show();
+        $('.loading_img img').remove();
+	}
+
+	var endflag = false;
+	function gd_get_list(page, reloadFl){
+		var displayType = $('input[name="displayType"]').val();
+		var sort =  $('select[name="goods_sort"]').val();
+		console.log(sort);
+		// 모아컴즈 HD : 20220701 : 검색기능 추가
+		var brand= [];
+		var barndFl = 0; // 체크유무값
+		$("input[name='brand[]']:checked").each(function(i){
+			brand.push($(this).val());
+			barndFl +=1;
+		});
+		var goodsFilterPrice = [];
+		var goodsFilterPriceFl = 0; // 체크유무값
+		$("input[name='goodsFilterPrice[]']:checked").each(function(i){
+			goodsFilterPrice.push($(this).val());
+			goodsFilterPriceFl +=1;
+		});
+		$.ajax({
+			method		: 'GET',
+			url			: './goods_list.php',
+			data		: {
+			    'mode' : 'data',
+				'cateCd' : '{cateCd}',
+				'brandCd' : '{brandCd}',
+				'cateType' : '{cateType}',
+				'displayType' : displayType,
+				'brand' : brand,
+				'goodsFilterPrice' : goodsFilterPrice,
+				'page' : page,
+				'sort' : sort
+			},
+			beforeSend	: function(){
+                before_more_btn();
+			},
+			success	: function(data){
+                after_more_btn();
+                if($(data).filter("li.no_bx").length) {
+                    if(page =='1' && endflag == false) {
+						$(".goods_product_list").append(data);
+						// 모아컴즈 HD : 20220607 : 검색이 있을 경우에는 저장안되게 처리
+						if(barndFl == 0 && goodsFilterPriceFl == 0){
+							gd_save_session(key.endFlag, true);
+							gd_save_session(key.html, $('.goods_product_list').html());
+						}
+                        endflag = true;
+                        if ($(data).find('.goods_list_info').length < {themeInfo.lineCnt * themeInfo.rowCnt}) {
+                            $('.more_btn').hide();
+                        }
+                    } else {
+                        //alert("{=__('더이상 상품이 없습니다')}");
+                        $('.more_btn').hide();
+                    }
+
+                } else {
+                    if(reloadFl === true) $(".goods_product_list").html(data);
+                    else  $(".goods_product_list").append(data);
+
+                    $('.btn_box button').data('page',parseInt(page)+1);
+					// 모아컴즈 HD : 20220607 : 검색이 있을 경우에는 저장안되게 처리
+					if(barndFl == 0 && goodsFilterPriceFl == 0){
+						gd_save_session(key.html, $('.goods_product_list').html());
+						gd_save_session(key.page, parseInt(page));
+					}
+
+                    if ($(data).find('.goods_list_info').length < {themeInfo.lineCnt * themeInfo.rowCnt}) {
+                        $('.more_btn').hide();
+                    }
+
+					btn_more_flag = false;
+					goods_list_cnt = $('.goods_search .goods_list_box .goods_list_info').length;
+                }
+				le_goods_img();
+			}
+		});
+		gd_save_session(key.sortType, sort);
+		gd_save_session(key.viewType, displayType);
+	}
+	// 모아컴즈 HD : 20220606 : 브랜드 자체 검색
+	$('#le_search_brand').keyup(function(event) {
+		var val = $(this).val().toLowerCase();
+		if (val == "") {
+			$('.barnd_search li').show();
+		} else {
+			console.log(val);
+			$('.barnd_search li').hide();
+			$(".barnd_search li:containsInput('"+val+"')").show();
+		}
+	});
+	// 모아컴즈 HD : 20220607 : 브랜드 검색 초기화
+	$('.filter_init').click(function(evnet){
+		$('#le_search_brand').val("");
+		$('.barnd_search li').show();
+		if($("input[name='brand[]']").length > 0) {
+			$("input[name='brand[]']").prop("checked", false);
+		}
+		if($("input[name='goodsFilterPrice[]']").length > 0) {
+			$("input[name='goodsFilterPrice[]']").prop("checked", false);
+		}
+	});
+	// 모아컴즈 HD : 20220607 : 브랜드 검색 하기
+	$('.filter_apply').click(function(evnet){
+		gd_get_list(1,true);
+		$('.btn_close').trigger("click");
+	});
+	//-->
+</script>
+
+{#footer}

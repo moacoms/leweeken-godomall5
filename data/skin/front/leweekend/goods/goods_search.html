@@ -1,0 +1,322 @@
+{*** 상품검색화면 | goods/goods_search.php ***}
+{ # header }
+<div class="content">
+    <div class="goods_search_cont">
+        <strong class="search_text_result">
+            <span>‘{=gd_htmlspecialchars_slashes(goodsData.listSearch['keyword'])}’</span>에 대한 {=__('검색결과')} <strong>{=number_format(gd_isset(page->recode['total']))}</strong>{=__('개')}
+            <!--{ ? paycosearchUse }-->
+            <span class="paycosearch-banner">
+            <img src="../img/etc/payco_search.png" alt="Powered by PAYCO Search" /></span>
+            <!--{ / }-->
+        </strong>
+        <div class="goods_search_box">
+            <form name="frmSearch" id="frmSearch" method="get">
+                <input type=hidden name=reSearchKeyword[] value="{=goodsData.listSearch['keyword']}"/>
+                <input type=hidden name=reSearchKey[] value="{=goodsData.listSearch['key']}"/>
+                <!--{ @ goodsData.listSearch['reSearchKeyword'] }-->
+                <input type=hidden name=reSearchKeyword[] value="{=.value_}"/>
+                <input type=hidden name=reSearchKey[] value="{=goodsData.listSearch['reSearchKey'][.key_]}"/>
+                <!--{ / }-->
+                <input type=hidden name=sort value="{sort}"/>
+                <input type=hidden name=pageNum value="{pageNum}"/>
+
+                <!--{ ?  in_array('keyword',goodsConfig.searchType) }-->
+                <div class="search_again_box">
+                    <div class="form_element">
+                        <input type="checkbox" id="rescan" class="checkbox" name="reSearch" value="y" <!--{ ?  goodsData.listSearch['reSearch'] =='y' }--> checked='checked' <!--{ / }-->/>
+                        <label for="rescan" class="check_s <!--{ ?  goodsData.listSearch['reSearch'] =='y' }-->on<!--{ / }-->">{=__('결과 내 재검색')}</label>
+                    </div>
+                    <!--{ ? paycosearchUse == false }-->
+                    <select name="key" class="chosen-select">
+                        <!--{ @ goodsData.listSearch['combineSearch'] }-->
+                        <option value="{=.key_}"<!--{ ? .key_ == goodsData.listSearch['key'] }-->selected="selected"
+                        <!--{ / }-->>{=.value_}
+                        </option>
+                        <!--{ / }-->
+                    </select>
+                    <!--{ / }-->
+                    <div class="keyword-div">
+                        <input type="text" name="keyword" class="keyword_input" autocomplete="off"/>
+                    	<button type="submit" class="btn_goods_search"><em>{=__('검색')}</em></button>
+                    </div>
+                </div>
+                <!--{ : }-->
+                <input type="hidden" name="key" value="all" />
+                <input type="hidden" name="keyword" value="{=goodsData.listSearch['keyword']}" />
+                <!--{ / }-->
+                <!-- //search_again_box -->
+
+                <!--{ ? hitKeywordConfig.keyword }-->
+                <div class="search_hot_list">
+                    <strong class="search_hot_tit">{=__('인기검색어')}</strong>
+                    <ul>
+                        <!--{ @ hitKeywordConfig.keyword }-->
+                        <li><a href="./goods_search.php?keyword={=urlencode(.value_)}"><span>{=.value_}</span></a></li>
+                        <!--{ / }-->
+                    </ul>
+                </div>
+                <!--{ / }-->
+                <!-- //search_hot_list -->
+                <div id="detailSearch" class="dn"></div>
+            </form>
+        </div>
+        <!-- //goods_search_box -->
+
+        <div class="le_prd_filter">				
+				<div class="custom">
+					<ul>
+						<li>
+							<span>{=__('브랜드')}</span>
+							<div class="filter_layer">
+								<h5>{=__('브랜드 필터')}</h5>
+								<div class="searchForm">
+									<input type="search" name="keyword" class="js_auto_focus" id="le_search_brand" placeholder="브랜드 검색" autocomplete="off">
+									<button type="submit" class="search_btn"><img src="../img/icon_top_search.png" alt="검색"></button>
+								</div>
+								<ul class="barnd_search">
+									<!--{ @ search.brandSearchList }-->
+									<!--{ ?  .brandNm && .brandCnt }-->
+									<li class="inp_chk">
+										<input type="checkbox" id="brand_{.brandCd}" name="brand[]" value="{.brandCd}" <!--{ ?  is_array(search.brand) && in_array(.brandCd,search.brand) }--> checked='checked'   <!--{ / }-->  <!--{ ?  .disabledFl }--> disabled='disabled'<!--{ / }-->>
+										<label for="brand_{.brandCd}" class="<!--{ ?  is_array(search.brand) && in_array(.brandCd,search.brand) }--> on <!--{ / }-->">{.brandNm}<span>({.brandCnt})</span></label>
+									</li>
+									<!--{ / }-->
+									<!--{ / }-->
+								</ul>
+
+							</div>
+						</li>
+						{*<li>
+							<span>{=__('혜택')}</span>
+							<div class="filter_layer">
+								<h5>{=__('상품정보/혜택')}</h5>
+								<ul>
+									<li class="inp_chk">
+										<input type="checkbox" name="goods_filter_info1" value="y" id="goods_filter_info1">
+										<label for="goods_filter_info1">무료배송</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goods_filter_info2" value="y" id="goods_filter_info2">
+										<label for="goods_filter_info2">국내배송</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goods_filter_info3" value="y" id="goods_filter_info3">
+										<label for="goods_filter_info3">해외배송</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goods_filter_info4" value="y" id="goods_filter_info4">
+										<label for="goods_filter_info4">쿠폰있는 상품</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goods_filter_info5" value="y" id="goods_filter_info5">
+										<label for="goods_filter_info5">세일 상품</label>
+									</li>
+								</ul>
+							</div>
+						</li>*}
+						<li>
+							<span>{=__('가격')}</span>
+							<div class="filter_layer">
+								<h5>{=__('가격대')}</h5>
+								<ul>
+									<li class="inp_chk">
+										<input type="checkbox" name="goodsFilterPrice[]" value="10" id="goods_filter_price1">
+										<label for="goods_filter_price1">10만원 이하</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goodsFilterPrice[]" value="30" id="goods_filter_price2">
+										<label for="goods_filter_price2">10만원 ~ 30만원</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goodsFilterPrice[]" value="50" id="goods_filter_price3">
+										<label for="goods_filter_price3">30만원 ~ 50만원</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goodsFilterPrice[]" value="100" id="goods_filter_price4">
+										<label for="goods_filter_price4">50만원 ~ 100만원</label>
+									</li>
+									<li class="inp_chk">
+										<input type="checkbox" name="goodsFilterPrice[]" value="and" id="goods_filter_price5">
+										<label for="goods_filter_price5">100만원 이상</label>
+									</li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<div class="goods_pick_list">		
+					<div class="pick_list_box">
+						<ul class="pick_list dn">
+							<!--<li>
+								<input type="radio" id="sort1" class="radio" name="sort" value=""/>
+								<label for="sort1">{=__('추천순')}</label>
+							</li>-->
+							<li>
+								<input type="radio" id="sort2" class="radio" name="sort" value="wishCnt"/>
+								<label for="sort2">{=__('인기순')}</label>
+							</li>
+							<li>
+								<input type="radio" id="sort3" class="radio" name="sort" value="price_asc"/>
+								<label for="sort3">{=__('낮은가격순')}</label>
+							</li>
+							<li>
+								<input type="radio" id="sort4" class="radio" name="sort" value="price_dsc"/>
+								<label for="sort4">{=__('높은가격순')}</label>
+							</li>
+							<li>
+								<input type="radio" id="sort5" class="radio" name="sort" value="review"/>
+								<label for="sort5">{=__('상품평순')}</label>
+							</li>
+							<li>
+								<input type="radio" id="sort6" class="radio" name="sort" value="date"/>
+								<label for="sort6">{=__('등록일순')}</label>
+							</li>
+						</ul>
+						<div class="choice_num_view">
+							<select class="chosen-select" name="pageNum">
+								<!--{ @ goodsData.multiple }-->
+								<option value="{=.value_}"  <!--{ ? pageNum == .value_ }-->selected='selected'<!--{ / }-->>{=.value_}{=__('개씩')}</option>
+							<!--{ / }-->
+							</select>
+						</div>
+						<!-- //choice_num_view -->
+						<div class="choice_num_view" id="le_prd_sort_box">
+							<select class="chosen-select" id="le_prd_sort">
+								<!--<option value="" &lt;!&ndash;{ ? gd_get('sort') == "" }&ndash;&gt;selected='selected'&lt;!&ndash;{ / }&ndash;&gt;>{=__('추천순')}</option>-->
+								<option value="sellcnt" <!--{ ? gd_get('sort') == "wishCnt" }-->selected='selected'<!--{ / }-->>{=__('인기순')}</option>
+								<option value="price_asc" <!--{ ? gd_get('sort') == "price_asc" }-->selected='selected'<!--{ / }-->>{=__('낮은가격순')}</option>
+								<option value="price_dsc" <!--{ ? gd_get('sort') == "price_dsc" }-->selected='selected'<!--{ / }-->>{=__('높은가격순')}</option>
+								<option value="review" <!--{ ? gd_get('sort') == "review" }-->selected='selected'<!--{ / }-->>{=__('상품평순')}</option>
+								<option value="date" <!--{ ? gd_get('sort') == "date" }-->selected='selected'<!--{ / }-->>{=__('등록일순')}</option>
+							</select>
+						</div>
+					</div>
+					<!-- //pick_list_box -->
+				</div>
+        <!-- //goods_pick_list -->
+			</div>
+
+        <div class="goods_list">
+            <!-- //goods_list_tit -->
+            <div class="goods_list_cont">
+                { # goodsTemplate }
+            </div>
+            <!-- //goods_list_cont -->
+        </div>
+        <!-- //goods_list -->
+
+        <div class="pagination">
+            {page->getPage()}
+        </div>
+        <!-- //pagination -->
+    </div>
+    <!-- //goods_search_cont -->
+</div>
+<!-- //content -->
+
+{=fbSearchScript}
+<script type="text/javascript">
+    $(document).ready(function () {
+        var quickBrandFl = false;
+
+        $('select[name=pageNum]').change(function() {
+            quickBrandFl = true;
+            $('form[name=frmSearch] input[name="pageNum"]').val($(this).val());
+            $('form[name=frmSearch]').submit();
+        });
+
+        $('input[name=sort]').click(function() {
+            quickBrandFl = true;
+            $('form[name=frmSearch] input[name="sort"]').val($(this).val());
+            $('form[name=frmSearch]').submit();
+        });
+
+        $('input[name="sort"][value="{sort}"]').prop("checked","checked")
+        $('input[name="sort"][value="{sort}"]').next().addClass('on');
+
+
+
+        $('input[name=reSearch]').click(function() {
+            if($(this).is(":checked") == true)
+            {
+                $('form[name=frmSearch] input[name="keyword"]').val('');
+            }
+
+        });
+
+        $('#btnSearchSubmit').click(function() {
+            $("#frmSearch").submit();
+        });
+
+
+        $("#frmSearch").validate({
+            submitHandler: function (form) {
+                if ($('#frmSearch input[name="reSearch"]').prop('checked') === true) quickBrandFl = true;
+
+                var $orginal = $('#frmSearchDetail');
+
+                if($orginal.length)
+                {
+                    var $cloned = $orginal.clone();
+                    var $originalSelects = $orginal.find('select');
+                    $cloned.find('select').each(function(index, item) {
+                        $(item).val( $originalSelects.eq(index).val() );
+
+                    });
+
+                    var $originalTextareas = $orginal.find('textarea');
+                    $cloned.find('textarea').each(function(index, item) {
+                        $(item).val($originalTextareas.eq(index).val());
+                    });
+
+                    if (quickBrandFl == false) {
+                        $cloned.find('input[type="hidden"]').remove();
+                    }
+
+                    $cloned.appendTo('#detailSearch');
+                }
+
+                form.submit();
+            }
+        });
+		le_prd_filter();
+    });
+	
+	function le_prd_filter(){			
+		$('#le_prd_sort').change(function() {
+			//var sort_index = $('#le_prd_sort option:selected').index()+1;
+			//console.log(sort_index);
+			//$('.goods_pick_list .pick_list_box .pick_list li:nth-child('+sort_index+') label').trigger('click');			
+			
+            quickBrandFl = true;
+            $('form[name=frmSearch] input[name="sort"]').val($(this).val());
+            $('form[name=frmSearch]').submit();
+		});
+		// 모아컴즈 HD : 20220610 : 브랜드 필터
+		$("input[name='brand[]'],input[name='goodsFilterPrice[]']").change(function() {
+			$('form[name=frmList]').get(0).submit();
+		});
+
+		$('.le_prd_filter .custom > ul > li > span').click(function(){
+			if($(this).parent().hasClass('show')){
+				$(this).parent().removeClass('show');
+			} else {
+				$('.le_prd_filter .custom > ul > li').removeClass('show');
+				$(this).parent().addClass('show');
+			}
+		});
+	}
+
+	// 모아컴즈 HD : 20220606 : 브랜드 자체 검색
+	$('#le_search_brand').keyup(function(event) {
+		var val = $(this).val().toLowerCase();
+		if (val == "") {
+			$('.barnd_search li').show();
+		} else {
+			console.log(val);
+			$('.barnd_search li').hide();
+			$(".barnd_search li:containsInput('"+val+"')").show();
+		}
+	});
+</script>
+{ # footer }

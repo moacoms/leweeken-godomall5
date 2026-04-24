@@ -1,0 +1,68 @@
+{*** 하단 레이아웃 | main/index.php ***}
+	<!--{ ? tpls.footer_inc }-->
+	{ # footer_inc // 하단디자인 }
+	<!--{ / }-->
+	</div>
+	<!-- //st-container -->
+</div>
+<!-- //wrap -->
+
+<!-- //개발용 코드 st-pusher,st-container,st-content,st-content-inner -->
+<!-- 절대! 지우지마세요 : Start -->
+<iframe name="ifrmProcess" frameborder="0" src='/blank.php' style="display:none<!--{ ? !isProduction }-->block<!--{ / }-->" width="100%" height="<!--{ ? !isProduction }-->50<!--{ / }-->0" bgcolor="#000"></iframe>
+<!-- 절대! 지우지마세요 : End -->
+<div id="background"></div>
+
+<div id="addWishLayer" class="add_wish_layer dn">
+	<div class="wrap">
+		<div>
+			<p><strong>{=__('상품이 찜 리스트에 담겼습니다.')}</strong><br />{=__('바로 확인하시겠습니까?')}</p>
+		</div>
+		<div class="btn_box">
+			<button class="btn layer_wishaddcancel btn_close">{=__('취소')}</button>
+			<button class="btn layer_wishaddconfirm btn_wish">{=__('확인')}</button>
+		</div>
+	</div>
+</div>
+
+<div id="optionViewLayer" class="layer_wrap dn"></div>
+<form id="frmWishTemplateView" method="post">
+    <input type="hidden" name="mode" value="wishIn"/>
+    <input type="hidden" name="cartMode" value=""/>
+    <input type="hidden" name="optionFl" value=""/>
+</form>
+
+<script type="text/javascript" src="{=setBrowserCache('../js/plugins/jquery.hashchange.min.js')}"></script>
+<script type="text/javascript" src="{=setBrowserCache('../js/lib/storage.js')}"></script>
+<script type="text/javascript" src="{=setBrowserCache('../js/lib/network.js')}" charset="euc-kr"></script>
+<!--<script type="text/javascript" src="{=setBrowserCache('../js/plugins/sidebarEffects.js')}"></script>-->
+<script type="text/javascript" src="{=setBrowserCache('../js/plugins/modalEffects.js')}"></script>
+<!--<script type="text/javascript" src="{=setBrowserCache('../js/plugins/idangerous.swiper.js')}"></script>-->
+<!--<script type="text/javascript" src="{=setBrowserCache('../js/plugins/jquery.touchSwipe.js')}"></script>-->
+<!--<script type="text/javascript" src="{=setBrowserCache('../js/plugins/numeral.js')}"></script>-->
+
+<!--{ ? is_array(gd_isset(headerScript)) }-->
+<!-- Add script : start -->
+<!--{ @ headerScript }-->
+<script type="text/javascript" src="{.value_}"></script>
+<!--{ / }-->
+<!-- Add script : end -->
+<!--{ / }-->
+
+<!--{ ? is_array(gd_isset(footerScript)) }-->
+<!-- Add footer script : start -->
+<!--{ @ footerScript }-->
+<script type="text/javascript" src="{.value_}"></script>
+<!--{ / }-->
+<!-- Add footer script : end -->
+<!--{ / }-->
+
+<!-- 회원가입 유도 푸시 -->
+{=plusShop('proc/_simple_join_push.html')}
+<!-- //회원가입 유도 푸시 -->
+
+{=pgScript}
+<!-- 외부 스크립트 -->
+{=customFooter}
+</body>
+</html>

@@ -1,0 +1,274 @@
+{*** 나의 좋아요 | mypage/wish_list.php ***}
+{#header}
+<link type="text/css" rel="stylesheet" href="../css/goods/goods.css">
+<div class="wish_list">
+	<div class="like_tab">
+		<ul>
+			<li class="on"><a href="../mypage/wish_list.php">상품 ({=dataWishGoodsCnt()})</a></li>
+			<li><a href="../main/html.php?htmid=add/like_magazine.html">매거진 (0)</a></li>
+			<li><a href="#">셀렉테리어 (1)</a></li>
+			{*<li><a href="#">My Custom #1 (0)</a></li>
+			<li><a href="#">My Custom #2 (0)</a></li>*}
+		</ul>
+	</div>
+	<!--{ ? wishInfo }-->
+	<form id="frmWish" name="frmWish" method="post" target="ifrmProcess">
+		<div class="wish_content_box">
+			<input type="hidden"  name="mode" value=""/>
+			<input type="hidden"  name="isCart" value="false"/>
+			<input type="hidden"  name="sno[]" value="" />
+			<!-- [D] 스크롤 시 해당영역이 최상단에 위치할시 클래스 fixed 추가해주세요. -->
+			{*<div class="allchk">
+				<div class="inp_chk">
+					<input type="checkbox" id="buyall" class="sp gd_checkbox_all"  data-target-name="sno[]" data-target-form="#frmWish" />
+					<label for="buyall">{=__('전체선택')}</label>
+				</div>
+			</div>*}
+			<ul class="goods_product_list">
+				<!--{ @ wishInfo }-->
+				<!--{ @ .value_ }-->
+				<!--{ @ ..value_ }-->
+				<li class="goods_prd_item11">
+					{*<div class="chk_box">
+						<span class="inp_chk">
+							<input id="js_wish_{...sno}" type="checkbox" value="{...sno}" name="sno[]" data-goodsno="{...goodsNo}" data-sno="{...sno}" data-order-possible="{...orderPossible}"/>
+							<label for="js_wish_{...sno}">{=__('상품선택')}</label>
+						</span>
+					</div>*}
+					<div class="goods_prd_item11_box">
+						<div class="goods_prd_img">
+							<div class="img_box">
+								<a href="../goods/goods_view.php?goodsNo={...goodsNo}">
+									<div class="img">{...goodsImage}<img src="../img/goods_img.jpg" alt="{...goodsNm}" class="size"/></div>
+									<!--{ ? ...timeSaleFl }-->
+									<span class="timesale_img"><img src="../../img/icon/icon_timesale.png" alt="{=__('타임세일')}">{=__('타임세일')}</span>
+									<!--{ / }-->
+								</a>
+								<!--<div class="btn_wish_box">
+									<input type="button" value="{=__('찜하기')}" class="related_wish_btn"/>
+								</div>-->
+							</div>
+						</div>
+						<div class="goods_prd_content">
+							<div class="goods_list_info">
+								<a href="../goods/goods_view.php?goodsNo={...goodsNo}">
+									<ul class="goods_info_list">
+										<li class="brand_name">{...brandNm}</li>
+										<li class="prd_name">{...goodsNm}</li>
+										<li class="fixed_price">
+											{=gd_global_currency_symbol()}{=gd_global_money_format(...price['fixedPrice'])}{=gd_global_currency_string()}
+											<span class='add_currency'>{=gd_global_add_currency_display(...price['fixedPrice'])}</span>
+										</li>
+										<li class="le_price_box">
+											<ul>
+												<li class="percent">{=gd_number_figure(((...price['fixedPrice']-...price['goodsPrice'])/...price['fixedPrice']*100),0.1,'round')}</li>
+												<li class="price">
+													<span><!--{ ? gd_isset(...goodsPriceString) }-->{...goodsPriceString}<!--{ : }-->{=gd_global_currency_symbol()}{=gd_global_money_format(...price['goodsPrice'])}{=gd_global_currency_string()}<!--{ / }--></span>
+												</li>
+											</ul>
+										<li>
+									</ul>
+								<ul class="le_goods_btn_buy">
+									<li><button class="js_like_cart btn_open_layer" data-mode="cartIn" data-goods-no="{...goodsNo}" data-sno="{...sno}" data-order-possible="{...orderPossible}" >장바구니</button></li>
+									<li><button class="js_like_delete" data-goods-no="{...goodsNo}" data-sno="{...sno}" data-order-possible="{...orderPossible}">삭제</button></li>
+								</ul>
+								</a>
+							</div>
+						</div>
+					</div>
+
+				</li>
+				<!--{ / }-->
+				<!--{ / }-->
+				<!--{ / }-->
+			</ul>
+		</div>
+		<div class="btn_wish_bx">
+			{*<ul class="btn_bx">
+				<li><button type="button" class="select_prd_del_btn">{=__('선택 상품 삭제')}</button></li>
+				<li><button type="button" class="wish_cart_add_btn">{=__('장바구니 담기')}</button></li>
+			</ul>*}
+		</div>
+	</form>
+	<!--{ : }-->
+	<div class="no_bx">
+		<p><strong>{=__('상품이 없습니다.')}</strong></p>
+	</div>
+	<!--{ / }-->
+</div>
+
+{=fbWishListScript}
+<script type="text/javascript">
+    // DOM 로드
+    $(document).ready(function () {
+
+        // 개별 삭제버튼 클릭
+        $('.wish_onedel_btn').on('click', function(){
+            $(':checkbox[name="sno[]"]').prop("checked",false);
+            $("#js_wish_"+$(this).data('sno')).prop("checked",true);
+            gd_submit_wish('delete');
+        });
+
+        // 삭제버튼 클릭
+        $('.select_prd_del_btn').on('click', function(){
+            gd_submit_wish('delete');
+        });
+
+        $('.wish_cart_add_btn').on('click', function(e){
+            gd_submit_wish('wishToCart');
+        });
+
+        $('.js_possible_list_toggle').bind('click',function (e) {
+            e.preventDefault();
+            if($(this).closest('.order_possible_list').find('ul').is(':visible')){
+                $(this).removeClass('active');
+            }
+            else {
+                $(this).addClass('active');
+            }
+
+            $(this).closest('.order_possible_list').find('ul').toggle();
+        })
+		// 모아컴즈 HD : 20220705 : 좋아요(찜하기) 장바구니
+        $('.js_like_cart').on('click', function(e){
+			console.log($(this).data('goodsno'));
+			var params = {
+				type : 'wish',
+				sno: $(this).data('sno'),
+				goodsNo: $(this).data('goods-no')
+			};
+
+			$('#popupOption').modal({
+				remote: '../goods/layer_option.php',
+				cache: true,
+				params: params,
+				type : 'POST',
+				show: true
+			});
+        });
+		// 모아컴즈 HD : 20220705 : 좋아요(찜하기) 삭제
+		$('.js_like_delete').on('click', function() {
+			var checkedGoods = $(this).data('goods-no');
+			var sno = $(this).data('sno');
+			var mode = 'delete';
+			console.log(sno);
+			$('#frmWish input[name="mode"]').val(mode);
+			$('#frmWish input[name="sno[]"]').val(sno);
+			var params = $("#frmWish").serialize();
+			$.ajax({
+				method : "POST",
+				cache  : false,
+				url    : "../mypage/wish_list_ps.php",
+				data   : params,
+				success: function (data) {
+
+					if (mode == 'delete') {
+						location.reload();
+					}
+
+				},
+				error  : function (data) {
+					alert(data.message);
+
+				}
+			});
+
+		});
+    });
+
+
+    function gd_submit_wish(mode) {
+
+        var checkedCnt = $('#frmWish  input:checkbox[name="sno[]"]:checked').length;
+        var orderImpossibleFl = false;
+
+        if(mode == 'delete') {
+            msg = "{=__('상품을 찜리스트에서 삭제하시겠습니까?')}";
+        } else {
+            msg = "{=__('상품을 장바구니로 저장하시겠습니까?')}";
+        }
+
+        $('#frmWish input[name="sno[]"]:checked').each(function() {
+            if ($(this).data('order-possible') == 'n') {
+                orderImpossibleFl = true;
+                return false;
+            }
+        });
+
+        if (checkedCnt == 0) {
+            alert("{=__('선택하신 상품이 없습니다.')}");
+            return false;
+        } else if (mode == 'wishToCart' && orderImpossibleFl) {
+            alert("{=__('선택하신 상품 중에 구매불가 상품이 있습니다.')}");
+            return false;
+        } else {
+            if (confirm("{=__('선택하신')}" + " " + msg) === true) {
+                $('#frmWish input[name="mode"]').val(mode);
+                var params = $("#frmWish").serialize();
+
+                $.ajax({
+                    method : "POST",
+                    cache  : false,
+                    url    : "../mypage/wish_list_ps.php",
+                    data   : params,
+                    success: function (data) {
+
+                        if (mode == 'delete') {
+                            location.reload();
+                        } else {
+                            <!--{ ? moveWishPageFl == 'n' }-->
+                            $('#frmWish input[name="mode"]').val('delete');
+                            var params = $("#frmWish").serialize();
+                            $.ajax({
+                                method: "POST",
+                                cache: false,
+                                url: "../mypage/wish_list_ps.php",
+                                data: params,
+                                success: function (data) {
+                                    location.href = "../order/cart.php";
+                                },
+                                error: function (data) {
+                                    alert(data.message);
+                                }
+                            });
+                            <!--{ : }-->
+                            location.href="../order/cart.php";
+                            <!--{ / }-->
+                        }
+
+                    },
+                    error  : function (data) {
+                        alert(data.message);
+
+                    }
+                });
+            }
+            return true;
+        }
+    }
+
+    function gd_option_view_result(params) {
+
+        params += "&mode=wishModify";
+
+        $.ajax({
+            method: "POST",
+            cache: false,
+            url: '../mypage/wish_list_ps.php',
+            data: params,
+            success: function (data) {
+                document.location.reload();
+            },
+            error: function (data) {
+                alert(data.message);
+
+            }
+        });
+
+    }
+
+</script>
+
+
+
+{#footer}

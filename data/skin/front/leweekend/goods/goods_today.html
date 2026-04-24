@@ -1,0 +1,175 @@
+{*** 최근 본 상품 | goods/goods_today.php ***}
+{ # header }
+<div class="content">
+	<div class="goods_today">
+		<div class="mypage_zone_tit">
+			<h3>{=__('최근 본 상품')}</h3>
+		</div>
+
+		<!--{ ? goodsList }-->
+		<form id="frmToday" name="frmToday" method="post" target="ifrmProcess">
+			<div id="goodsToday" class="today_content_box">
+				<input type="hidden"  name="mode" value=""/>
+
+				<!--<div class="like_choice">
+					<div class="form_element">
+						<input type="checkbox" id="checkAll" class="sp gd_checkbox_all"  data-target-name="sno[]" data-target-form="#frmToday" />
+						<label for="checkAll" class="check_20">{=__('전체선택')}</label>
+					</div>
+					<span class="line"></span>
+					<button type="button" class="select_prd_today_del_btn js_today_delete"><em>{=__('선택 상품 삭제')}</em></button>
+					<span class="line"></span>
+					<button type="button" class="today_cart_add_btn js_today_cart"><em>{=__('선택 상품 장바구니')}</em></button>
+
+					<font class="cnt"><b>{goodsCnt}</b>개의 상품</font>
+				</div>-->
+
+				<ul class="mypage_wish_table">
+				<!--{ @ goodsList }-->
+					<li>
+						<div class="pick_add_cont">
+							<!--<div class="chk_box">
+								<span class="form_element">
+									<input type="checkbox" id="toadyGoods{.value_['goodsNo']}"  name="sno[]"/>
+									<label for="toadyGoods{.value_['goodsNo']}" class="check_20"></label>
+								</span>
+							</div>-->
+							<span class="pick_add_img">
+								<!--<span class="pick_btn_wish"></span>-->
+								<div class="pick_btn">
+									<a href="#optionViewLayer" class="btn_add_cart_add btn_open_layer" data-mode="cartIn" data-goods-no="{.value_['goodsNo']}">{=__('장바구니')}</a>
+									<a href="#TodayDelete" class="js_today_delete" data-goods-no="{.value_['goodsNo']}">{=__('삭제')}</a>
+								</div>
+								<a href="../goods/goods_view.php?goodsNo={.value_['goodsNo']}">{.value_['goodsImage']}</a>
+							</span>
+							<div class="pick_add_info">
+								<div class="brand">{.value_['brandNm']}</div>
+								<div class="goods_nm"><a href="../goods/goods_view.php?goodsNo={.value_['goodsNo']}">{.value_['goodsNm']}</a></div>
+								<div class="price">
+									<strong>{=gd_global_currency_symbol()}{=gd_global_money_format(.value_['goodsPrice'])}{=gd_global_currency_string()}</strong>
+									<span>{=gd_global_currency_symbol()}{=gd_global_money_format(.value_['fixedPrice'])}{=gd_global_currency_string()}</span>
+									<b class="percent">{=gd_number_figure(((.value_['fixedPrice']-.value_['goodsPrice'])/.value_['fixedPrice']*100),0.1,'round')}</b>
+								</div>
+								{*<div class="icon"><span>무료배송</span><span>쿠폰</span></div>
+								<div class="add"><span class="wish">500+</span><span class="msg">83</span></div>*}
+							</div>
+						</div>
+					</li>
+				<!--{ / }-->
+				</ul>
+			</div>
+		</form>
+
+		<div class="pagination">
+			{page->getPage()}
+		</div>
+		<!--{ : }-->
+		<div class="no_bx">
+			<p><strong>{=__('최근 본 상품이 없습니다')}</strong></p>
+		</div>
+		<!--{ / }-->
+	</div>
+</div>
+<link type="text/css" rel="stylesheet" href="../css/mypage/mypage.css">
+
+<!-- option layer -->
+<div id="optionViewLayer" class="layer_wrap dn"></div>
+<!-- //option layer -->
+<div id="addCartLayer" class="layer_wrap dn">
+	<div class="box add_cart_layer" style="position: absolute; margin: 0px; top: 279.5px; left: 651px;">
+		<div class="view">
+			<h2>{=__('장바구니 담기')}</h2>
+			<div class="scroll_box">
+				<p class="success"><strong>{=__('상품이 장바구니에 담겼습니다.')}</strong><br>{=__('바로 확인하시겠습니까?')}</p>
+			</div>
+			<div class="btn_box">
+				<button class="btn_cancel"><span>{=__('취소')}</span></button>
+				<button class="btn_confirm btn_move_cart"><span>{=__('확인')}</span></button>
+			</div>
+			<!-- //btn_box -->
+			<button title="{=__('닫기')}" class="close layer_close" type="button">{=__('닫기')}</button>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+	$(document).ready(function() {
+
+		// 모아컴즈 HD : 20220705 : 장바구니 레이어
+		$('.pick_add_img').on('click', '.btn_add_cart_add', function () {
+			if ($(this).data('mode') == 'cartIn') {
+				var params = {
+					page: 'goods',
+					type: 'goods',
+					goodsNo: $(this).data('goods-no'),
+					mainSno: '1',
+				};
+
+				$.ajax({
+					method: "POST",
+					cache: false,
+					url: "../goods/layer_option.php",
+					data: params,
+					success: function (data) {
+						//console.log(data);
+						$('#optionViewLayer').empty().append(data);
+						$('#optionViewLayer').find('>div').center();
+					},
+					error: function (data) {
+						alert(data.message);
+					}
+				});
+			}
+		});
+
+		// 삭제버튼 클릭
+		$('.js_today_delete').on('click', function() {
+			gd_goods_today_delete($(this).data('goods-no'));
+		});
+		$('.btn_move_cart').click(function() {
+			location.href = '../order/cart.php';
+		});
+	});
+	// 선택된 최근 본 상품 삭제
+	function gd_goods_today_delete(goodsNo) {
+
+		$('#goodsToday input[name="mode"]').val('delete_today_goods');
+
+		$.ajax({
+			method : "POST",
+			cache  : false,
+			url    : "../goods/goods_ps.php",
+			data   : {'mode' : $('#goodsToday input[name="mode"]').val(), 'goodsNo' : goodsNo},
+			success: function () {
+				location.reload(true);
+			},
+			error  : function () {
+				console.log('삭제하기 실패 하였습니다.');
+			}
+		});
+	}
+	function gd_goods_option_view_result(params) {
+		params += "&mode=cartIn";
+		$.ajax({
+			method: "POST",
+			cache: false,
+			url: "../order/cart_ps.php",
+			data: params,
+			success: function (data) {
+				<!--{ ? cartInfo.moveCartPageFl == 'y' || (cartInfo.moveCartPageFl == 'n' && cartInfo.moveCartPageDeviceFl == 'mobile') }-->
+				gd_close_layer();
+				location.href="../order/cart.php";
+				<!--{ : }-->
+				$("#optionViewLayer").addClass('dn');
+				$("#addCartLayer").removeClass('dn');
+				$('#layerDim').removeClass('dn');
+				$("#addCartLayer").find('> div').center();
+				<!--{ / }-->
+			},
+			error: function (data) {
+				alert(data.message);
+			}
+		});
+	}
+</script>
+{#footer}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init)",
+      "Bash(gh repo create leweeken-godomall5 --private --description \"르위켄 고도몰5 쇼핑몰 프로젝트\" --source=. --remote=origin --push)",
+      "Bash(git add .)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

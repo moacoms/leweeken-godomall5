@@ -1,0 +1,33 @@
+{*** 상세 | board/view.php ***}
+<div class="list_event">
+	<div id="boardlist" class="boardlist">
+		<div class="goods_area">
+			<div>
+				<div class="event_select">
+					<div class="inp_sel">
+						<select>
+							<!--{ @getArticles( 'event' , 1000 , 25 ) }-->
+							<option {?gd_get('sno')==.sno}selected{/} value="{.sno}">{.subject}({?.eventEnd<date('Y.m.d H:m')}종료{:}{=substr(.eventStart,2,8)} ~ {=substr(.eventEnd,2,8)}{/})</option>
+							<!--{ / }-->
+						</select>
+					</div>
+				</div>
+				<ul class="notice_list">
+					<li>
+						<div class="event_select_cont">{=bdView.data.workedContents}{*bdView.data.contents*}</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+		$(".event_select select").change(function(){
+			location.href='../board/view.php?bdId=event&sno='+$(this).val();
+		});
+    });
+    //-->
+</script>

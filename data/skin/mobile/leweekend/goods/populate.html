@@ -1,0 +1,151 @@
+{*** 인기상품 | goods/populate.php ***}
+{#header}
+<div class="goods_list">
+	<div class="populate goods_list_content">
+		<div class="goods_top_box">
+			<div class="inner">
+				<div class="goods_arr_box">
+					{*<span class="tc">{=__('총')} <strong>{=number_format(gd_isset(total))}</strong> {=__('개')}</span>*}
+					<div class="goods_sort">
+						{*<div class="inp_sel">
+							<select name="goods_sort" onchange="gd_get_list(1,true);">
+								<option value="">{=__('상품정렬')}</option>
+								<option value="wishCnt">{=__('인기순')}</option>
+								<!--<option value="likeLatestDt">{=__('최신하트')}</option>-->
+								<option value="date">{=__('신상품순')}</option>
+								<option value="price_asc">{=__('낮은가격순')}</option>
+								<option value="price_dsc">{=__('높은가격순')}</option>
+							</select>
+						</div>*}
+						<ul class="goods_filter">
+							<li><a data-target="brand"><img src="../img/icon_filter_brand.png" alt="브랜드 필터"/></a></li>
+							<li ><a data-target="detail"><img src="../img/icon_filter_detail.png" alt="상세 필터"/></a></li>
+						</ul>
+					</div>
+					<div class="goods_view_type">
+						<input type="hidden" name="displayType" value="{themeInfo.displayType}" />
+						<ul>
+							<li><button class="<!--{ ? themeInfo.displayType =='02' }-->on<!--{ / }-->" data-key="02" >list</button></li>
+							<li><button class="<!--{ ? themeInfo.displayType =='09' }-->on<!--{ / }-->" data-key="09">gallery_type1</button></li>
+							<li><button class="<!--{ ? themeInfo.displayType =='01' }-->on<!--{ / }-->" data-key="01">gallery_type2</button></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="goods_list_box">
+			<ul class="goods_product_list">
+				 { # goodsTemplate }
+			</ul>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+        $('.goods-view-type div').on('click', function(e){
+            $(".goods-view-type div").removeClass('view-on');
+            $('input[name="displayType"]').val($(this).data('key'));
+            $(this).addClass('view-on');
+        });		
+		
+		$('.goods_list_navi > .navi_box > li:last-child').click(function(){
+			if($('.goods_list_navi').hasClass('opened')){
+				$('.goods_list_navi').removeClass('opened');
+				$('.goods_list_navi > .navi_category').slideUp('fast'); 
+			} else {
+				$('.goods_list_navi').addClass('opened');
+				$('.goods_list_navi > .navi_category').slideDown('fast');
+			}
+		});
+		
+		$(window).scroll(function (e) {
+			var scroll_y = $(window).scrollTop();			
+			if($('.goods_list .goods_list_content .goods_top_box').offset().top < scroll_y+50){
+				$('.goods_list .goods_list_content .goods_top_box .inner').addClass('top_fixed');
+				$('.goods_list .goods_list_content .goods_top_box .inner').css('top',$('#header_wrap header .header_box .head_2').height());
+
+				if ($('body').hasClass('scroll_up')){
+					$('.goods_top_box .inner.top_fixed').css('top',$('#header_wrap header').height()+'px');
+				}
+			} else {
+				$('.goods_list .goods_list_content .goods_top_box .inner').removeClass('top_fixed');
+			}			
+		}).scroll();
+
+	});
+
+	function before_more_btn() {
+        $('.goods_product_list').on('click', function(){return false;})
+        $('.btn_box button').hide();
+        $('.loading_img').append('<img src="../img/icon/icon_loading.gif" alt="{=__(\'로딩 중\')}">');
+	}
+
+	function after_more_btn() {
+        $('.goods_product_list').off('click');
+        $('.btn_box button').show();
+        $('.loading_img img').remove();
+	}
+
+	var endflag = false;
+	function gd_get_list(page, reloadFl){
+		var displayType = $('input[name="displayType"]').val();
+		var sort =  $('select[name="goods_sort"]').val();
+
+		$.ajax({
+			method		: 'GET',
+			url			: './goods_list.php',
+			data		: {
+			    'mode' : 'data',
+				'cateCd' : '{cateCd}',
+				'brandCd' : '{brandCd}',
+				'cateType' : '{cateType}',
+				'displayType' : displayType,
+				'page' : page,
+				'sort' : sort
+			},
+			beforeSend	: function(){
+                before_more_btn();
+			},
+			success	: function(data){
+                after_more_btn();
+
+                if($(data).filter("li.no_bx").length) {
+                    if(page =='1' && endflag == false) {
+                        $(".goods_product_list").append(data);
+                        gd_save_session(key.endFlag, true);
+                        gd_save_session(key.html, $('.goods_product_list').html());
+                        endflag = true;
+                        if ($(data).find('.goods_list_info').length < {themeInfo.lineCnt * themeInfo.rowCnt}) {
+                            $('.more_btn').hide();
+                        }
+                    } else {
+                        //alert("{=__('더이상 상품이 없습니다')}");
+                        $('.more_btn').hide();
+                    }
+
+                } else {
+                    if(reloadFl === true) $(".goods_product_list").html(data);
+                    else  $(".goods_product_list").append(data);
+
+                    $('.btn_box button').data('page',parseInt(page)+1);
+                    gd_save_session(key.html, $('.goods_product_list').html());
+                    gd_save_session(key.page, parseInt(page));
+                    if ($(data).find('.goods_list_info').length < {themeInfo.lineCnt * themeInfo.rowCnt}) {
+                        $('.more_btn').hide();
+                    }
+
+					btn_more_flag = false;
+					goods_list_cnt = $('.goods_search .goods_list_box .goods_list_info').length;
+                }
+				le_goods_img();
+			}
+		});
+		gd_save_session(key.sortType, sort);
+		gd_save_session(key.viewType, displayType);
+	}
+	
+    //-->
+</script>
+
+{#footer}

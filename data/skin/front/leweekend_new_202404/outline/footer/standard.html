@@ -1,0 +1,81 @@
+{*** 하단 기본타입 | main/index.php ***}
+<div id="le_btn_top"><img src="../../img/btn_top.png" alt="맨위로"/></div>
+<div id="footer">
+    <div class="foot_list">
+		<div class="foot_container">
+			<ul class="foot_menu">
+				<li><a href="../service/company.php">{=__('회사소개')}</a></li>
+				<!--li><a href="../main/html.php?htmid=service/bt_menu1.html">{=__('인재채용')}</a></li-->
+				<li><a href="../service/agreement.php">{=__('이용약관')}</a></li>
+				<li><a href="../service/private.php">{=__('개인정보처리방침')}</a></li>
+				<li><a href="../service/notice.php">{=__('공지사항')}</a></li>
+				<li><a target="_blank" href="mailto:admin@leweekend.co.kr?subject=입점/제휴문의">{=__('입점/제휴 문의')}</a></li>
+				<li><a href="../main/html.php?htmid=service/bt_menu3.html">{=__('업체견적 문의 (sale@leweekend.co.kr)')}</a></li>
+				<!--li><a href="../main/html.php?htmid=service/bt_menu4.html">{=__('제휴/광고 문의')}</a></li-->
+			</ul>
+			<ul class="foot_sns">
+				<!--{ @dataBanner('2843078584') }--><li>{.tag}</li><!--{ / }-->
+			</ul>
+		</div>
+    </div>
+    <!-- //foot_list -->
+    <div class="foot_cont">
+		<div class="foot_container">
+			<div class="foot_cs">
+				<strong>02-541-7421~2</strong><a href="../service/index.php">고객센터</a>
+				<p>{=nl2br(gMall.centerHours)}</p>
+					<dl>
+						(업체견적) sale@leweekend.co.kr (입점/제휴) admin@leweekend.co.kr (세금계산서) tax@leweekend.co.kr
+					</dl>				
+			</div>
+			<div class="foot_info">
+				<div class="foot_info_list">
+					<dl>
+						<dt>{=__('상호명')} :</dt>
+						<dd>{=gMall.companyNm}</dd>
+						<dt>{=__('대표자')} :</dt>
+						<dd>{=gMall.ceoNm}</dd>
+						<dt>{=__('사업장소재지')} :</dt>
+						<dd>{=gMall.address} {=gMall.addressSub}</dd>
+					</dl>
+					<dl>
+						<dt>{=__('사업자등록번호')} :</dt>
+						<dd>{=gMall.businessNo}</dd>
+						<dt>{=__('통신판매업신고번호')} :</dt>
+						<dd>{=gMall.onlineOrderSerial} <a href="#" class="btn_licensee_info" onclick="gd_popup_bizInfo('{=str_replace('-', '', gMall.businessNo)}'); return false;">[{=__('정보확인')}]</a></dd>						
+						<dt>{=__('개인정보관리자')} :</dt>
+						<dd>{=gMall.privateNm}</dd>
+						<dd>{=__('호스팅제공 : 엔에이치엔커머스(주)')}</dd>
+					</dl>
+				</div>
+				<p class="copyright">
+					르위켄은 통신판매중개자이며, 해당 상품의 정보 및 거래 등에 대하여 책임을 지지 않습니다.<br>
+					단, 포지티브라이프컴퍼니㈜가 판매자로 등록, 판매한 상품의 경우는 판매자로서 책임을 부담합니다.<br>
+					Copyright ⓒ www.leweekend.co.kr. All right reserved
+				</p>
+			</div>
+		</div>
+    </div>
+    <!-- //foot_cont -->
+    <div class="foot_certify">
+		<div class="foot_container">
+			<!--{? gFairTrade['logoFl'] == 'default'}-->
+			<span><a href="https://www.ftc.go.kr/www/cop/bbs/selectBoardList.do?key=201&bbsId=BBSMSTR_000000002320&bbsTyCode=BBST01" target="_blank"><img alt="{=__('공정거래위원회')}" src="../../img/certify/logo_kftc.png"></a></span>
+			<!--{: gFairTrade['logoFl'] == 'upload'}-->
+			<span><img alt="{=__('공정거래위원회')}" src="{=gFairTrade['uploadLogoPath']}"></span>
+			<!--{/}-->
+			<span>{=displaySSLSeal}</span>
+			<span>{=dataEggBanner()}</span>
+			<span>{=dataReceiptBanner}</span>
+		</div>
+    </div>
+    <!-- //foot_certify -->
+    <!--{ ? isMobileDevice == true }-->
+    <div class="foot_mobile">
+        <p class="btn_center_box">
+            <a href="{=currentPageMobileUri}"><img src="../../img/etc/btn_go_mobile.png" alt="{=__('모바일 화면으로 보기')}"></a>
+        </p>
+    </div>
+    <!--{ / }-->
+</div>
+<!-- //footer -->

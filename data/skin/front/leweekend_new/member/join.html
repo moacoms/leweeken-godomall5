@@ -1,0 +1,296 @@
+{*** 회원가입 > 정보입력 | member/join.php ***}
+{ # header }
+<div class="content_box">
+	<div class="join_base_wrap">
+		<div class="member_tit">
+			<h2>{=__('회원가입')}</h2>
+			<div class="le_member_steps">
+				<ul>
+					<li>01. 가입방식선택</li>
+					<li>02. 약관동의</li>
+					<li class="now">03. 정보입력</li>
+					<li>04. 가입완료</li>
+				</ul>
+			</div>
+		</div>
+		<!-- //member_tit -->
+		<div class="member_cont">
+			<form id="formJoin" name="formJoin" action="{joinActionUrl}" method="post">
+				<input type="hidden" name="rncheck" value="{data.rncheck}"/>
+				<input type="hidden" name="dupeinfo" value="{data.dupeinfo}"/>
+				<input type="hidden" name="pakey" value="{data.pakey}"/>
+				<input type="hidden" name="foreigner" value="{data.foreigner}"/>
+				<input type="hidden" name="adultFl" value="{data.adultFl}"/>
+				<input type="hidden" name="mode" value="join"/>
+				<!--{?joinField.businessinfo.use == 'y'}-->
+				<div class="join_type_box">
+					<h3>회원종류</h3>
+					<div class="type_select_sec">
+						<div class="form_element">
+							<ul>
+								<li>
+									<input type="radio" id="memberFlDefault" name="memberFl" class="ignore" value="personal" checked="checked"/>
+									<label for="memberFlDefault" class="choice_s on" >{=__('개인회원')}</label>
+								</li>
+								<li>
+									<input type="radio" id="memberFlBusiness" name="memberFl" class="ignore" value="business"/>
+									<label for="memberFlBusiness" class="choice_s" >{=__('사업자회원')}</label>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<!-- //type_select_sec -->
+				</div>
+				<!-- //join_type_box -->
+				<!--{/}-->
+
+				<!-- 회원가입/정보 기본정보 -->{=includeWidget('member/_join_view.html')}<!-- 회원가입/정보 기본정보 -->
+				<!-- 회원가입/정보 사업자정보 -->{=includeWidget('member/_join_view_business.html')}<!-- 회원가입/정보 사업자정보 -->
+				<!-- 회원가입/정보 부가정보 -->{=includeWidget('member/_join_view_other.html')}<!-- 회원가입/정보 부가정보 -->
+
+{*
+				<div class="le_join_agreement">
+					<h3>{=__('약관동의')}</h3>
+					<div class="all_chk form_element">
+						<span class="inp_chk">
+							<input type="checkbox" id="allAgree"/>
+							<label for="allAgree" class="check_s">{=__('약관 전체 동의')}</label>
+						</span>						
+						<p class="allAgree_info">※ 전체동의는 필수 및 선택정보에 대한 동의도 포함되어 있으며, 선택항목에 대한 동의를 거부하시는 경우에도 서비스 이용이 가능합니다.</p>
+					</div>
+					<div class="privacy_big_box">
+						<div class="privacy_box">
+							<dl>
+								<dt class="form_element">
+									<span class="inp_chk">
+										<input type="checkbox" class="require" id="termsAgree1" name="agreementInfoFl" value="n"/>
+										<label for="termsAgree1" class="check_s">{=__('사이트 이용약관에 동의합니다.')}<span>({=__('필수')})</span></label>
+									</span>
+								</dt>
+								<dd><button type="button">{=__('전체보기')}</button></dd>
+							</dl>
+							<div class="privacy_content">
+								<div>
+									<p>
+									제 1조 (목적)
+이 약관은 포지티브라이프컴퍼니㈜ 회사(전자거래 사업자)가 운영하는 르위켄 사이버 몰 (이하 “몰 “이라 한다)에서 제공하는 인터넷 관련 서비스(이하 "서비스"라 한다)를 이용함에 있어 사이버몰과 이용자의 권
+리·의무 및 책임사항을 규정함을 목적으로 합니다. ※ 「PC통신등을 이용하는 전자거래에 대해서도 그 성질에 반하지 않는 한 이 약관을 준용합니다」 제2조(정의) ① "몰"이란 포지티브라이프컴퍼니(주) 회사가 
+재화 또는 용역을 이용자에게 제공하기 위하여
+제 1조 (목적)
+이 약관은 포지티브라이프컴퍼니㈜ 회사(전자거래 사업자)가 운영하는 르위켄 사이버 몰 (이하 “몰 “이라 한다)에서 제공하는 인터넷 관련 서비스(이하 "서비스"라 한다)를 이용함에 있어 사이버몰과 이용자의 권
+리·의무 및 책임사항을 규정함을 목적으로 합니다. ※ 「PC통신등을 이용하는 전자거래에 대해서도 그 성질에 반하지 않는 한 이 약관을 준용합니다」 제2조(정의) ① "몰"이란 포지티브라이프컴퍼니(주) 회사가 
+재화 또는 용역을 이용자에게 제공하기 위하여	</p>
+								</div>
+							</div>
+						</div>
+						<div class="privacy_box">
+							<dl>
+								<dt class="form_element">
+									<span class="inp_chk">
+										<input type="checkbox" class="require" id="termsAgree2" name="privateApprovalFl" value="n"/>
+										<label for="termsAgree2" class="check_s">{=__('개인정보 수집 및 이용에 동의합니다.')}<span>({=__('필수')})</span></label>
+									</span>
+								</dt>
+								<dd><button type="button">{=__('전체보기')}</button></dd>
+							</dl>
+							<div class="privacy_content">
+								<div> </div>
+							</div>
+						</div>
+						<div class="privacy_box">
+							<dl>
+								<dt class="form_element">
+									<span class="inp_chk">
+										 <input type="checkbox" id="termsAgree5" name="privateOfferFl" value="n"/>
+										<label for="termsAgree5" class="check_s">{=__('개인정보 제3자 제공에 동의합니다.')}<span>({=__('필수')})</span></label>
+									</span>
+								</dt>
+								<dd><button type="button">{=__('전체보기')}</button></dd>
+							</dl>
+							<div class="privacy_content">
+								<div> </div>
+							</div>
+						</div>
+						<div class="privacy_box form_element" id="termsAgreeDiv">
+							<span class="inp_chk">
+								<input type="checkbox" id="termsAgree" name="under14ConsentFl" value="n"/>
+								<label for="termsAgree" class="check_s">{=__('만 14세 이상입니다.')}<span>({=__('필수')})</span></label>
+							</span>
+						</div>
+					</div>
+				</div>
+*}
+
+				<div class="btn_center_box">
+					{*<button type="button" id="btnCancel" class="btn_member_cancel">{=__('취소')}</button>*}
+					<button type="button" class="btn_comfirm js_btn_join" value="{=__('회원가입')}">{=__('약관동의 및 회원가입')}</button>
+				</div>
+				<!-- //btn_center_box -->
+			</form>
+		</div>
+		<!-- //member_cont -->
+	</div>
+	<!-- //join_base_wrap -->
+</div>
+<!-- //content_box -->
+<script type="text/javascript">
+	var paycoProfile = {paycoProfile};
+    var naverProfile = {naverProfile};
+	var thirdPartyProfile = {thirdPartyProfile};
+	var kakaoProfile = {kakaoProfile};
+	var appleProfile = {appleProfile};
+
+	$(document).ready(function () {
+		var $formJoin = $('#formJoin');
+
+		$(':text:first', $formJoin).focus();
+
+		$('#btnCancel', $formJoin).click(function (e) {
+			e.preventDefault();
+			top.location.href = '/';
+		});
+
+		if ($('.js_datepicker').length) {
+			$('.js_datepicker').datetimepicker({
+				locale: '{=gGlobal.locale}',
+				format: 'YYYY-MM-DD',
+				dayViewHeaderFormat: 'YYYY MM',
+				viewMode: 'days',
+				ignoreReadonly: true,
+				debug: false,
+				keepOpen: false
+			});
+		}
+
+		$('#btnPostcode').click(function (e) {
+			e.preventDefault();
+			$('#address-error, #addressSub-error').remove();
+			$(':text[name=address], :text[name=addressSub]').removeClass('text_warning');
+			gd_postcode_search('zonecode', 'address', 'zipcode');
+		});
+
+		$('#btnCompanyPostcode').click(function (e) {
+			e.preventDefault();
+			$('#comAddress-error, #comAddressSub-error').remove();
+			$(':text[name=comAddress], :text[name=comAddressSub]').removeClass('text_warning');
+			gd_postcode_search('comZonecode', 'comAddress', 'comZipcode');
+		});
+
+		<!--{?joinField.businessinfo.use == 'y'}-->
+		$(':radio[name="memberFl"]').change(function () {
+			var $businessinfo = $('.business_info_box');
+			if (this.value == 'business') {
+				$businessinfo.removeClass('dn');
+				$businessinfo.find('input, select').removeClass('ignore');
+			} else {
+				$businessinfo.addClass('dn');
+				$businessinfo.find('input, select').addClass('ignore');
+			}
+		});
+		$(':radio[name="memberFl"]:checked').trigger('change');
+		<!--{/}-->
+
+        <!--{? (joinField.marriFl.use == 'y' && joinField.marriDate.use == 'y') || joinField.birthDt.use == 'y' }-->
+        function sendDateData(year, month, type) {
+            var dayType = '';
+            var params = {
+                year: year,
+                month: month,
+            };
+            $.ajax('../share/date_select_json.php', {
+                data: params,
+                method: "POST",
+                success: function (data) {
+                    if (data !='' && data != null) {
+                        if (type == 'marry') {
+                            dayType = 'marriDay';
+                        }else {
+                            dayType = 'birthDay';
+                        }
+                        $('#'+dayType).empty();
+                        $('#'+dayType).append(data);
+                    }
+                }
+            });
+        }
+        <!--{/}-->
+
+		<!--{? joinField.marriFl.use == 'y' && joinField.marriDate.use == 'y'}-->
+        $(':radio[name="marriFl"]').change(function () {
+			var $marridateinfo = $('.js_marridateinfo');
+			if (this.value == 'y') {
+				$marridateinfo.removeClass('dn');
+            } else {
+				$marridateinfo.addClass('dn');
+                $('#marriYear option:eq(0)').prop('selected', true);
+                $('#marriMonth option:eq(0)').prop('selected', true);
+                $('#marriDay option:eq(0)').prop('selected', true);
+            }
+		});
+
+        $('#marriYear').change(function () {
+            var marriMonthVal = $('#marriMonth').val();
+            if (marriMonthVal != '') {
+                sendDateData($('#marriYear').val(), $('#marriMonth').val(), 'marry');
+            }
+        });
+
+        $('#marriMonth').change(function () {
+            var marriYearVal = $('#marriYear').val();
+            if (marriYearVal != '') {
+                sendDateData($('#marriYear').val(), $('#marriMonth').val(), 'marry');
+            }
+        });
+        <!--{/}-->
+
+        <!--{? joinField.birthDt.use == 'y'}-->
+        $('#birthYear').change(function () {
+            var birthMonthVal = $('#birthMonth').val();
+            if ( birthMonthVal != '') {
+                sendDateData($('#birthYear').val(), $('#birthMonth').val(), 'birth');
+            }
+        });
+        $('#birthMonth').change(function () {
+            var birthYearVal = $('#birthYear').val();
+            if ( birthYearVal != '') {
+                sendDateData($('#birthYear').val(), $('#birthMonth').val(), 'birth');
+            }
+        });
+        <!--{/}-->
+
+        gd_select_email_domain('email');
+
+		gd_member2.init($formJoin);
+
+		$('.js_btn_join').click({form: $formJoin}, gd_member2.save);
+
+		le_join();
+	});
+
+
+    /**
+     * 회원가입시 Exception 발생하는 경우 회원가입 버튼 복원
+     */
+    function callback_not_disabled()
+    {
+        $('.js_btn_join').prop("disabled", false);
+        $('.js_btn_join em').html("{=__('회원가입')}");
+    }
+
+	function le_join(){
+		$('.le_join_agreement .privacy_box dl dd button').click(function(){
+			$(this).parent().parent().parent().toggleClass('opened');
+		});
+
+		$("input[name='eventFl']:radio").change(function () {
+			if (this.value=='y'){
+				$('#maillingFl').prop('checked', true);
+				$('#cellPhone').prop('checked', true);
+			} else if (this.value=='n'){
+				$('#maillingFl').prop('checked', false);
+				$('#cellPhone').prop('checked', false);
+			}
+		});
+	}
+</script>
+{ # footer }

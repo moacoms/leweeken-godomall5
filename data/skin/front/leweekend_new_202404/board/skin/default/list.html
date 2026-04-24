@@ -1,0 +1,259 @@
+{*** 목록 | list.php ***}
+<!--{ ? bdList.cfg.bdHeader && !inList}-->
+<div class="addition_zone">
+    <p>{=bdList.cfg.bdHeader}</p>
+</div>
+<!--{/}-->
+<div class="board_zone_sec list_{=gd_get('bdId')}">
+    <!--{?!inList}-->
+    <div class="board_zone_tit">
+        <h2>{=__(bdList.cfg.bdNm)}</h2>
+    </div>
+    <!--{/}-->
+    <div class="board_zone_cont">
+        <div class="board_zone_list" align="{bdList.cfg.bdAlign}">
+            <table class="board_list_table" {bdList.cfg.bdWidthStyle}>
+                <colgroup>
+                    <col style="width:40px">
+                    <!--{ ? bdList.cfg.bdListImageFl == 'y'}-->
+                    <col>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <col style="width:10%">
+                    <!--{/}-->
+                    <col>
+                    <!--{ ? bdList.cfg.bdGoodsPtFl == 'y' }-->
+                    <col style="width:12%">
+                    <!--{/}-->
+                    <col style="width:100px">
+                    <col style="width:100px" class="td_writer">
+                    <!--{ ? bdList.cfg.bdRecommendFl == 'y'}-->
+                    <col style="width:6%">
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <col style="width:6%">
+                    <!--{/}-->
+                </colgroup>
+                <thead>
+                <tr>
+                    <th>{=__('번호')}</th>
+                    <!--{ ? bdList.cfg.bdListImageFl == 'y'}-->
+                    <th>{=__('이미지')}</th>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <th>{=__('말머리')}</th>
+                    <!--{/}-->
+                    <th>{=__('제목')}</th>
+                    <!--{ ? bdList.cfg.bdGoodsPtFl == 'y' }-->
+                    <th>{=__('별점')}</th>
+                    <!--{/}-->
+                    <th>{=__('날짜')}</th>
+                    <th class="td_writer">{=__('작성자')}</th>
+                    <!--{ ? bdList.cfg.bdRecommendFl == 'y'}-->
+                    <th>{=__('추천')}</th>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <th>{=__('조회')}</th>
+                    <!--{/}-->
+                </tr>
+                </thead>
+                <tbody>
+                <!--{ @ bdList.noticeList }-->
+                <tr {bdList.cfg.bdHeightStyle}>
+                    <td><img src="{bdList.cfg.iconImage.notice.url}" alt="{=__('공지')}"/></td>
+                    <!--{ ? bdList.cfg.bdListImageFl == 'y'}-->
+                    <td>
+                        <!--{ ? bdList.cfg.bdListNoticeImageDisplayPc == 'y'}-->
+                        <div class="board_img">
+                            <a href="javascript:gd_btn_view('{req.bdId}',{.sno} , '{.auth.view}')">
+                                <img src="{=gd_isset(.viewListImage, 'img/etc/noimg.png')}" width="{bdList.cfg.bdListImgWidth}" height="{bdList.cfg.bdListImgHeight}" class="js_image_load" alt="{.imageTitle}"/>
+                            </a>
+                        </div>
+                        <!--{/}-->
+                    </td>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <td> <!--{? .category }-->[{.category}]<!--{/}--> </td>
+                    <!--{/}-->
+                    <td class="board_tit">
+                        <a href="javascript:gd_btn_view('{req.bdId}',{.sno} ,'{.auth.view}')">
+                            <strong>{.subject}</strong>
+                            <!--{? bdList.cfg.bdMemoFl == 'y' && .memoCnt>0}-->
+                            <span>({.memoCnt})</span>
+                            <!--{/}-->
+                        </a>
+                    </td>
+                    <!--{ ? bdList.cfg.bdGoodsPtFl == 'y' }-->
+                    <td>
+                        <span class="rating_star">
+                            <span style="width:{.goodsPtPer}%;">{=__('별 다섯개중 다섯개')}</span>
+                        </span>
+                    </td>
+                    <!--{/}-->
+                    <td> {.regDate} </td>
+                    <td class="td_writer"> {.writer} </td>
+                    <!--{ ? bdList.cfg.bdRecommendFl == 'y'}-->
+                    <td> {.recommend} </td>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <td> {.hit} </td>
+                    <!--{/}-->
+                </tr>
+                <!--{/}-->
+
+                <!--{? bdList.list}-->
+                <!--{ @ bdList.list }-->
+                <tr data-sno="{.sno}" data-auth="{.auth.view}" {bdList.cfg.bdHeightStyle}>
+                    <td>
+                        {=.articleListNo}
+                    </td>
+                    <!--{ ? bdList.cfg.bdListImageFl == 'y'}-->
+                    <td>
+                        <div class="board_img">
+                            <a href="javascript:gd_btn_view('{req.bdId}',{.sno} , '{.auth.view}')">
+                                <img src="{=gd_isset(.viewListImage, 'img/etc/noimg.png')}" width="{bdList.cfg.bdListImgWidth}" height="{bdList.cfg.bdListImgHeight}" class="js_image_load" alt="{.imageTitle}"/>
+                            </a>
+                        </div>
+                    </td>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <td> <!--{? .category }-->[{.category}]<!--{/}--> </td>
+                    <!--{/}-->
+                    <td class="board_tit">
+                        {.gapReply}
+                        <!--{ ? .groupThread }--><img src="{bdList.cfg.iconImage.re.url}"alt="{=__('답변')}" style="padding:0 5px" /><!--{/}-->
+                        <a href="javascript:gd_btn_view('{req.bdId}',{.sno} ,'{.auth.view}')" >
+                            <!--{ ? .isSecret == 'y' }-->
+                            <img src="{bdList.cfg.iconImage.secret.url}" alt="{=__('비밀글')}" align=absmiddle>
+                            <!--{ / }-->
+                            <strong>{.subject}</strong>
+                            <!--{? bdList.cfg.bdMemoFl == 'y' && .memoCnt>0}-->
+                            <span>({.memoCnt})</span>
+                            <!--{/}-->
+                            <!--{ ? .isFile == 'y' }-->
+                            <img src="{bdList.cfg.iconImage.attach_file.url}" alt="{=__('파일첨부 있음')}"/>
+                            <!--{/}-->
+                            <!--{ ? .isImage == 'y' }-->
+                            <img src="{bdList.cfg.iconImage.attach_img.url}" alt="{=__('이미지첨부 있음')}"/>
+                            <!--{/}-->
+                            <!--{ ? .isNew == 'y' }-->
+                            <img src="{bdList.cfg.iconImage.new.url}" alt="{=__('신규 등록글')}"/>
+                            <!--{/}-->
+                            <!--{ ? .isHot == 'y' }-->
+                            <img src="{bdList.cfg.iconImage.hot.url}" alt="{=__('인기글')}"/>
+                            <!--{/}-->
+                        </a>
+                    </td>
+                    <!--{ ? bdList.cfg.bdGoodsPtFl == 'y' }-->
+                    <td>
+                        <span class="rating_star">
+                            <span style="width:{.goodsPtPer}%;">{=__('별 다섯개중 다섯개')}</span>
+                        </span>
+                    </td>
+                    <!--{/}-->
+                    <td> {.regDate} </td>
+                    <td class="td_writer"> {.writer} </td>
+                    <!--{ ? bdList.cfg.bdRecommendFl == 'y'}-->
+                    <td> {.recommend} </td>
+                    <!--{/}-->
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <td> {.hit} </td>
+                    <!--{/}-->
+                </tr>
+                <!--{/}-->
+                <!--{:}-->
+                <tr>
+                    <td colspan="9" align="center">
+                        {=__('게시글이 존재하지 않습니다.')}
+                    </td>
+                </tr>
+                <!--{/}-->
+
+                </tbody>
+            </table>
+
+
+            {bdList.pagination}
+
+            <!-- //pagination -->
+{?req.bdId !='notice'}
+            <div class="board_search_box">
+                <form name="frmList" id="frmList" action="list.php" method="get">
+                    <input type="hidden" name="bdId" value="{bdList.cfg.bdId}"/>
+                    <input type="hidden" name="memNo" value="{req.memNo}"/>
+                    <input type="hidden" name="noheader" value="{req.noheader}"/>
+
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    {=gd_select_box('category', 'category', bdList.cfg.arrCategory, null, gd_isset(req.category), __('선택'), 'style="width: 80px;"','chosen-select')}
+                    <!--{/}-->
+                    <select class="chosen-select" name="searchField">
+                        <option value="subject"
+                        <!--{ ? req.searchField == 'subject'}-->selected<!--{/}--> >{=__('제목')}</option>
+                        <option value="contents"
+                        <!--{ ? req.searchField == 'contents'}-->selected<!--{/}--> >{=__('내용')}</option>
+                        <option value="writerNm"
+                        <!--{ ? req.searchField == 'writerNm'}-->selected<!--{/}--> >{=__('작성자')}</option>
+                    </select>
+
+                    <input type="text" class="text" name="searchWord" value="{=req.searchWord}"/>
+                    <button class="btn_board_search"><em>{=__('검색')}</em></button>
+                </form>
+            </div>
+            <!-- //board_search_box -->
+{/}
+        </div>
+        <!-- //board_zone_list -->
+
+        <!--{? !inList && bdList.cfg.auth.write == 'y'}-->
+        <div class="btn_right_box">
+            <button type="button" class="btn_write" onclick="gd_btn_write('{req.bdId}')"><strong>{=__('글쓰기')}</strong></button>
+        </div>
+        <!--{/}-->
+
+    </div>
+    <!-- //board_zone_cont -->
+</div>
+<!-- //board_zone_sec -->
+<!--{?bdList.cfg.bdFooter && !inList}-->
+<div class="addition_zone">
+    <p>{=bdList.cfg.bdFooter}</p>
+</div>
+<!--{/}-->
+
+<form id="frmWritePassword">
+    <div id="lyPassword" class="dn layer_wrap password_layer" style="height: 226px">
+        <div class="layer_wrap_cont">
+            <div class="ly_tit">
+                <h4>{=__('비밀번호 인증')}</h4>
+            </div>
+            <div class="ly_cont">
+                <div class="scroll_box">
+                    <p>{=__('비밀번호를 입력해 주세요.')}</p>
+                    <input type="password" name="writerPw" class="text" />
+                </div>
+                <!-- // -->
+                <div class="btn_center_box">
+                    <button type="button" class="btn_ly_password js_submit"><strong>{=__('확인')}</strong></button>
+                </div>
+            </div>
+            <!-- //ly_cont -->
+            <a href="#close" class="ly_close layer_close"><img src="../../../img/common/layer/btn_layer_close.png" alt="{=__('닫기')}"></a>
+        </div>
+        <!-- //layer_wrap_cont -->
+    </div>
+    <!-- //layer_wrap -->
+</form>
+
+<div id="layerDim" class="dn">&nbsp;</div>
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script>
+    $(document).ready(function () {
+        $('img.js_image_load').error(function () {
+            $(this).css('background', 'url("img/etc/noimg.png") no-repeat center center');
+            $(this).attr('src', '../../../img/etc/blank.gif');
+        })
+            .each(function () {
+                $(this).attr("src", $(this).attr("src"));
+            })
+    });
+</script>

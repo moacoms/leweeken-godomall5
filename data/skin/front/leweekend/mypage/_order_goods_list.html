@@ -1,0 +1,634 @@
+{*** 마이페이지 주문상품리스트 | mypage/_order_goods_list.html ***}
+<!--{ ? (gCurrentPageName == 'mypage/index') }-->
+<div class="mypage_table_type main">
+    <table>
+        <colgroup>
+            <col style="width:160px">
+            <col style="width:160px">
+            <col> <!-- 상품 정보 -->
+            <col style="width:160px">
+            <col style="width:160px">
+        </colgroup>
+        <thead>
+        <tr>
+            <th>{=__('주문일')}</th>
+            <th>{=__('주문번호')}</th>
+            <th>{=__('주문내역')}</th>
+            <th>{=__('결제금액')}</th>
+            <th>{=__('주문상태')}</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <!--{ ? orderData }-->
+        <!--{ @ orderData }-->
+        <!--{ @ .goods }-->
+
+		<!--{ ? ..index_ == 0 }-->
+		<tr>
+			<td>{=gd_date_format('Y-m-d', .regDt)}</td>
+			<td><a href="../mypage/order_view.php?orderNo={.orderNo}" <!--{ ? mode !== 'list' }-->target="_blank"<!--{ / }-->>{.orderNo}</a></td>
+			<td class="td_left"><span>{..goodsNm}{?..size_>1}외 {.size_}건{/}</span></td>
+			<td>{=gd_global_order_currency_display(.settlePrice, .exchangeRate, .currencyPolicy)}</td>
+			<td>
+                <!--{ ? ..userHandleSno > 0 && ..handleSno == 0 }-->
+                <em>
+                    <!--{ ? ..userHandleFl == 'n' }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품거절')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불거절')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환거절')}
+                    <!--{ / }-->
+                    <!--{ : ..userHandleFl == 'y' }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품승인')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불승인')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환승인')}
+                    <!--{ / }-->
+                    <!--{ : }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품신청')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불신청')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환신청')}
+                    <!--{ / }-->
+                    <!--{ / }-->
+                </em>
+                <!--{ : }-->
+                <em>
+					<!--{ ? ..orderStatus == 'd2' }-->
+					{eachOrderStatus.d2.name}
+					<!--{ : ..orderStatus == 'b4' }-->
+					{eachOrderStatus.b4.name}
+					<!--{ : ..orderStatus == 'e5' }-->
+					{eachOrderStatus.e5.name}
+					<!--{ : ..orderStatus == 'r3' }-->
+					{eachOrderStatus.r3.name}
+					<!--{ : }-->
+					{..orderStatusStr}
+					<!--{ ?  ..naverpayStatus.code == 'DelayProductOrder'}-->
+					({=..naverpayStatus.notice})
+					<!--{ / }-->
+					<!--{ / }-->
+                </em>
+                <!--{ / }-->
+			</td>
+		</tr>
+		<!--{ / }-->
+
+        <!--{ / }-->
+        <!--{ / }-->
+        <!--{ : }-->
+        <tr>
+            <td colspan="5"><p class="no_data">{=__('조회내역이 없습니다.')}</p></td>
+        </tr>
+        <!--{ / }-->
+        </tbody>
+    </table>
+</div>
+<!--{ : }-->
+<div class="mypage_table_type orderlist">
+    <table>
+        <colgroup>
+            <!--{ ? mode === 'backRegist' || mode === 'refundRegist' || mode === 'exchangeRegist' }-->
+            <col style="width:5%">  <!-- 체크박스 -->
+            <!--{ / }-->
+            <col> <!-- 상품 정보 -->
+            <col style="width:128px">
+            <col style="width:128px">
+            <col style="width:128px">
+            <col style="width:128px">
+            <col style="width:128px">
+            <col style="width:128px">
+        </colgroup>
+        <thead>
+        <tr>
+            <!--{ ? mode === 'backRegist' || mode === 'refundRegist' || mode === 'exchangeRegist' }-->
+            <th class="td_chk">
+                <div class="form_element">
+                    <input type="checkbox" id="allCheck" class="gd_checkbox_all" data-target-id="goodsno_" data-target-form="#frmClaimRegist" />
+                    <label for="allCheck" class="check_s"></label>
+                </div>
+            </th>
+            <!--{ / }-->
+            <th>{=__('상품 정보')}</th>
+            <th>{=__('수량')}</th>
+            <th>{=__('가격')}</th>
+            <th>{=__('관부가세')}</th>
+            <th>{=__('배송비')}</th>
+            <th>{=__('주문상태')}</th>
+            <th><!--{ ? (gCurrentPageName == 'mypage/cancel_list') }-->{=__('진행상황')}<!--{ : }-->{=__('관리')}<!--{ / }--></th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <!--{ ? orderData }-->
+        <!--{ @ orderData }-->
+        <!--{ @ .goods }-->
+
+		<!--{ ? ..index_ == 0 }-->
+		<tr>
+			<td colspan="<!--{ ? mode === 'backRegist' || mode === 'refundRegist' || mode === 'exchangeRegist' }-->8<!--{ : }-->7<!--{ / }-->" class="bg">
+				<div class="order_left">
+					<span>주문일자</span><b>{=gd_date_format('Y/m/d', .regDt)}</b>
+					<span>주문번호</span><b><a href="../mypage/order_view.php?orderNo={.orderNo}" <!--{ ? mode !== 'list' }-->target="_blank"<!--{ / }-->>{.orderNo}</a></b>
+				</div>
+				<div class="order_right">
+					<span>총 결제금액</span><b>{=gd_global_order_currency_display(.settlePrice, .exchangeRate, .currencyPolicy)}</b>
+				</div>
+			</td>
+		</tr>
+		<!--{ / }-->
+
+        <tr class="{ ? .orderGoodsCnt > 0 && (..index_ + 1 != .orderGoodsCnt || empty(..addGoods) === false) }row_line{ / }" data-order-no="{.orderNo}" data-order-goodsno="{..sno}" data-order-status="{..orderStatus}" data-order-userhandlesno="{..userHandleSno}" >
+
+            <!--{ ? (mode === 'backRegist' && ..canBack == true) || (mode === 'refundRegist' && ..canRefund == true) || (mode === 'exchangeRegist' && ..canExchange == true) }-->
+            <!--{ ? ..userHandleSno > 0 || ..handleSno > 0 }-->
+            <td></td>
+            <!--{ : ..canBack == true || ..canRefund == true || ..canExchange == true }-->
+            <td class="td_chk">
+                <div class="form_element">
+                    <input type="checkbox" name="orderGoodsNo[]" value="{..sno}" id="goodsno_{..sno}" data-order-status="{..orderStatus}"/>
+                    <label for="goodsno_{..sno}" class="check_s"></label>
+                </div>
+            </td>
+            <!--{ / }-->
+            <!--{ : mode === 'backRegist' || mode === 'refundRegist' || mode === 'exchangeRegist' }-->
+            <td></td>
+            <!--{ / }-->
+
+            <td class="td_left">
+                <div class="pick_add_cont">
+                    <!--{ ? ..goodsType === 'addGoods' }-->
+                    <span class="pick_add_plus">{=__('추가')}</span>
+                    <span class="pick_add_img">
+                        {..goodsImage}
+                    </span>
+                    <!--{ : }-->
+                    <span class="pick_add_img">
+                        <a href="../goods/goods_view.php?goodsNo={..goodsNo}">{..goodsImage}</a>
+                    </span>
+                    <!--{ / }-->
+                    <div class="pick_add_info">
+                        <!--{ ? ..handleMode === 'z' }-->
+                        <div><span class="exchange_add_info">교환추가</span></div>
+                        <!--{ / }-->
+
+						<div class="brand">{..brandNm}</div>
+
+                        <!--{ ? ..goodsType === 'addGoods' }-->
+                        <a href="../goods/goods_view.php?goodsNo={..parentGoodsNo}">{..goodsNm}</a>
+                        <!--{ : }-->
+                        <a href="../goods/goods_view.php?goodsNo={..goodsNo}">{..goodsNm}</a>
+                        <!--{ / }-->
+
+                        <!--{ @ ..optionInfo }-->
+                        <span class="text_type_cont">
+                            {...value_.optionName} : {...value_.optionValue}
+                            <!--{ ? ...value_.optionRealPrice != 0 && optionPriceFl == 'y' }-->
+                            (<!--{ ? ...value_.optionRealPrice > 0 }-->+<!--{ / }-->{=gd_global_order_currency_display(...value_.optionRealPrice)})
+                            <!--{ / }-->
+                            <!--{ ? ...index_ == ...size_ - 1 }-->
+                                <!--{ ? empty(...value_.deliveryInfoStr) === false }--> [{...value_.deliveryInfoStr}]<!--{ / }-->
+                            <!--{ / }-->
+                        </span>
+                        <!--{ / }-->
+                        <!--{ ? ..optionTextInfo }-->
+                        <!--{ @ ..optionTextInfo }-->
+                        <span class="text_type_cont">
+                            {...value_.optionName} : {...value_.optionValue}
+                            <!--{ ? ...value_.optionTextPrice != 0 && optionPriceFl == 'y' }-->
+                            (<!--{ ? ...value_.optionTextPrice > 0 }-->+<!--{ / }-->{=gd_global_order_currency_display(...value_.optionTextPrice)})
+                            <!--{ / }-->
+                        </span>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                    </div>
+                </div>
+                <!-- //pick_add_info -->
+            </td>
+
+            <td>{..goodsCnt}</td>
+
+            <td><b>{=gd_global_order_currency_display(((..goodsPrice + ..optionPrice + ..optionTextPrice) * ..goodsCnt),.exchangeRate, .currencyPolicy)}</b></td>
+
+			<td><b>{=gd_global_order_currency_display(..goodsDutySum,.exchangeRate, .currencyPolicy)}</b></td>
+
+			<td><b>{=gd_global_order_currency_display(..deliveryPolicyCharge, .exchangeRate, .currencyPolicy)}</b></td>
+
+            <td>
+                <!--{ ? ..userHandleSno > 0 && ..handleSno == 0 }-->
+                <em>
+                    <!--{ ? ..userHandleFl == 'n' }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품거절')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불거절')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환거절')}
+                    <!--{ / }-->
+                    <!--{ : ..userHandleFl == 'y' }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품승인')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불승인')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환승인')}
+                    <!--{ / }-->
+                    <!--{ : }-->
+                    <!--{ ? ..userHandleMode == 'b' }-->
+                    {=__('반품신청')}
+                    <!--{ : ..userHandleMode == 'r' }-->
+                    {=__('환불신청')}
+                    <!--{ : ..userHandleMode == 'e' }-->
+                    {=__('교환신청')}
+                    <!--{ / }-->
+                    <!--{ / }-->
+                </em>
+                <!--{ : }-->
+                <em>
+                    <!--{ ? gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === false && (substr(..orderStatus, 0, 1) == 'c' || ..orderStatus == 'b4' || ..orderStatus == 'e5' || ..orderStatus == 'r3') && ..handleDetailReasonShowFl == 'y' }-->
+                    <a href="#lyReason" class="btn_open_layer">
+                        <!--{ / }-->
+
+                        <!--{ ? ..orderStatus == 'd2' }-->
+                        {eachOrderStatus.d2.name}
+                        <!--{ : ..orderStatus == 'b4' }-->
+                        {eachOrderStatus.b4.name}
+                        <!--{ : ..orderStatus == 'e5' }-->
+                        {eachOrderStatus.e5.name}
+                        <!--{ : ..orderStatus == 'r3' }-->
+                        {eachOrderStatus.r3.name}
+                        <!--{ : }-->
+                        {..orderStatusStr}
+                        <!--{ ?  ..naverpayStatus.code == 'DelayProductOrder'}-->
+                        ({=..naverpayStatus.notice})
+                        <!--{ / }-->
+                        <!--{ / }-->
+
+                        <!--{ ? gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === false && (substr(..orderStatus, 0, 1) == 'c' || ..orderStatus == 'b4' || ..orderStatus == 'e5' || ..orderStatus == 'r3') && ..handleDetailReasonShowFl == 'y' }-->
+                    </a>
+                    <!--{ / }-->
+                </em>
+                <!--{ / }-->
+            </td>
+
+            <td class="btn">
+				<!--{ ? (substr(..orderStatus, 0, 1) == 'd' || substr(..orderStatus, 0, 1) == 's' || substr(..orderStatus, 0, 1) == 'z') && ..invoiceNo }-->
+				<!--{ ? ..deliveryMethodFl == 'delivery' || ..deliveryMethodFl == 'packet' || !..deliveryMethodFl }-->
+				<div><a href="#" class="btn_gray_small js_btn_delivery_trace" data-invoice-company-sno="{..invoiceCompanySno}" data-invoice-no="{..invoiceNo}"><span>{=__('배송조회')}</span></a></div>
+				<!--{ : }-->
+				<div><a href="#deliveryMethodLayer" class="style-none btn_open_layer"><span>{..deliveryMethodFlText}</span></a></div>
+				<!--{ / }-->
+				<!--{ : }-->
+				{*<div>({=__(..deliveryMethodFlText)})</div>*}
+				<!--{ / }-->
+				<!--{ ? ..orderStatus == 'd1' }-->
+				<div><a href="#" class="btn_gray_small js_btn_order_delivery"><span>{=__('수취확인')}</span></a></div>
+				<!--{ / }-->
+
+				<!--{ ? .orderChannelFl != 'naverpay' }-->
+				<!--{ ? mode !== 'backRegist' && mode !== 'refundRegist' && mode !== 'exchangeRegist' && .orderSettleButton === true }-->
+				<div><a href="#orderSettleLayer" class="btn_gray_small btn_open_layer" data-order-no="{.orderNo}"><span>{=__('구매확정')}</span></a></div>
+				<!--{ / }-->
+				<!--{ ? substr(..orderStatus, 0, 1) == 'o'}-->
+				<div><a href="#" class="btn_gray_small js_btn_order_cancel"><span>{=__('주문취소')}</span></a></div>
+				<!--{ : }-->
+				<!--{ ? .canRefund == true && gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === true && userHandleFl === true }-->
+				<div><a href="../mypage/layer_order_refund_regist.php?mode=refundRegist&orderNo={.orderNo}" class="btn_gray_small"><span>{=__('환불신청')}</span></a></div>
+				<!--{ / }-->
+				<!--{ ? .canBack == true && gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === true && userHandleFl === true }-->
+				<div><a href="../mypage/layer_order_back_regist.php?mode=backRegist&orderNo={.orderNo}" class="btn_gray_small"><span>{=__('반품신청')}</span></a></div>
+				<!--{ / }-->
+				<!--{ ? .canExchange == true && gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === true && userHandleFl === true }-->
+				<div><a href="../mypage/layer_order_exchange_regist.php?mode=exchangeRegist&orderNo={.orderNo}" class="btn_gray_small"><span>{=__('교환신청')}</span></a></div>
+				<!--{ / }-->
+				<!--{ / }-->
+				<!--{ / }-->
+
+                <!--{ ? gd_is_plus_shop(c.PLUSSHOP_CODE_USEREXCHANGE) === true && (..userHandleSno > 0 || (..handleSno > 0 && ..handleDetailReasonShowFl == 'y')) }-->
+                <div>
+                    <a href="#lyReason" class="btn_gray_small btn_open_layer">
+                        <span>
+                            <!--{ ? ..userHandleMode == 'b' || ..handleMode == 'b' }-->
+                                {=__('반품사유')}
+                            <!--{ : ..userHandleMode == 'r' || ..handleMode == 'r' }-->
+                                {=__('환불사유')}
+                            <!--{ : ..userHandleMode == 'e' || ..handleMode == 'e'}-->
+                                {=__('교환사유')}
+                            <!--{ : ..userHandleMode == 'c' || ..handleMode == 'c'}-->
+                                {=__('취소사유')}
+                            <!--{ / }-->
+                        </span>
+                    </a>
+                </div>
+                <!--{ : }-->
+                <!--{ ? mode !== 'backRegist' && mode !== 'refundRegist' && mode !== 'exchangeRegist' && substr(..orderStatus, 0, 1) == 'd' }-->
+                <div><a href="#;" class="btn_buy_ok js_btn_order_settle" data-goods-no="{..sno}"><span>{=__('구매확정')}</span></a></div>
+                <!--{ : (mode === 'backRegist' && ..canBack == true) || (mode === 'refundRegist' && ..canRefund == true) || (mode === 'exchangeRegist' && ..canExchange == true) }-->
+                <span class="count">
+                    <span class="goods_qty">
+                        <input type="number" name="claimGoodsCnt[{..sno}]" class="text" value="{..goodsCnt}" min="1" max="{..goodsCnt}" data-mode="{mode}"/>
+                    </span>
+                </span>
+                <!--{ / }-->
+                <!--{ / }-->
+
+                <!--{ ? ..viewWriteGoodsReview }-->
+                <div><a class="skinbtn point2  btn_review_write ogl_reviewrite btn_open_layer" data-id="{goodsReviewId}" data-goods-no="{..goodsNo}" data-sno="{..sno}"  href="#writeReviewLayer"><span>{=__('리뷰작성')}</span></a></div>
+                <!--{/}-->
+
+                <!--{ ? ..viewWritePlusReview }-->
+                <div><a class="skinbtn point2 btn_review_write" href="javascript:gd_popup_plus_review_write({=..sno}, '{=..goodsNo}')"><span>{=__('리뷰작성')}</span></a></div>
+                <!--{/}-->
+
+                <!--{ ?  ..naverpayStatus.code == 'DelayProductOrder'}-->
+                <div><a href="#orderDetailReasonLayer" class="btn_buy_ok btn_open_layer" data-goods-no="{..sno}"><span>{=__('지연사유')}</span></a></div>
+                <!--{ / }-->
+            </td>
+
+        </tr>
+        <!--{ ? empty(..addGoods) === false }-->
+        <!--{ @ ..addGoods }-->
+        <tr class="{ ? .orderAddGoodsCnt > 0 && (..index_ + ...index_) + 2 != (.orderGoodsCnt + .orderAddGoodsCnt) }row_line{ / }">
+            <td class="td_left">
+                <div class="pick_add_cont">
+                    <span class="pick_add_plus">{=__('추가')}</span>
+                    <span class="pick_add_img">
+                        <a href="../goods/goods_view.php?goodsNo={..goodsNo}">{...goodsImage}</a>
+                    </span>
+                    <div class="pick_add_info">
+                        <em><a href="../goods/goods_view.php?goodsNo={..goodsNo}">{...goodsNm}</a></em>
+                        <span class="text_type_cont">{=__('옵션')} : </span>
+                        <span class="text_type_cont">{...optionNm}</span>
+                    </div>
+                </div>
+                <!-- //pick_add_info -->
+            </td>
+            <td><strong>{=gd_global_order_currency_display(...goodsPrice,.exchangeRate, .currencyPolicy)}</strong>원 / {...goodsCnt}{=__('개')}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <!--{ / }-->
+        <!--{ / }-->
+        <!--{ / }-->
+        <!--{ / }-->
+        <!--{ : }-->
+        <tr>
+            <td colspan="<!--{ ? mode === 'backRegist' || mode === 'refundRegist' || mode === 'exchangeRegist' }-->8<!--{ : }-->7<!--{ / }-->"><p class="no_data">{=__('조회내역이 없습니다.')}</p></td>
+        </tr>
+        <!--{ / }-->
+        </tbody>
+    </table>
+</div>
+<!--{ / }-->
+
+<!-- 사유 레이어 -->
+<div id="lyReason" class="layer_wrap reason_layer dn" data-remote="../mypage/layer_order_refund_reason.php"></div>
+<!--//사유 레이어 -->
+<div id="lyWritePop" class="layer_wrap board_write_layer dn"></div>
+
+<!-- 네이버페이 상세정보 레이어 -->
+<div id="orderDetailReasonLayer" class="layer_wrap reason_layer dn" data-remote="../mypage/layer_order_naverpay_reason.php"></div>
+<!--//네이버페이 상세정보 레이어 -->
+
+<!-- 배송방식 상태 확인 레이어(택배제외) -->
+<div id="deliveryMethodLayer" class="layer_wrap dn" data-remote="../mypage/layer_order_delivery_method.php"></div>
+<!-- 배송방식 상태 확인 레이어(택배제외) -->
+
+<!-- 구매확정 레이어 -->
+<div id="orderSettleLayer" class="layer_wrap settle_layer dn" data-remote="../mypage/layer_order_settle.php"></div>
+<!-- 구매확정 레이어 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 구매취소
+        $('.js_btn_order_cancel').click(function (e) {
+            if (confirm("{=__('주문취소 처리를 하시겠습니까?')}")) {
+                var params = {
+                    mode: 'cancelRegist',
+                    orderNo: $(this).closest('tr').data('order-no'),
+                    orderGoodsNo: $(this).closest('tr').data('order-goodsno'),
+                    orderStatus: $(this).closest('tr').data('order-status')
+                };
+
+                $.post('../mypage/order_ps.php', params, function (data) {
+                    alert(data.message);
+                    if (data.code == 200) {
+                        location.reload(true);
+                    }
+                });
+            }
+        });
+
+        // 구매확정
+        $('.js_btn_order_settle').click(function (e) {
+            if (confirm("{=__('구매확정 처리를 하시겠습니까?')}")) {
+                var params = {
+                    mode: 'settleRegist',
+                    orderNo: $(this).closest('tr').data('order-no'),
+                    orderGoodsNo: $(this).closest('tr').data('order-goodsno')
+                };
+
+                $.post('../mypage/order_ps.php', params, function (data) {
+                    alert(data.message);
+                    if (data.code == 200) {
+                        location.reload(true);
+                    }
+                });
+            }
+        });
+
+        //구매확정레이어
+
+
+        // 수취확인
+        $('.js_btn_order_delivery').click(function (e) {
+            if (confirm("{=__('수취확인 처리를 하시겠습니까?')}")) {
+                var params = {
+                    mode: 'deliveryCompleteRegist',
+                    orderNo: $(this).closest('tr').data('order-no'),
+                    orderGoodsNo: $(this).closest('tr').data('order-goodsno')
+                };
+
+                $.post('../mypage/order_ps.php', params, function (data) {
+                    alert(data.message);
+                    if (data.code == 200) {
+                        location.reload(true);
+                    }
+                });
+            }
+        });
+
+        // 배송추적
+        $('.js_btn_delivery_trace').click(function (e) {
+            win = gd_popup({
+                url: '../share/delivery_trace.php?invoiceCompanySno=' + $(this).data('invoice-company-sno') + '&invoiceNo=' + $(this).data('invoice-no'),
+                target: 'trace',
+                width: 650,
+                height: 660,
+                resizable: 'yes',
+                scrollbars: 'yes'
+            });
+            win.focus();
+            return win;
+        });
+
+        // 레이어 오픈 바인딩
+        $('.btn_open_layer').bind('click', function (e) {
+            e.preventDefault();
+            // 일반 레이어 호출
+            if ($(this).attr('href') == '#lyReason') {
+                gd_call_layer_handler($(this));
+
+                // 리뷰쓰기 레이어 호출
+            } else if ($(this).attr('href') == '#writeReviewLayer') {
+                var bdId = $(this).data('id');
+                var goodsNo = $(this).data('goods-no');
+                var sno = $(this).data('sno');
+                gd_open_write_layer(bdId, goodsNo,sno);
+
+                //구매확정 레이어 호출
+            } else if ($(this).attr('href') == '#orderSettleLayer') {
+                var target = $(this).attr('href');
+                var url = $(target).data('remote');
+                var params = {
+                    orderNo : $(this).data('order-no')
+                };
+
+                $(target).empty();
+                $.post(url, params, function (data) {
+                    $(target).empty().html(data);
+                    $(target).find('>div').center();
+                });
+
+
+                // 레이어 confirm 호출
+            } else if ($(this).attr('href') == '#orderDetailReasonLayer') {
+                var orderGoodsNo = $(this).data('goods-no');
+                var target = $(this).attr('href');
+                var url = $(target).data('remote');
+                var params = {
+                    orderNo: $(this).closest('tr').data('order-no'),
+                    orderGoodsNo : orderGoodsNo
+                };
+
+                $(target).empty();
+                $.post(url, params, function (data) {
+                    if (!_.isUndefined(data.code) && data.code == 0) {
+                        alert(data.message);
+                        gd_close_layer();
+                        return false;
+                    }
+                    $(target).empty().html(data);
+                    $(target).find('>div').center();
+                });
+                // 레이어 confirm 호출
+
+            } else if($(this).attr('href') == "#deliveryMethodLayer"){
+                gd_call_layer_handler($(this));
+            } else if ($(this).attr('href') == '#visitAddressLayer') {
+                var target = $(this).attr('href');
+                var url = $(target).data('remote');
+                var params = {
+                    orderNo: $(this).data('order-no'),
+                    goodsSno : $(this).data('goods-sno')
+                };
+
+                $(target).empty();
+                $.get(url, params, function (data) {
+                    if (!_.isUndefined(data.code) && data.code == 0) {
+                        alert(data.message);
+                        gd_close_layer();
+                        return false;
+                    }
+                    $(target).empty().html(data);
+                    $(target).find('>div').center();
+                });
+            } else {
+                if (confirm($(this).text() + "{=__('처리를 하시겠습니까?')}")) {
+                    gd_call_layer_handler($(this));
+                } else {
+                    return false;
+                }
+            }
+        });
+
+        function gd_call_layer_handler(obj) {
+            var target = obj.attr('href');
+            var url = $(target).data('remote');
+            var params = {
+                orderNo: obj.closest('tr').data('order-no'),
+                orderGoodsNo: obj.closest('tr').data('order-goodsno'),
+                orderStatus: obj.closest('tr').data('order-status'),
+                userHandleSno: obj.closest('tr').data('order-userhandlesno')
+            };
+
+            $(target).empty();
+            $.post(url, params, function (data) {
+                if (!_.isUndefined(data.code) && data.code == 0) {
+                    alert(data.message);
+                    gd_close_layer();
+                    return false;
+                }
+                $(target).empty().html(data);
+                $(target).find('>div').center();
+            });
+        }
+
+        // 클레임 리스트일 경우 전체선택
+        if ($('.gd_checkbox_all').length) {
+            $('.gd_checkbox_all').trigger('click');
+        }
+
+        // 클레임신청 수량 초과 체크
+        $('input[name*="claimGoodsCnt"]').on('keyup', function(){
+            var mode = $(this).data('mode');
+            var orginCnt = parseInt($(this).attr('max'));
+            var claimCnt = parseInt($(this).val());
+            switch (mode) {
+                case 'refundRegist' :
+                    mode = "{=__('환불')}";
+                    break;
+                case 'backRegist' :
+                    mode = "{=__('반품')}";
+                    break;
+                case 'exchangeRegist' :
+                    mode = "{=__('교환')}";
+                    break;
+            }
+            if (claimCnt > orginCnt || claimCnt <= 0) {
+                alert(mode + '수량은 주문수량 ' + orginCnt + ' 보다 큰값 또는 0 값을 입력할 수 없습니다.');
+                $(this).val(orginCnt);
+            }
+        });
+
+        // 체크박스 전체 선택상태에 따른 체크박스 변경처리
+        $('input:checkbox[name="orderGoodsNo[]"]').click(function () {
+            var checkedCount = 0;
+            var eachCheckBox = $(this).closest('table').find('tbody input[name="orderGoodsNo[]"]:checkbox');
+            eachCheckBox.each(function () {
+                if ($(this).prop('checked') === true) {
+                    checkedCount++;
+                }
+            });
+            if (eachCheckBox.length == checkedCount) {
+                $(this).closest('table').find('thead > tr > th:nth-child(2) input[id="allCheck"]').prop('checked', true);
+                $(this).closest('table').find('thead > tr > th:nth-child(2) label[for="allCheck"]').addClass('on');
+            } else {
+                $(this).closest('table').find('thead > tr > th:nth-child(2) input[id="allCheck"]').prop('checked', false);
+                $(this).closest('table').find('thead > tr > th:nth-child(2) label[for="allCheck"]').removeClass('on');
+            }
+        });
+
+    });
+</script>
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_goods.js" charset="utf-8"></script>

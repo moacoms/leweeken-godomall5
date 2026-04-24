@@ -1,0 +1,66 @@
+{*** 상단 기본파일 | main/index.php ***}
+<div id="header">
+    <div class="header_top">
+        <div class="header_top_cont">
+            <!-- 멀티상점 선택 -->
+            {=includeWidget('proc/_global_select.html')}
+            <!-- 멀티상점 선택 -->
+            <ul class="top_member_box">
+                <!--{ ? gd_is_login() === false }-->
+				<li><a href="../member/login.php">로그인</a></li>
+                <li><a href="../member/join_method.php">회원가입</a></li>
+                <!--{ : }-->
+                <li><a href="../member/logout.php?returnUrl={=logoutReturnUrl}">로그아웃</a></li>
+                <!--{ / }-->
+                <li><a href="../service/notice.php">{=__('공지사항')}</a></li>
+				<li><a href="../service/index.php">{=__('고객센터')}</a></li>
+                <li><a href="../goods/goods_today.php">{=__('최근본상품')}</a></li>
+            </ul>
+        </div>
+        <!-- //header_top_cont -->
+    </div>
+    <!-- //header_top -->
+    <div class="header_search">
+        <div class="header_search_cont">
+            <div class="h1_logo"><!--{ @dataBanner('4238483832') }-->{.tag}<!--{ / }--></div>
+			<ul class="header_icon">
+				<li>{=includeWidget('proc/_header_search.html')}<img src="../../img/icon_top_search.png" border="0" align="absmiddle" class="header_search_btn"></li>
+				<li><a href="../mypage/wish_list.php"><img src="../../img/icon_top_zzim.png" border="0" align="absmiddle"></a></li>
+				<li><a href="../mypage/index.php"><img src="../../img/icon_top_mypage.png" border="0" align="absmiddle"></a></li>
+				<li class="cart"><a href="../order/cart.php"><img src="../../img/icon_top_cart.png" border="0" align="absmiddle">{?dataCartGoodsCnt()>0}<span>{=dataCartGoodsCnt()}</span>{/}</a></li>
+			</ul>
+            <div class="gnb">
+                <!-- 상단 카테고리 출력 시작 -->
+                {*=includeWidget('proc/category_side', 'type', 'top','cateType','cate','menuType','all')*}
+                {=includeFile('add/category.html')}
+                <!-- 상단 카테고리 출력 끝 -->
+            </div>
+        </div>
+
+        <!-- //header_search_cont -->
+    </div>
+    <!-- //header_search -->
+    <div class="header_gnb">
+        <div class="gnb">
+            <!-- 상단 카테고리 출력 시작 -->
+            {*=includeWidget('proc/category_side', 'type', 'top','cateType','cate','menuType','all')*}
+			{=includeFile('add/category.html')}
+            <!-- 상단 카테고리 출력 끝 -->
+        </div>
+        <!-- //gnb -->
+		<div class="gnb_addmenu">
+			<ul>
+				<!--li><a href="../main/html.php?htmid=add/Black23_PC.php">블프이벤트</a></li-->
+				<li><a href="../goods/brand.php">브랜드</a></li>
+				<!--li><a href="../goods/goods_list.php?cateCd=018064">프리오더</a></li-->
+				<li><a href="../goods/goods_list.php?cateCd=018011">아울렛</a></li>
+				<li><a href="../board/list.php?bdId=contents&ctype=magazine">매거진</a></li>
+                <li><a href="../board/list.php?bdId=contents&ctype=reviewWeekend">리뷰위켄드</a></li>
+				<li><a href="../board/list.php?bdId=contents&ctype=selecterior">홈스타일링</a></li>
+				<li><a href="../main/html.php?htmid=add/lifestyle.html">라이프스타일</a></li>
+			</ul>
+		</div>
+    </div>
+    <!-- //header_gnb -->
+</div>
+<!-- //header -->

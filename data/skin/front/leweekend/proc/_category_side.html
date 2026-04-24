@@ -1,0 +1,121 @@
+{*** [위젯] 레이어형 측면 카테고리 | proc/category_side.htm ***}
+{? type=='le_prd'}
+<ul class="sub_depth1">
+	{?gd_get('sno') && gCurrentPageName=='goods/populate'}
+	<li{?gd_get('sno')=='1'} class="active"{/}><a href="../goods/populate.php?sno=1">전체</a></li>
+	<li{?gd_get('sno')=='2'} class="active"{/}><a href="../goods/populate.php?sno=2">가구</a></li>
+	<li{?gd_get('sno')=='3'} class="active"{/}><a href="../goods/populate.php?sno=3">조명</a></li>
+	<li{?gd_get('sno')=='4'} class="active"{/}><a href="../goods/populate.php?sno=4">키친</a></li>
+	<li{?gd_get('sno')=='5'} class="active"{/}><a href="../goods/populate.php?sno=5">소품</a></li>
+	<li{?gd_get('sno')=='6'} class="active"{/}><a href="../goods/populate.php?sno=6">티&기타</a></li>				
+	{:}
+	<!--{ @ data }-->
+	{?substr(cateCd,0,3)==.cateCd}
+	<li>
+		<a>{.cateNm}</a>
+		<!--{ ? .children }-->			
+		<ul class="sub_depth2">
+			<li><a href="../goods/goods_list.php?{cateType}Cd={.cateCd}"{?cateCd==.cateCd} class="now"{/}>{=__('전체')}</a></li>
+			<!--{ @ .children }-->
+			<li{?substr(cateCd,0,6)==..cateCd} class="active"{/}>
+				<!--{ ? ..children }-->
+				<a class="has_child">{..cateNm}</a>
+				<ul class="sub_depth3">
+					<li><a href="../goods/goods_list.php?{cateType}Cd={..cateCd}"{?cateCd==..cateCd} class="now"{/}>{=__('전체')}</a></li>
+					<!--{ @ ..children }-->
+					<li{?substr(cateCd,0,9)==...cateCd} class="active"{/}>
+						<!--{ ? ...children }-->
+						<a class="has_child" href="#;">{...cateNm}</a>
+						<ul class="sub_depth4" {?substr(cateCd,0,9)==...cateCd}style="display:block"{/}>
+							<li><a href="../goods/goods_list.php?{cateType}Cd={...cateCd}"{?cateCd==...cateCd} class="now"{/}>{=__('전체')}</a></li>
+							<!--{ @ ...children }-->
+							<li{?substr(cateCd,0,12)==....cateCd} class="active"{/}>
+								<!--{ ? ..divisionFl =='n' }-->
+								<a href="../goods/goods_list.php?{cateType}Cd={....cateCd}"{?cateCd==....cateCd} class="now"{/}>{....cateNm}</a>
+								<!--{ : }-->
+								<a href="#;">{....cateNm}</a>
+								<!--{ / }-->
+							</li>
+							<!--{ / }-->
+						</ul>
+						<!--{ : }-->
+							<!--{ ? ...divisionFl =='n' }-->
+							<a href="../goods/goods_list.php?{cateType}Cd={...cateCd}"{?cateCd==...cateCd} class="now"{/}>{...cateNm}</a>
+							<!--{ : }-->
+							<a class="has_child" href="#;">{...cateNm}</a>
+							<!--{ / }-->
+						<!--{ / }-->
+					</li>
+					<!--{ / }-->
+				</ul>
+				<!--{ : }-->
+					<!--{ ? ..divisionFl =='n' }-->
+					<a href="../goods/goods_list.php?{cateType}Cd={..cateCd}"{?cateCd==..cateCd} class="now"{/}>{..cateNm}</a>
+					<!--{ : }-->
+					<a href="#;">{..cateNm}</a>
+					<!--{ / }-->
+				<!--{ / }-->
+			</li>
+			<!--{ / }-->
+		</ul>
+		<!--{ / }-->
+	</li>
+	{/}
+	<!--{ / }-->
+	{/}
+</ul>
+{:}
+<div class="sub_menu_box {type}_type"><!-- N : 레이어 타입 : layer_type 추가, 트리형 타입 tree_type 추가 -->
+    <ul class="sub_depth0 sub_menu0">
+        <!--{ @ data }-->
+        <li <!--{ ? .divisionFl =='y' }--> class='group_tit'<!--{ / }-->>
+            <!--{ ? .divisionFl =='n' }-->
+            <a href="../goods/goods_list.php?{cateType}Cd={.cateCd}" >{.cateNm}</a>
+            <!--{ : }-->
+            {.cateNm}
+            <!--{ / }-->
+            <!--{ ? .children }-->
+            <ul class="sub_depth1">
+                <!--{ @ .children }-->
+                <li <!--{ ? ..divisionFl =='y' }--> class='group_tit'<!--{ / }-->>
+                <!--{ ? ..divisionFl =='n' }-->
+                <a href="../goods/goods_list.php?{cateType}Cd={..cateCd}" >{..cateNm}</a>
+                <!--{ : }-->
+                {..cateNm}
+                <!--{ / }-->
+                    <!--{ ? ..children }-->
+                    <ul class="sub_depth2">
+                        <!--{ @ ..children }-->
+                        <li <!--{ ? ...divisionFl =='y' }--> class='group_tit'<!--{ / }-->>
+                        <!--{ ? ...divisionFl =='n' }-->
+                        <a href="../goods/goods_list.php?{cateType}Cd={...cateCd}" >{...cateNm}</a>
+                        <!--{ : }-->
+                        {...cateNm}
+                        <!--{ / }-->
+                            <!--{ ? ...children }-->
+                            <ul class="sub_depth3">
+                                <!--{ @ ...children }-->
+                                <li <!--{ ? ....divisionFl =='y' }--> class='group_tit'<!--{ / }-->>
+                                <!--{ ? ....divisionFl =='n' }-->
+                                <a href="../goods/goods_list.php?{cateType}Cd={....cateCd}" >{....cateNm}</a>
+                                <!--{ : }-->
+                                {....cateNm}
+                                <!--{ / }-->
+                                </li>
+                                <!--{ / }-->
+                            </ul>
+                            <!--{ / }-->
+                        </li>
+                        <!--{ / }-->
+                    </ul>
+                    <!--{ / }-->
+                </li>
+                <!--{ / }-->
+            </ul>
+            <!--{ / }-->
+        </li>
+        <!--{ / }-->
+    </ul>
+</div>
+<!-- //sub_menu_box -->
+{/}

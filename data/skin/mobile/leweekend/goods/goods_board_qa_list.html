@@ -1,0 +1,77 @@
+{*** 상품상세 - 상품 문의 목록 | goods/goods_board_qa_list.php ***}
+
+<div class="goods_board_qa_list">
+    <ul>
+        <!--{? bdList.list }-->
+        <!--{ @ bdList.list }-->
+        <li class="<!--{? .replyComplete }-->done<!--{/}-->">
+            <div class="item_list_summary">
+				<div class="board_left">
+					<div class="author_box">
+						<span class="name">{.writer}</span>
+						<span class="date"> {?strlen(.regDate)<10}{=date('Y.m.d', time())}{:}{.regDate}{/}</span>
+					</div>
+					<div class="cont">
+						<p class="title">
+							{.gapReply}
+							<span <!--{ ? .groupThread }-->class="reply"  <!--{/}-->>
+							<!--{ ? .isSecret == 'y' }-->
+							<img src="../img/icon_board_secret.png" alt="{=__('비밀글')}" align=absmiddle>
+							<!--{ / }-->
+							<a class="js_board_qa_detail js_{req.bdId}_detail_{.sno}" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}">{.category}</a>
+							<!--{ ? .isFile == 'y' }-->
+							<!-- <img src="{bdList.cfg.iconImage.attach_file.url}" alt="{=__('파일첨부 있음')}"/> -->
+							<!--{/}-->
+							<!--{ ? .isImage == 'y' }-->
+							<!-- <img src="{bdList.cfg.iconImage.attach_img.url}" alt="{=__('이미지첨부 있음')}"/> -->
+							<!--{/}-->
+						</p>
+						<span class="ico_ans{.replyStatus}">{?.replyStatusText=='접수'}답변대기{:}{.replyStatusText}{/}</span>
+					</div>
+				</div>
+				<div class="board_right">
+				  <button type="button"  class="detail_write_more_btn js_board_qa_detail" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}">{=__('상품문의 더보기')}</button>
+				</div>
+			</div>
+			<div class="js_goodsqa_{.sno}"></div>
+		</li>
+		<!--{/}-->
+		<!--{/}-->
+	</ul>
+	<div class="btn_box js_board_goodsqa_more">
+		<button type="button" data-next-page="{pageData.next}" class="detail_more_btn">상품 Q&A {=__('더보기')} ({*{pageData.listCount}<span>/</span>*}{pageData.total})<img src="../img/btn_fold.png" alt="상품리뷰 {=__('더보기')}"/></button>
+	</div>
+</div>
+<!--{? pageData.now =='1' }-->
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_view.js" charset="utf-8"></script>
+<script type="text/javascript">
+	<!--
+	$(document).ready(function () {
+		$('.js_board_goodsqa_view').off().on('touchstart', '.js_board_qa_detail', function (e) {
+			e.stopPropagation();
+			e.preventDefault();
+			if($(".js_goodsqa_"+$(this).data('sno')).html().trim() !='') {
+				$(".js_goodsqa_"+$(this).data('sno')).html('');
+				$(this).closest("li").removeClass("selected");
+				$(this).closest("li").find('.detail_write_more_btn').removeClass("detail_write_more_btn_on");
+			} else {
+				gd_view_goods_board($(this).data('bdid'),$(this).data('sno'),$(this).data('auth'),$(this).data('goodsno'),'');
+			}
+		});
+		$('.js_board_goodsqa_view').on('click', '.js_board_goodsqa_more button', function (e) {
+			if($(this).data('next-page') > 0 ) {
+				gd_load_goods_board_list('{req.bdId}','{req.goodsNo}',$(this).data('next-page'));
+			}
+		});
+		$('.js_board_goodsqa_view').on("DOMSubtreeModified", '.goods_board_qa_list ul > li > div:last-child',function() {
+			if ($(this).children('#boardContent').length > 0) {
+				if ($(this).data('auth') != 'n'){
+					$(this).closest("li").addClass("selected");
+					$(this).closest("li").find('.detail_write_more_btn').addClass("detail_write_more_btn_on");
+				}
+			}
+		});
+	});
+	//-->
+</script>
+<!--{/}-->

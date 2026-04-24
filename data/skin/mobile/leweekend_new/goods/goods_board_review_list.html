@@ -1,0 +1,102 @@
+{*** 상품상세 - 상품 문의/후기 목록 | goods/goods_board_review_list.php ***}
+<div class="goods_board_review_list">
+<!--{? bdList.noticeList }-->
+    <!--{ @ bdList.noticeList }-->
+    <ul>
+        <li>
+			<div class="item_list_summary">
+				<div class="board_left">
+					<div class="author_box">
+						<span class="name">{.writer}</span>
+						<span class="date"> {?strlen(.regDate)<10}{=date('Y.m.d', time())}{:}{.regDate}{/}</span>
+					</div>
+					<div class="cont">
+						<p class="title">
+							<span><img src="{bdList.cfg.iconImage.notice.url}" alt="{=__('공지')}"/></span><a class="js_board_review_detail js_{req.bdId}_detail_{.sno}" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}" data-notice="y"><strong>{.subject}</strong></a>
+						</p>
+						<div class="img_box">{*<img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="goodsimg">*}<!--{ ? .editorImageSrc }--><img src="{=str_replace('/t/','/',.editorImageSrc)}" alt="editor" /><!--{ : .attachImageSrc }--><img src="{=str_replace('/t/','/',.attachImageSrc)}" alt="attach" /><!--{ : .goodsImageSrc }--><img src="{.goodsImageSrc}" alt="goods" /><!--{ / }--></div>
+					</div>
+				</div>
+				<div class="board_right">
+					<button type="button" class="detail_write_more_btn js_board_review_detail" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}" data-notice="y">상품후기 더보기</button>
+				</div>
+			</div>
+			<div class="js_goodsreview_{.sno}" data-notice="y"></div>
+        </li>
+    </ul>
+    <!--{/}-->
+<!--{/}-->
+<!--{? bdList.list }-->
+	<!--{ @ bdList.list }-->
+	<ul{?.index_+1 ==.size_} class="last"{/}>
+		<li class="{ ? .groupThread }reply{/}<!--{ ? .blockFl =='y'}--> noclick<!--{ / }-->">
+			<div class="item_list_summary">
+				<div class="board_left">
+					<div class="author_box">
+                        <div>{?.bestFl=='y' && .parentSno == 0 }<img src="../img/icon/icon_review_best.png">{/}</div>
+						<span class="name">{.writer}</span>
+						<span class="date"> {?strlen(.regDate)<10}{=date('Y.m.d', time())}{:}{.regDate}{/}</span>
+					</div>
+					<div class="cont">
+						<p class="title">
+							{.gapReply}
+							<span <!--{ ? .groupThread }-->class="reply" <!--{/}-->>
+								<!--{ ? .isSecret == 'y' }--><img src="{bdList.cfg.iconImage.secret.url}" alt="{=__('비밀글')}"> <!--{ / }-->
+								<a class="js_board_review_detail js_{req.bdId}_detail_{.sno}" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}" data-notice="n">{ ? .groupThread }RE: <!--{ ? .blockFl =='y'}-->차단 한 회원이 작성한 게시물입니다.<!--{ : }-->{.subject}<!--{ / }-->{:}{ ? .isSecret == 'y' }<!--{ ? .blockFl =='y'}-->차단 한 회원이 작성한 게시물입니다.<!--{ : }-->{.subject}<!--{ / }-->{:}{=gd_html_cut(gd_remove_tag(.contents),100,'...')}{/}{/}</a>
+							</span>
+						</p>
+						{*<div class="star_box"><span class="star_li" style="width:{.goodsPt*20}%;">{=__('별점')} {=.goodsPt}</span></div>*}
+						<div class="img_box">{*<img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="goodsimg">*}<!--{ ? .editorImageSrc }--><img src="{=str_replace('/t/','/',.editorImageSrc)}" alt="editor" /><!--{ : .attachImageSrc }--><img src="{=str_replace('/t/','/',.attachImageSrc)}" alt="attach" /><!--{ / }--></div>
+					</div>
+				</div>
+				<div class="board_right">
+					<button type="button" class="detail_write_more_btn js_board_review_detail" data-bdid="{req.bdId}" data-sno="{.sno}" data-auth="{.auth.view}" data-goodsno="{.goodsNo}" data-notice="n">상품후기 더보기</button>
+				</div>
+			</div>
+			<div class="js_goodsreview_{.sno}" data-notice="n"></div>
+		</li>
+	</ul>
+	<!--{/}-->
+<!--{:}-->
+	<p class="no_data">{=__('등록된 상품후기가 없습니다.')}</p>
+<!--{/}-->
+	<div class="btn_box js_board_goodsreview_more">
+		<button type="button" data-next-page="{pageData.next}" class="detail_more_btn">상품리뷰 {=__('더보기')} ({*{pageData.listCount}<span>/</span>*}{pageData.total})<img src="../img/btn_fold.png" alt="상품리뷰 {=__('더보기')}"/></button>
+	</div>
+</div>
+
+<!--{? pageData.now =='1' }-->
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_view.js" charset="utf-8"></script>
+<script type="text/javascript">
+    <!--
+	$(document).ready(function () {
+		$('.js_board_goodsreview_view').on('click', '.js_board_review_detail', function (e) {
+			e.stopPropagation();
+			e.preventDefault();
+			var notice = $(this).data('notice');
+			if($(".js_goodsreview_"+$(this).data('sno')+"[data-notice="+notice+"]").html().trim() !='') {
+				$(".js_goodsreview_"+$(this).data('sno')+"[data-notice="+notice+"]").html('');
+				$(this).closest("li").removeClass("selected");
+				$(this).closest("li").find('.detail_write_more_btn').removeClass("detail_write_more_btn_on");
+			} else {
+				gd_view_goods_board($(this).data('bdid'),$(this).data('sno'),$(this).data('auth'),$(this).data('goodsno'),notice);
+				$(".js_goodsreview_"+$(this).data('sno')+"[data-notice="+notice+"]").slideDown();
+			}
+		});
+		$('.js_board_goodsreview_view').on('click', '.js_board_goodsreview_more button', function (e) {
+			if($(this).data('next-page') > 0 ) {
+				gd_load_goods_board_list('{req.bdId}','{req.goodsNo}',$(this).data('next-page'));
+			}
+		});
+		$('.js_board_goodsreview_view').on("DOMSubtreeModified", '.goods_board_review_list ul > li > div:last-child',function() {
+			if ($(this).children('#boardContent').length > 0) {
+				if ($(this).data('auth') != 'n'){
+					$(this).closest("li").addClass("selected");
+					$(this).closest("li").find('.detail_write_more_btn').addClass("detail_write_more_btn_on");
+				}
+			}
+		});
+    });
+    //-->
+</script>
+<!--{/}-->

@@ -1,0 +1,43 @@
+{*** 회원가입 > 가입완료 | member/join_ok.php ***}
+{ # header }
+<div class="join_ok">
+	<div class="join_step">
+		<ul>
+			<li>{=__('약관동의')}</li>
+			<li>{=__('계정생성')}</li>
+			<li class="on">{=__('가입완료')}</li>
+		</ul>
+	</div>
+	<div class="join_content">
+		<p style="text-align: left; padding:0 0 30px 30px; ">
+			<strong>[회원가입정보]</strong><br/><br/>
+			- 아이디 : {=memberId['memId']}<br/>
+			- 휴대폰번호 : {=memberInfo['cellPhone']}<br/>
+			- 이메일 : {=memberInfo['email']}<br/>
+			- 주소 : {=memberInfo['address']} {=memberInfo['addressSub']}
+		</p>
+		<p class="tx">
+			르위켄 회원가입이 완료되었습니다!<br>
+			새로운 위켄더가 된 것을 환영합니다.
+		</p>
+	</div>
+	<div class="btn"><a href="../member/login.php" class="join_login_btn">{=__('로그인하기')}</a></div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#btnHome').click(function (e) {
+            e.preventDefault();
+            top.location.href = '../main/index.php';
+        });
+    });
+</script>
+{=fbCompleteRegistrationScript}
+<!-- WIDERPLANET  SCRIPT START 2022.10.17 -->
+<span style="display: none;" name="wp_detection" tag="i">회원가입</span>
+<span style="display: none;" name="wp_detection" tag="t">회원가입</span>
+<span style="display: none;" name="wp_detection" tag="p">1</span>
+<span style="display: none;" name="wp_detection" tag="q">1</span>
+<script type='text/javascript'>var wp_page_type = 'Join';</script>
+<!-- // WIDERPLANET  SCRIPT END 2022.10.17 -->
+
+{ # footer }

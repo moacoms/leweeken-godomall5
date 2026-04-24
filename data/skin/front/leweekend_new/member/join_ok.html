@@ -1,0 +1,70 @@
+{*** 회원가입 > 가입완료 | member/join_ok.php ***}
+{ # header }
+<div class="content_box">
+	<div class="member_wrap">
+		<div class="member_tit">
+			<h2>{=__('회원가입')}</h2>
+			<div class="le_member_steps">
+				<ul>
+					<li>01. 가입방식선택</li>
+					<li>02. 약관동의</li>
+					<li>03. 정보입력</li>
+					<li class="now">04. 가입완료</li>
+				</ul>
+			</div>
+		</div>
+		<!-- //member_tit -->
+		<div class="member_cont">
+			<div class="join_ok_box">
+				<div class="join_ok_tit">
+					<p style="text-align: left; padding:50px 0 0 5px; ">
+						<strong>[회원가입정보]</strong><br/><br/>
+						- 아이디 : {=memberId['memId']}<br/>
+						- 휴대폰번호 : {=memberInfo['cellPhone']}<br/>
+						- 이메일 : {=memberInfo['email']}<br/>
+						- 주소 : {=memberInfo['address']} {=memberInfo['addressSub']}
+					</p>
+					<p>
+						르위켄 회원가입이 완료되었습니다!<br/>
+						새로운 위켄더가 된 것을 환영합니다.
+					</p>
+					{*<p class="complete">{=__('회원가입이 %s완료%s 되었습니다.', '<strong>', '</strong>')}</p>
+					<p>{=__('%s님의 회원가입을 축하합니다. %s 알차고 실속있는 서비스로 찾아뵙겠습니다.', '<span>' + memNm + '</span>', '<br/>')}</p>*}
+				</div>
+				<!-- //join_ok_tit -->
+				<div class="btn_member_sec">
+					<ul>
+						{*<li><button id="btnHome">{=__('홈으로')}</button></li>*}
+						<li><button class="btn_login">{=__('로그인하기')}</button></li>
+					</ul>
+				</div>
+				<!-- //btn_member_sec -->
+			</div>
+			<!-- //join_ok_box -->
+		</div>
+		<!-- //member_cont -->
+	</div>
+	<!-- //member_wrap -->
+</div>
+<!-- //content_box -->
+<script type="text/javascript">
+	$(document).ready(function () {
+		$('#btnHome').click(function (e) {
+			e.preventDefault();
+			top.location.href = '../main/index.php';
+		});
+		$('.btn_login').click(function (e) {
+			e.preventDefault();
+			top.location.href = '../member/login.php';
+		});
+	});
+</script>
+{=fbCompleteRegistrationScript}
+<!-- WIDERPLANET  SCRIPT START 2022.10.17 -->
+<span style="display: none;" name="wp_detection" tag="i">회원가입</span>
+<span style="display: none;" name="wp_detection" tag="t">회원가입</span>
+<span style="display: none;" name="wp_detection" tag="p">1</span>
+<span style="display: none;" name="wp_detection" tag="q">1</span>
+<script type='text/javascript'>var wp_page_type = 'Join';</script>
+<!-- // WIDERPLANET  SCRIPT END 2022.10.17 -->
+{ # footer }

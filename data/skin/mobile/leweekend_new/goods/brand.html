@@ -1,0 +1,303 @@
+{*** 브랜드 | goods/brand.php ***}
+{ # header }
+<div class="brand_wrap">
+    <div class="brand_search_box total_search">
+        <div class="search_sec">
+            <input type="search" class="input_brand_search"  title="{=__('브랜드명 검색')}" placeholder="{=__('브랜드 검색하기')}" id="brand_search" autocomplete="off"/>
+            <button type="button" class="txt_cancel bn_wrg">{=__('취소')}</button>
+            <button type="button" class="btn_brand_search">{=__('검색')}</button>
+        </div>
+        <button type="button" class="btn_brand_cancel">{=__('취소')}</button>
+    </div>
+	
+	<div class="le_hot_brand folded">
+		<h4>Hot Brands</h4>
+		<ul>
+			<!--{ @dataBanner('1474232487') }--><li>{.tag}</li><!--{ / }-->
+		</ul>
+		<div class="btn_box"><a><span class="view">{=__('더보기')}</span><span class="close">{=__('닫기')}</span><img src="../img/btn_fold.png" alt="더보기"/></a></div>
+	</div>
+
+    <div class="brand_initial_box">
+        <!--{ ? alphabetFl }-->
+        <div class="tab_initial_sec">
+            <ul class="tab_initial">
+                <li class="on">알파벳순</li>
+                <li>가나다순</li>
+            </ul>
+			<!--<span id="le_brand_cnt">총<strong>0</strong>개</span>-->
+            <div class="initial_cate">
+                <ul class="t_type0">
+                    <!--{ @ english_alphabet }-->
+                    <!--{ ? .key_ == 0 }--><li class="on"><!--{ : }--><li><!--{ / }--><a href="#{=.value_}"><span>{=.value_}</span></a></li>
+                    <!--{ / }-->
+                    <li><a href="#etc"><span>ETC</span></a></li>
+                </ul>
+                <ul class="t_type1">
+                    <!--{ @ korea_alphabet }-->
+                    <li><a href="#{=.key_}"><span>{=.value_}</span></a></li>
+                    <!--{ / }-->
+                </ul>
+            </div>
+        </div>
+        <!--{ / }-->
+
+        <div class="initial_list_sec">
+			<ul class="initial_list b_list0">
+
+                <!--{ @ english_alphabet }-->
+                <li>
+                    <strong id="{=.value_}">{=.value_}</strong>
+                    <ul>
+                        <!--{//=gd_debug(list.english[.value_])}-->
+                        <!--{ @ list.english[.value_] }-->
+                        <!--{ ? ..cateImgMobile }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=..cateCd}"><img src="/data/category/{=..cateImgMobile}" alt="{=..cateNm}"/></a></li>
+                        <!--{ : }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=..cateCd}">{=..cateNm}<span class="le_sub_brandNm">{=..cateKNm}</span></a></li>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                    </ul>
+                </li>
+                <!--{ / }-->
+                <li>
+                    <strong id="etc">ETC</strong>
+                    <ul>
+                        <!--{ @ list.etc.ETC }-->
+                        <!--{ ? .cateImgMobile }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=.cateCd}"><img src="/data/category/{=.cateImgMobile}" alt="{=.cateNm}"/></a></li>
+                        <!--{ : }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=.cateCd}">{=.cateNm}<span class="le_sub_brandNm">{=.cateKNm}</span></a></li>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                    </ul>
+                </li>
+            </ul>
+            <ul class="initial_list b_list1">
+                <!--{ @ korea_alphabet }-->
+                <li>
+                    <strong id="{=.key_}">{=.value_}</strong>
+                    <ul>
+                        <!--{ @ list.korean[.value_] }-->
+                        <!--{ ? ..cateImgMobile }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=..cateCd}"><img src="/data/category/{=..cateImgMobile}" alt="{=..cateNm}"/></a></li>
+                        <!--{ : }-->
+                        <li><a href="../goods/goods_list.php?brandCd={=..cateCd}">{=..cateNm}<span class="le_sub_brandNm">{=..cateKNm}</span></a></li>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                    </ul>
+                </li>
+                <!--{ / }-->
+            </ul>
+            
+        </div>
+    </div>
+
+    <div class="brand_search_list" >
+        <p class="total">{=__('검색결과')} <span>4</span>{=__('개')}</p>
+        <ul>
+        </ul>
+    </div>
+
+    <!-- N:검색결과 없음 안내 -->
+    <div class="no_data">
+        <p>{=__('검색결과가 없습니다.')}</p>
+    </div>
+    <!-- //N:검색결과 없음 안내 -->
+</div>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        //브랜드 페이지 검색창
+        $(window).on({
+            'scroll':function(){
+                var sc = $(this).scrollTop();
+                var h_offset = $('.top_area').innerHeight();
+                var header_h =  $('#header_wrap header .header_box').outerHeight();
+                if(sc > h_offset){
+                    $('.brand_wrap .brand_search_box').addClass('h_on');
+                    $('.brand_wrap .brand_search_box').css('margin-top', header_h);
+                }else{
+                    $('.brand_wrap .brand_search_box').removeClass('h_on');
+                    $('.brand_wrap .brand_search_box').css('margin-top', 0);
+                }
+            }
+        });
+
+        //브랜드 페이지 초성 검색 탭
+        var brand_tabmenu_idx = 0;
+        $('.tab_initial_sec .tab_initial li').on({
+            'click':function(){
+                var idx = $(this).index();
+                if(brand_tabmenu_idx == idx) return;
+                brand_tabmenu_idx = idx;
+                $('.tab_initial_sec .tab_initial li').removeClass('on');
+                $(this).addClass('on');
+
+                $('.initial_cate li').removeClass('on');
+                $('.tab_initial_sec .initial_cate .t_type'+idx).find('li:first-child').addClass('on');
+				
+				if(idx==1){
+					$('.brand_initial_box').addClass('reverse');
+				} else {
+					$('.brand_initial_box').removeClass('reverse');
+				}
+                /*$('.tab_initial_sec .initial_cate .t_type0, .tab_initial_sec .initial_cate .t_type1').hide();
+                $('.tab_initial_sec .initial_cate .t_type'+idx).show();
+
+                $('.initial_list_sec .b_list0, .initial_list_sec .b_list1').hide();
+                $('.initial_list_sec .b_list'+idx).show();*/
+
+            }
+        });
+
+        <!--{ ? !alphabetFl }-->
+        $('.initial_list_sec .b_list1').show();
+        <!--{ / }-->
+
+        //tag_position
+        $('.initial_cate li a[href*=#]').on({
+            'click':function(e){
+                e.preventDefault;
+                _this = $(this);
+                _href= _this.attr("href");
+                var header_h =  $('#header_wrap header .header_box').outerHeight();
+                var s_bar = $('.brand_search_box').outerHeight();
+                var sum_h = header_h + s_bar;
+
+                $('.initial_cate li').removeClass('on');
+                _this.parents('li').addClass('on');
+                e.preventDefault;
+                $('html,body').animate({
+                    scrollTop: $('' + _href + '').offset().top - sum_h
+                }, 500);
+            }
+        });
+
+        // 검색 버튼 클릭
+        $('.btn_brand_search').on({
+            'click':function(e){
+                show_brand();
+            }
+        });
+        // 취소 버튼 클릭
+        $('.btn_brand_cancel').on({
+            'click':function(e){
+                toggle_brand('list');
+            }
+        });
+        // x 버튼 클릭
+        $('.txt_cancel').on({
+            'click':function(e){
+                $('#brand_search').val('');
+            }
+        });
+        // 검색 인풋 엔터키 입력 시
+        $("#brand_search").on({
+            'keyup':function(e){
+                if(e.keyCode == 13) {
+                    show_brand();
+                }
+            }
+        });
+
+		$('.le_hot_brand > .btn_box a').click(function(){
+			$('.le_hot_brand').toggleClass('folded');
+		});
+
+		if ($('.initial_list > li > ul > li').length>0){
+			//$('#le_brand_cnt > strong').text($('.initial_list > li > ul > li').length.toLocaleString());
+		} 
+
+    });
+
+    function toggle_brand(type){
+        if(type == 'list') {
+            $('.brand_initial_box').show();
+            $('.brand_search_list').hide();
+            $('.brand_search_box').addClass('total_search');
+            $('#brand_search').val('');
+            $(".no_data").hide();
+        } else {
+            $('.brand_initial_box').hide();
+            $('.brand_search_box').removeClass('total_search');
+            $('html,body').scrollTop(0);
+            $(".no_data").hide();
+            $('.brand_search_list').hide();
+        }
+    }
+
+    function show_brand() {
+        var brand = $('#brand_search').val();
+        if(!$.trim(brand)) {
+            alert(__('브랜드명을 입력해주세요.'));
+            return false;
+        }
+        $("#brand_search").blur();
+        $.ajax({
+            method: "POST",
+            cache: false,
+            url: "./goods_ps.php",
+            data: "mode=get_brand&brand="+brand,
+            success: function(data) {
+                toggle_brand('search');
+                var getData = $.parseJSON(data);
+                console.log(getData);
+                if(data =='false') {
+                    $(".no_data").show();
+                } else {
+                    var addHtml = "";
+                    var cnt = 0;
+                    if(getData.korean) {
+                        $.each(getData.korean, function (brandKey, brandVal) {
+                            $.each(brandVal, function (key, val) {
+                                if(val.cateImgMobile) {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '"><img src="/data/category/' + val.cateImgMobile + '" alt="' + val.cateNm +'"/></a></li>';
+                                    cnt++;
+                                } else {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '">' + val.cateNm + '<span class="le_sub_brandNm">'+ val.cateKNm + '</span></a></li>';
+                                    cnt++;
+                                }
+                            });
+                        });
+                    }
+                    if(getData.english) {
+                        $.each(getData.english, function (brandKey, brandVal) {
+                            $.each(brandVal, function (key, val) {
+                                if(val.cateImgMobile) {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '"><img src="/data/category/' + val.cateImgMobile + '" alt="' + val.cateNm +'"/></a></li>';
+                                    cnt++;
+                                } else {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '">' + val.cateNm + '<span class="le_sub_brandNm">'+ val.cateKNm + '</span></a></li>';
+                                    cnt++;
+                                }
+                            });
+                        });
+                    }
+                    if(getData.etc) {
+                        $.each(getData.etc, function (brandKey, brandVal) {
+                            $.each(brandVal, function (key, val) {
+                                if(val.cateImgMobile) {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '"><img src="/data/category/' + val.cateImgMobile + '" alt="' + val.cateNm +'"/></a></li>';
+                                    cnt++;
+                                } else {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd=' + val.cateCd + '">' + val.cateNm + '<span class="le_sub_brandNm">'+ val.cateKNm + '</span></a></li>';
+                                    cnt++;
+                                }
+                            });
+                        });
+                    }
+                    $(".brand_search_list ul").html(addHtml);
+                    $('.brand_search_list').show();
+
+                    $('.brand_search_list .total span').text(cnt);
+                }
+            },
+            error: function (data) {
+                alert(data.message);
+            }
+        });
+    }
+</script>
+{ # footer }

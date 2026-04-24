@@ -1,0 +1,192 @@
+{*** 목록 | board/skin/gallery/list.php ***}
+<style>
+body.scroll_down #header_wrap header.h_on { top:0; }
+</style>
+
+<div class="list_gallery list_magazine">
+	<div id="boardlist" class="boardlist">
+		<form name="frmList" id="frmList" action="../board/list.php" method="get" style="display:none;">
+			<input type="hidden" name="bdId" value="{bdList.cfg.bdId}"/>
+			<input type="hidden" name="memNo" value="{req.memNo}"/>
+			<input type="hidden" name="noheader" value="{req.noheader}"/>
+			<input type="hidden" name="totalPage" value="{bdList.cnt.totalPage}"/>
+			<div class="board_search">
+				<input type="hidden" name="searchField" value="subject_contents"/>
+				<div class="search_input"><input type="search" name="searchWord" value="{=req.searchWord}" placeholder="{=__('검색 단어를 입력해 주세요.')}"/></div>
+				<div class="search_btn"><button type="submit" class="board_search_btn">{=__('검 색')}</button></div>
+			</div>
+		</form>
+        <div class="title_area">
+        	{ ? req.ctype == 'magazine' }
+        	<h2>MAGAZINE</h2>
+        	<h5>아름다운 주말을 위한 라이프스타일 매거진</h5>
+        	{ : req.ctype == 'reviewWeekend' }
+        	<h2>REVIEW WEEKEND</h2>
+        	<h5>일상이 곧 주말, 르위켄</h5>
+        	{ / }
+        </div>
+
+		<div class="filter_area">
+			<div class="inner">
+				<div class="inp_sel" id="filter_contents">
+					<select name="category">
+						<option value="">{=__('모든컨텐츠')}</option>
+                        { ? category }
+                        { @ category }
+						{ ? .key_ != '미설정' }
+                        <option value="{=.value_}" <!--{ ? req.category == .value_}-->selected<!--{ / }-->>{=.value_}</option>
+                        { / }
+						{ / }
+                        { / }
+					</select>
+				</div>
+				<div class="inp_sel">
+					<select name="sort">
+						<option value="regDt" <!--{ ? req.sort == "regDt"}-->selected<!--{ / }-->>{=__('최신등록순')}</option>
+						<option value="recommend" <!--{ ? req.sort == "recommend"}-->selected<!--{ / }-->>{=__('좋아요많은순')}</option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<div class="goods_area">
+			<!--{ ? bdList.list }-->
+			<ul class="goods_gallery_ul goods_gallery_num1">
+				<!--{ @ bdList.list }-->
+				<li>
+					<div class="goods_gallery_img">
+                        { ? .displayRecommendFl == 'y' }
+                        <a href="javascript:<!--{ ? gd_is_login() }-->gd_recommend('{req.bdId}',{.sno})<!--{ : }-->alert('회원 로그인을 해주세요');<!--{ / }-->"><span class="board_zzim {?.myRecommend}on{/}" data-sno="{.sno}"></span></a>
+                        { / }
+						<span class="board_category">{.categoryNm}</span>
+						<a href="{=.detailLink}">
+							<img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="goodsimg">
+						</a>
+					</div>
+					<div class="goods_gallery_content">
+						<div class="goods_list_info">
+							{.gapReply}
+							<span class="board_subject"><a href="{=.detailLink}">{.subject}</a></span>
+							{?.subSubject}
+								{?.subSubjectGroupFl == 'y'}
+								<a href="/board/list.php?bdId={req.bdId}&ctype={req.ctype}&subSubject={.subSubject}"><span class="board_from"><span>{.subSubject}</span></span></a>
+								{ : }
+								<a href="javascript:void(0)"><span class="board_from"><span>{.subSubject}</span></span></a>
+								{ / }
+							{/}
+                            {?.copyText}<a href="{=.detailLink}"><span class="board_contents">{.copyText}</span></a>{/}
+                            {?.hashtag}<span class="board_tag">{.hashtag}</span>{/}
+							<span class="board_icon">
+                                { ? .displayRecommendFl == 'y' }<a class="board_icon_1 like btn-like" href="javascript:<!--{ ? gd_is_login() }-->gd_recommend('{req.bdId}',{.sno})<!--{ : }-->alert('회원 로그인을 해주세요');<!--{ / }-->" data-sno="{.sno}"><span>{.recommend}</span></a>{ / }
+								{ ? .displayMemoFl == 'y' }<a class="board_icon_2 btn-memo" data-url="{=.detailLink}" href="javascript:void(0)">{.memoCnt}</a>{ / }
+								{ ? .displayShareFl == 'y' }<a class="board_icon_3" href="javascript:void(0)" onClick="socialShare('http://{=gMall.mallDomain}/board/view.php?ctype={req.ctype}&bdId={req.bdId}&sno={.sno}');">&nbsp;</a>{ / }
+
+                                { ? .displayBottomFl == 'y' }
+                                { ? .displayDetailTitleFl == 'y' }
+								<a class="board_more" href="{=.detailLink}">{ ? .detailTitle }{=.detailTitle}{ : }자세히 보기{ / }</a>
+                                { / }
+                                { / }
+							</span>
+						</div>
+					</div>
+				</li>
+				<!--{ / }-->
+			</ul>
+			<div class="page_btn_box">
+				<button type="button" class="prev_btn" data-page="{req.page - 1}">{=__('이전')}</button>
+				<span class="page_number"><strong>{req.page}</strong> / {bdList.cnt.totalPage}</span>
+				<button type="button" class="next_btn" data-page="{req.page + 1}">{=__('이후')}</button>
+			</div>
+			<!--{ / }-->
+			<!--{ ? !bdList.list }-->
+			<div class="no_list">
+				{=__('게시글이 존재하지 않습니다.')}
+			</div>
+			<!--{ / }-->
+		</div>
+	</div>
+	<form id="frmWritePassword">
+		<div class="cite_layer dn js_list_password_layer">
+			<div class="wrap">
+				<h4>{=__('비밀번호 인증')}</h4>
+				<div>
+					<p>{=__('비밀번호를 입력해 주세요.')}</p>
+					<input type="password" name="writerPw" class="text"/>
+					<div class="btn_box"><a href="javascript:void(0)" class="layer_close_btn js_submit ly_pwok_btn">{=__('확인')}</a></div>
+				</div>
+				<button type="button" class="close" title="{=__('닫기')}">{=__('닫기')}</button>
+			</div>
+		</div>
+	</form>
+	<div id="layerDim" class="dn">&nbsp;</div>
+</div>
+<script type="text/javascript" src="\{=c.PATH_MOBILE_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+        $('.prev_btn').on('click', function() {
+            if ($(this).data('page') > 0) {
+                url = gd_replace_url_param(location.href, 'page', $('.prev_btn').data('page'));
+                location.href = url;
+            }
+        });
+
+        $('.next_btn').on('click', function() {
+            if ($(this).data('page') <= $('input[name="totalPage"]').val()) {
+                url = gd_replace_url_param(location.href, 'page', $('.next_btn').data('page'));
+                location.href = url;
+            }
+        });
+
+        $('.goods_gallery_img img.goodsimg').error(function () {
+            $(this).attr('src', 'img/etc/noimg.png');
+        }).each(function () {
+                $(this).attr("src", $(this).attr("src"));
+		});
+
+
+		$(window).scroll(function (e) {
+			var scroll_y = $(window).scrollTop();
+			if($('.filter_area').offset().top < scroll_y+50){
+				$('.filter_area .inner').addClass('top_fixed');
+			} else {
+				$('.filter_area .inner').removeClass('top_fixed');
+			}			
+		}).scroll();
+
+        $('select[name="category"]').on('change', function()
+        {
+			var url = location.href;
+			url = url.replace('#filter_contents', '');
+			url = gd_replace_url_param(url, 'category', $(this).val());
+			location.href = url + '#filter_contents';
+        });
+
+        $('select[name="sort"]').on('change', function()
+        {
+			var url = location.href;
+			url = url.replace('#filter_contents', '');
+			url = gd_replace_url_param(url, 'sort', $(this).val());
+			location.href = url + '#filter_contents';
+        });
+
+        $('.btn-memo').on('click', function()
+        {
+            event.preventDefault();
+            location.href = $(this).data('url') + '#talk';
+        });
+    });
+    //-->
+</script>+
+
+
+<script>
+    $(function()
+    {
+        // 모아컴즈 : 202208238 : 특정 위치로 스크롤
+        if(location.href.indexOf('#filter_contents') > 0) {
+            var offset = $("#filter_contents").offset(); //해당 위치 반환
+            $("html, body").animate({scrollTop: offset.top - 0}, 100); // 선택한 위치로 이동. 두번째 인자는 0.4초를 의미한다.
+        }
+    });
+</script>

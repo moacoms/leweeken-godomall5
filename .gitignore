@@ -1,0 +1,57 @@
+# 고도몰5 캐시 및 임시 파일
+/data/cache/
+/data/compile/
+/data/session/
+/data/log/
+/data/tmp/
+/data/backup/
+
+# 설정 파일 (보안)
+/conf/db.config.php
+/conf/config.php
+/data/common.php
+/data/config/*.php
+
+# 업로드된 파일
+/data/goods/
+/data/editor/
+/data/board/
+/data/design/
+
+# IDE 및 에디터 설정
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 백업 파일
+*.bak
+*.backup
+*.old
+*.orig
+
+# 로그 파일
+*.log
+error_log
+
+# 압축 파일
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Node.js (필요한 경우)
+node_modules/
+npm-debug.log*
+
+# Composer (필요한 경우)
+/vendor/
+composer.lock
+
+# 기타 제외 파일
+.env
+.htaccess.bak
+robots.txt.bak

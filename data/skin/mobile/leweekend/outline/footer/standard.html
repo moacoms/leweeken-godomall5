@@ -1,0 +1,88 @@
+{*** 하단 기본타입 | main/index.php ***}
+</div>
+	<!-- //contents_wrap -->
+</div>
+<!-- //container -->
+<div id="footer">
+	<footer>
+		<div class="ft_menu_box">
+			<ul class="ft_menu">
+				<li><a href="../service/company.php">{=__('회사소개')}</a></li>
+				<li><a href="../main/html.php?htmid=add/cs.html">{=__('고객센터')}</a></li>
+				<li><a href="{=c.URI_OVERSEAS_HOME}main/index.php?pcView=y">{=__('PC버전')}</a></li>
+				<li><a href="#none" target="_blank">APP다운</a></li>			
+			</ul>
+		</div>
+		<div class="ft_info_box">			
+			<p class="ft_address">
+				<b>{=__('상호')}</b>  {=gMall.companyNm}    <b>{=__('대표')}</b>  {=gMall.ceoNm}<br>
+				<b>{=__('주소')}</b>  {=gMall.address} {=gMall.addressSub}<br>
+				<b>{=__('사업자번호')}</b>  {=gMall.businessNo}<br>
+				<b>{=__('통신판매업신고번호')}</b>  {=gMall.onlineOrderSerial}<br>
+				<b>{=__('개인정보책임자')}</b>  {=gMall.privateNm}<br>
+				<b>{=__('고객센터')}</b>  02-541-7421 / 7422<br>
+				<b>{=__('운영시간')}</b> {=gMall.centerHours}
+			</p>
+			<ul>
+				<li><a href="../service/company.php">{=__('회사소개')}</a></li>	
+				<li><a href="../service/agreement.php">{=__('이용약관')}</a></li>
+				<li><a href="../service/private.php" class="privacy">{=__('개인정보처리방침')}</a></li>
+				<li><a href="../main/html.php?htmid=service/bt_menu4.html">{=__('제휴문의')}</a></li>
+			</ul>
+			<address class="ft_copy">ⓒ www.leweekend.co.kr</address>
+			<div class="shortcut">
+				<a href="#footer" class="js_add_favorite" data-title="{=gMall.mallNm}" style="display:none;">
+					<span style="background-image:url({gMobile.mobileShopIcon});"><em>{gMall.mallNm}</em> {=__('바로가기 아이콘 추가하기')}</span>
+					<iframe id="ifrmAddFavoriteLauncher" src="/blank.php" style="display:none" width="0" height="0"></iframe>
+				</a>
+			</div>
+		</div>
+		<div class="foot_certify">
+			<!--{? gFairTrade['logoFl'] == 'default'}-->
+			<span><a href="https://www.ftc.go.kr/www/cop/bbs/selectBoardList.do?key=201&bbsId=BBSMSTR_000000002320&bbsTyCode=BBST01" target="_blank"><img alt="{=__('공정거래위원회')}" src="../../img/certify/logo_kftc.png"></a></span>
+			<!--{: gFairTrade['logoFl'] == 'upload'}-->
+			<span><img alt="{=__('공정거래위원회')}" src="{=gFairTrade['uploadLogoPath']}"></span>
+			<!--{/}-->
+			<span>{=displaySSLSeal}</span>
+			<span>{=dataEggBanner()}</span>
+			<span>{=dataReceiptBanner}</span>
+		</div>
+		<!-- //foot_certify -->
+	</footer>
+</div>
+<div class="fixed_btn_top"><a onclick="javascript:le_move_top();"><span>TOP</span></a></div>
+{? gCurrentPageName != 'goods/goods_view' && gCurrentPageName != 'order/cart' && gCurrentPageName != 'order/order'}
+<div class="ft_fixed_bar">
+	{?(gd_get('bdId')=='magazine' || gd_get('bdId')=='selecterior') && gCurrentPageName == 'board/list'}
+	<ul>
+		<!--{ @dataBanner('3802491552', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('3474642527', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('2367574694', true) }--><li><a OnClick="javascript:le_copy_url();"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('3968058332', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('1487181896', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+	</ul>
+	{:gd_get('bdId')=='magazine' && gCurrentPageName == 'board/view'}
+	<ul class="ft_fixed_magazine_view">
+		<li><a href="javascript:gd_recommend('{req.bdId}',{req.sno})"><span class="fixed_icon_recommend"><img src="../../img/board_bt_icon_wish.png" border="0" align="absmiddle">{bdView.data.recommend}</span></a></li>
+		<li><a href="#"><span class="fixed_icon_memo"><img src="../../img/board_bt_icon_comment.png" border="0" align="absmiddle">{bdView.data.memoCnt}</span></a></li>
+		<li><a href="#"><span class="fixed_icon_share"><img src="../../img/board_bt_icon_share.png" border="0" align="absmiddle">공유하기</span></a></li>
+	</ul>
+	{:gd_get('bdId')=='selecterior' && gCurrentPageName == 'board/view'}
+	<ul class="ft_fixed_selecterior_view">
+		<li><a href="javascript:gd_recommend('{req.bdId}',{req.sno})"><span class="fixed_icon_recommend"><img src="../../img/board_bt_icon_wish.png" border="0" align="absmiddle">{bdView.data.recommend}</span></a></li>
+		<li><a href="#"><span class="fixed_icon_memo"><img src="../../img/board_bt_icon_comment.png" border="0" align="absmiddle">{bdView.data.memoCnt}</span></a></li>
+		<li><a href="#"><span class="fixed_icon_share"><img src="../../img/board_bt_icon_share.png" border="0" align="absmiddle">공유하기</span></a></li>
+		<li><a class="btn_selecterior_popup_qa"><span class="fixed_icon_qa">상담 신청하기</span></a></li>
+	</ul>
+	{:}
+	<ul>
+		<!--{ @dataBanner('2367574694', true) }--><li><a OnClick="javascript:le_copy_url();"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('2579635086', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('3968058332', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('3474642527', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+		<!--{ @dataBanner('1487181896', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->
+	</ul>
+	{/}
+</div>
+{/}
+<!-- //footer -->

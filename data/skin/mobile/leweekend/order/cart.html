@@ -1,0 +1,971 @@
+{*** 장바구니 | mobile/order/cart.php ***}
+{ # header }
+<div class="le_order_popup">
+	<a class="btn_close"><img src="../img/btn_close.png" alt="{=__('닫기')}"/></a>
+	<div class="popup_cont">
+		<div class="order_popup_1">
+			<h4>수량별 배송</h4>
+			<div>
+				<p>상품 구매수량 별로 배송비가 부여되는 상품입니다. 수량이 늘어나면 수량만큼 배송비가 추가됩니다.</p>		
+			</div>
+		</div>
+		<div class="order_popup_2">
+			<h4>착불 배송</h4>
+			<div>
+				<p>상품을 받을 때 배송비를 지불하는 상품입니다. 주문 시 배송비가 결제되지 않으며, 배송기사에게 직접 지불해주시면 됩니다.</p>
+				<p>예상배송비가 기입되어 있으나 수량, 크기, 무게, 제품 특성 및 지역에 따라 실제 청구 금액과는 차이가 있을 수 있습니다.</p>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="cart">
+	<form id="frmCart" name="frmCart" method="post" target="ifrmProcess">
+		<input type="hidden" name="mode" value=""/>
+		<input type="hidden" name="cart[cartSno]" value=""/>
+		<input type="hidden" name="cart[goodsNo]" value=""/>
+		<input type="hidden" name="cart[goodsCnt]" value=""/>
+		<input type="hidden" name="cart[addGoodsNo]" value=""/>
+		<input type="hidden" name="cart[addGoodsCnt]" value=""/>
+		<!--{ ? couponUse == 'y' }-->
+		<input type="hidden" name="cart[couponApplyNo]" value=""/>
+		<!--{ / }-->
+		<input type="hidden" name="useBundleGoods" value="1" />
+		<!--{ ? cartInfo }-->
+		<div class="le_cart_top">
+			<div class="le_check_all inp_chk">
+				<input type="checkbox" id="le_allCheck"  class="sp le_select_all_goods" checked="checked" data-target-form="#frmCart" />
+				<label class="buyall" for="le_allCheck">{=__('전체선택')}(<strong id="le_cart_selected_goods"></strong>/<strong id="le_cart_tatal_goods"></strong>)</label>
+			</div>
+			<div class="btn_bx">
+				<button type="button" class="cart_select_del_btn" data-action="cartDelete">{=__('선택상품 삭제')}</button>
+			</div>
+		</div>
+		<!--{ @ cartInfo }-->
+		<div class="cart_content_box">
+			<!-- 전체채크 -->
+			<!--{ ? !gGlobal.isFront }--><h4 class="le_cart_sub_title">{=cartScmInfo[.key_]['companyNm']} {=__('배송상품')}</h4><!--{ / }-->
+			{*<div class="allchk">
+				<div class="inp_chk">
+					<input type="checkbox" id="allCheck_{.key_}"  class="sp gd_select_all_goods" checked="checked" data-key="{.key_}" data-target-id="cartSno{.key_}_" data-target-form="#frmCart" />
+					<!--{ ? cartScmCnt > 1 && !gGlobal.isFront }-->
+					<label class="buyall" for="allCheck_{.key_}">{=cartScmInfo[.key_]['companyNm']} {=__('배송상품')}</label>
+					<!--{ / }-->
+				</div>
+			</div>*}
+			<ul class="my_goods">
+				<!--{ @ .value_ }-->
+				<!--{ @ ..value_ }-->
+				<li {*style="margin-bottom:0;<!--{ ? (...equalGoodsNo !== true && (...goodsDeliveryFl == 'y' || (...goodsDeliveryFl == 'n' && ...sameGoodsDeliveryFl == 'y'))) === false}-->margin-top:10px;<!--{ / }-->"*}>
+					<div class="btn_list">
+						<div class="inp_chk">
+						   <input type="checkbox" name="cartSno[]" id="cartSno{.key_}_{=...sno}" value="{=...sno}" class="sp" checked="checked" data-price="{=...price.goodsPriceSubtotal}" data-mileage="{=(...mileage.goodsMileage + ...mileage.memberMileage)}" data-goodsdc="{=...price.goodsDcPrice}" data-memberdc="{=(...price.memberDcPrice + ...price.memberOverlapDcPrice)}" data-coupondc="{...price.couponGoodsDcPrice}" data-possible="{=...orderPossible}" data-goods-key="{=...goodsKey}" data-goods-no="{=...goodsNo}" data-goods-nm="{=gd_remove_only_tag(...goodsNm)}" data-option-nm="{=...optionNm}" data-fixed-sales="{=...fixedSales}" data-sales-unit="{=...salesUnit}" data-fixed-order-cnt="{=...fixedOrderCnt}" data-min-order-cnt="{=...minOrderCnt}" data-max-order-cnt="{=...maxOrderCnt}" data-default-goods-cnt="{=...goodsCnt}"/>
+								<label for="cartSno{.key_}_{=...sno}" class="blind">{=__('선택')}</label>
+						</div>
+						<!--{ ? (couponUse == 'y' && couponConfig['chooseCouponMemberUseType'] != 'member') && ...couponBenefitExcept == 'n' }-->
+						<div id="coupon_apply_{...sno}" class="coupon_btn" style="display:none;">
+							<!--{ ? gd_is_login() === false }-->
+							<button class="cart_coupon_apply btn_alert_login">{=__('쿠폰적용')}</button>
+							<!--{ : }-->
+							<!--{ ? ...memberCouponNo }-->
+							<button class="cart_coupon_cancel btn_coupon_cancel"  data-cartsno="{...sno}"  >{=__('쿠폰취소')}</button>
+							<button data-action="couponApplyLayer" class="cart_coupon_modify js_coupon_order_apply" data-cartsno="{...sno}" >{=__('쿠폰변경')}</button>
+							<!--{ : }-->
+							<button data-action="couponApplyLayer" class="cart_coupon_apply js_coupon_order_apply" data-cartsno="{...sno}">{=__('쿠폰적용')}</button>
+							<!--{ / }-->
+							<!--{ / }-->
+						</div>
+						<!--{ / }-->
+						<div class="select_del_box"><button type="button" class="cart_onedel_btn del" data-target-id="cartSno{.key_}_{=...sno}" data-cartsno="{...sno}">{=__('삭제')}</button></div>
+					</div>
+					<div class="mid_box">
+						<div class="info">							
+							<!--{ ? ...orderPossibleMessageList }-->
+							<div class="order_possible_list">
+								<div class="inner_title">
+									<span class="icon_exclamationmark"></span><strong>{=__('구매 이용 조건 안내')}</strong><button type="button" class="pm_more_btn js_possible_list_toggle">더보기</button>
+									<ul class="dn">
+										<li class="title">{=__('결제 제한 조건 사유')}</li>
+										<!--{@ ...orderPossibleMessageList }-->
+										<li>{=....value_}</li>
+										<!--{/}-->
+									</ul>
+								</div>
+							</div>
+							<!--{ / }-->
+							<div class="itembox">
+								<div class="itemhead">
+									<div class="thmb_box">											
+										<div class="thmb">
+											<a href="../goods/goods_view.php?goodsNo={=...goodsNo}">{=...goodsImage}</a>
+											<!--{ ? ...timeSaleFl }-->
+											<div class="timesale_box">
+												<img src="../img/icon/icon_timesale.png" alt="{=__('타임세일')}">
+												<span class="timetext">{=__('타임세일')}</span>
+											</div>
+											<!--{ / }-->
+										</div>
+									</div>
+								</div>
+								<div class="itembody">
+									<a href="../goods/goods_view.php?goodsNo={=...goodsNo}">
+										<!--{ ? ...duplicationGoods === 'y' }-->
+										<p class="excl">
+											<span class="icon_exclamationmark"></span>
+											<strong class="c_red">{=__('중복 상품')}</strong>
+										</p>
+										<!--{ / }-->
+										<p class="brand">{=...brandNm}</p>
+										<p class="name">{=...goodsNm}</p>
+										<!--{ @ ...option }-->
+										<!--{ ? ....optionName }-->
+										<p>
+											{=....optionName} :
+											{=....optionValue}
+											{*<!--{ ? ((....index_ + 1) == ....size_) && ....optionPrice != 0 && optionPriceFl == 'y' }-->
+											(<!--{ ? ....optionPrice > 0 }-->+<!--{ / }-->{=gd_global_currency_display(....optionPrice)})
+											<!--{ / }-->*}
+											<!--{ ? ((....index_ + 1) == ....size_) }-->
+												<!--{ ? empty(....optionSellStr) === false }-->[{=....optionSellStr}]<!--{ / }--><!--{ ? empty(....optionDeliveryStr) === false }-->[{=....optionDeliveryStr}]<!--{ / }-->
+											<!--{ / }-->
+										</p>
+										<!--{ / }-->
+										<!--{ / }-->
+										<!--{ @ ...optionText }-->
+										<!--{ ? ....optionValue }-->
+										<p>
+											{=....optionName} :
+											{=....optionValue}
+											{*<!--{ ? ....optionTextPrice != 0 && optionPriceFl == 'y' }-->
+											(<!--{ ? ....optionTextPrice > 0 }-->+<!--{ / }-->{=gd_global_currency_display(....optionTextPrice)})
+											<!--{ / }-->*}
+										</p>
+										<!--{ / }-->
+										<!--{ / }-->									
+									<strong class="prc">
+									<b class="le_cart_percent">[30%]</b>
+										<!--{ ? empty(...goodsPriceString) === false }-->
+										{=...goodsPriceString}
+										<!--{ : }-->
+										{=gd_global_currency_display((...price['goodsPriceSum'] + ...price['optionPriceSum'] + ...price['optionTextPriceSum']))}
+										<!--{ ? gGlobal.isFront }-->
+										<br><small>{=gd_global_add_currency_display((...price['goodsPriceSum'] + ...price['optionPriceSum'] + ...price['optionTextPriceSum']))}</small>
+										<!--{ / }-->
+										<!--{ / }-->
+									</strong>
+										<p class="le_goods_cnt">{=__('수량')} : {=number_format(...goodsCnt)}개</p>
+										<div class="le_cart_delivery">
+											배송비
+											<!--{ ? ...goodsDeliveryFl === 'y' }-->
+											
+											<!--{ ? ...index_ == '0' }-->
+											<!--{ ? setDeliveryInfo[..key_]['fixFl'] === 'free' }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											<!--{ ? setDeliveryInfo[..key_]['goodsDeliveryWholeFreeFl'] === 'y' }-->
+											{=__('조건에 따른 배송비 무료')}
+											<!--{ ? empty(setDeliveryInfo[..key_]['goodsDeliveryWholeFreePrice']) === false }-->
+											<!--({=gd_global_currency_display(setDeliveryInfo[..key_]['goodsDeliveryWholeFreePrice'])})-->
+											<!--{ / }-->
+											<!--{ : }-->
+											<!--{ ? setDeliveryInfo[..key_]['goodsDeliveryCollectFl'] === 'later' }-->											
+											<!--{ ? empty(setDeliveryInfo[..key_]['goodsDeliveryCollectPrice']) === false }-->
+											{=gd_global_currency_display(setDeliveryInfo[..key_]['goodsDeliveryCollectPrice'])}
+											<!--{ / }-->
+											<!--{ : }-->											
+											<!--{ ? empty(setDeliveryInfo[..key_]['goodsDeliveryPrice']) === true }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											{=gd_global_currency_display(setDeliveryInfo[..key_]['goodsDeliveryPrice'])}
+											<!--{ / }-->
+											<!--{ / }-->											
+											<!--{ / }-->
+											<!--{ / }-->
+											{*<!--{ ? empty(setDeliveryInfo[..key_]['goodsDeliveryMethodFlText']) === false }-->
+											({setDeliveryInfo[..key_]['goodsDeliveryMethodFlText']}-<!--{ ? setDeliveryInfo[..key_]['goodsDeliveryCollectFl'] === 'later' && empty(setDeliveryInfo[..key_]['goodsDeliveryCollectPrice']) === false }-->{=__('착불')}<!--{ : }-->{=__('선결제')}<!--{ / }-->)
+											<!--{ / }-->*}
+											{?setDeliveryInfo[..key_]['goodsDeliveryMethod']!='무료배송'}
+											({=setDeliveryInfo[..key_]['goodsDeliveryMethod']})
+											{/}
+											<!--{ / }-->
+											
+											<!--{ : }-->
+											
+											<!--{ ? ...sameGoodsDeliveryFl === 'y' }-->
+											<!--{ ? ...equalGoodsNo === true }-->
+											
+											<!--{ ? setDeliveryInfo[..key_][...goodsNo]['fixFl'] === 'free' }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											<!--{ ? setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryWholeFreeFl'] === 'y' }-->
+											{=__('조건에 따른 배송비 무료')}
+											<!--{ ? empty(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryWholeFreePrice']) === false }-->
+											<!--({=gd_global_currency_display(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryWholeFreePrice'])})-->
+											<!--{ / }-->
+											<!--{ : }-->											
+											<!--{ ? setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryCollectFl'] === 'later' }-->
+											<!--{ ? empty(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryCollectPrice']) === false }-->
+											{=gd_global_currency_display(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryCollectPrice'])}
+											<!--{ / }-->
+											<!--{ : }-->
+											<!--{ ? empty(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryPrice']) === true }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											{=gd_global_currency_display(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryPrice'])}
+											<!--{ / }-->
+											<!--{ / }-->
+											<!--{ / }-->
+											<!--{ / }-->
+											
+											{?setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryMethod']!='무료배송'}
+											({=setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryMethod']})
+											{/}
+											{*<!--{ ? empty(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryMethodFlText']) === false }-->
+											({setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryMethodFlText']}-<!--{ ? setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryCollectFl'] === 'later' && empty(setDeliveryInfo[..key_][...goodsNo]['goodsDeliveryCollectPrice']) === false }-->{=__('착불')}<!--{ : }-->{=__('선결제')}<!--{ / }-->)
+											<!--{ / }-->*}
+											<!--{ / }-->
+											<!--{ : }-->
+											<!--{ ? ...goodsDeliveryFixFl === 'free' }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											<!--{ ? ...goodsDeliveryWholeFreeFl === 'y' }-->
+											{=__('조건에 따른 배송비 무료')}
+											<!--{ ? empty(...price['goodsDeliveryWholeFreePrice']) === false }-->
+											<!--<br/>({=gd_global_currency_display(...price['goodsDeliveryWholeFreePrice'])})-->
+											<!--{ / }-->
+											<!--{ : }-->
+											<!--{ ? ...goodsDeliveryCollectFl === 'later' }-->
+											<!--{ ? empty(...price['goodsDeliveryCollectPrice']) === false }-->
+											{=gd_global_currency_display(...price['goodsDeliveryCollectPrice'])}
+											<!--{ / }-->
+											<!--{ : }-->
+											<!--{ ? empty(...price['goodsDeliveryPrice']) === true }-->
+											{=__('무료배송')}
+											<!--{ : }-->
+											{=gd_global_currency_display(...price['goodsDeliveryPrice'])}
+											<!--{ / }-->
+											<!--{ / }-->
+											{?...goodsDeliveryMethod!='무료배송'}
+											({=...goodsDeliveryMethod})
+											{/}
+											<!--{ / }-->
+											<!--{ / }-->
+											{? is_numeric(...price['goodsDutySum'])}
+											<br>
+											관부가세 {=gd_global_currency_display(...price['goodsDutySum'])}
+											{ / }
+											{*<!--{ ? empty(...goodsDeliveryMethodFlText) === false }-->
+											({...goodsDeliveryMethodFlText}-<!--{ ? ...goodsDeliveryCollectFl === 'later' && empty(...price['goodsDeliveryCollectPrice']) === false }-->{=__('착불')}<!--{ : }-->{=__('선결제')}<!--{ / }-->)
+											<!--{ / }-->*}
+											<!--{ / }-->
+											<!--{ / }-->
+										</div>
+									</a>
+									
+									<div class="option_btn">
+										<button data-key="optionViewLayer" class="cart_option_modify js_option_layer"  <!--{ ? ...memberCouponNo }--> data-coupon='use' <!--{ : }--> data-goodsno="{...goodsNo}" data-sno="{...sno}"  <!--{ / }-->>
+										{=__('옵션변경')}
+										</button>
+									
+										<!--{ ? (couponUse == 'y' && couponConfig['chooseCouponMemberUseType'] != 'member') && ...couponBenefitExcept == 'n' }-->
+										<div id="coupon_apply_{...sno}" class="coupon_btn">
+											<!--{ ? gd_is_login() === false }-->
+											<!--{ : }-->
+											<!--{ ? ...memberCouponNo }-->
+											<button class="cart_coupon_cancel btn_coupon_cancel"  data-cartsno="{...sno}"  >{=__('쿠폰취소')}</button>
+											<!--{ : }-->
+											<!--{ / }-->
+											<!--{ / }-->
+										</div>
+										<!--{ / }-->
+									</div>
+								</div>
+							</div>
+							<!--{ ? empty(...addGoods) === false }-->
+							<div class="add_goods_box">
+								<p class="add_title">{=__('추가상품')}</p>
+								<ul class="add_goods_list">
+									<!--{ @ ...addGoods }-->
+									<li>
+										<a href="#goods">
+											<div class="add_goods_img">{=....addGoodsImage}</div>
+											<div class="add_goods_content">
+												<span class="title">{=....addGoodsNm} {=....optionNm}</span>
+												<!--{ ? ....optionNm }-->
+												<div class="add_goods_option">옵션: {=....optionNm}</div>
+												<!--{ / }-->
+												<div class="add_goods_text">
+													<span class="goods_number">{=__('주문 수량')} : <em>{=number_format(....addGoodsCnt)}</em>{=__('개')}</span>
+													<span class="goods_price"><em>
+														<!--{ ? empty(...goodsPriceString) === false }-->
+														{=gd_global_currency_display(0)}
+														<!--{ : }-->
+														{=gd_global_currency_display((....addGoodsPrice * ....addGoodsCnt))}<!--{ / }--></em></span>
+												</div>
+											</div>
+										</a>
+									</li>
+									<!--{ / }-->
+								</ul>
+							</div>
+							<!--{ / }-->
+						</div>
+					</div>
+				</li>
+				<!--{ / }-->
+				<!--{ / }-->
+			</ul>
+			
+			<div class="supplier_total le_cart_sub_total">
+				<span>{=__('총 %s개의 상품금액', '<strong>' + number_format(cartScmGoodsCnt[.key_]) + '</strong>')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmGoodsPrice[.key_])}</strong>{=gd_currency_string()}</span>
+				<!--{ ? totalScmGoodsDcPrice[.key_] > 0 }-->
+				<span>- {=__('상품할인')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmGoodsDcPrice[.key_])}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+				<!--{ ? (totalScmMemberDcPrice[.key_] + totalScmMemberOverlapDcPrice[.key_]) > 0 }-->
+				<span>- {=__('회원할인')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format((totalScmMemberDcPrice[.key_] + totalScmMemberOverlapDcPrice[.key_]))}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+
+				<!--{ ? totalScmCouponGoodsDcPrice[.key_] > 0 }-->
+				<span>- {=__('쿠폰할인')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmCouponGoodsDcPrice[.key_])}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+				<!--{ ? totalScmMyappDcPrice[.key_] > 0 }-->
+				<span>- {=__('모바일앱할인')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmMyappDcPrice[.key_])}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+				<!--{ ? totalScmGoodsDuty[.key_] > 0 }-->
+				<span>+ {=__('관부가세')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmGoodsDuty[.key_])}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+				<!--{ ? !gGlobal.isFront }-->
+				<span> + {=__('배송비')} {=gd_global_currency_symbol()}<strong>{=gd_global_money_format(totalScmGoodsDeliveryCharge[.key_])}</strong>{=gd_global_currency_string()}</span>
+				<!--{ / }-->
+				<span class="c_red"> = {=gd_global_currency_symbol()}<strong class="total">{=gd_global_money_format(totalScmGoodsPrice[.key_] - totalScmGoodsDcPrice[.key_] - totalScmMemberDcPrice[.key_] - totalScmMemberOverlapDcPrice[.key_] - totalScmCouponGoodsDcPrice[.key_] - totalScmMyappDcPrice[.key_] + totalScmGoodsDeliveryCharge[.key_] + totalScmGoodsDuty[.key_])}</strong>{=gd_global_currency_string()}</span>
+			</div>
+		</div>
+		<!--{ / }-->
+		<div class="my_buy">
+			<dl>
+				<dt>{=__('총 상품금액')}</dt>
+				<dd><strong>{=gd_global_currency_symbol()}<span id="totalGoodsPrice">{=gd_global_money_format(totalGoodsPrice)}</span>{=gd_global_currency_string()}</strong></dd>
+			</dl>
+			<!--{ ? totalGoodsDcPrice > 0 }-->
+			<dl>
+				<dt>{=__('상품할인')}</dt>
+				<dd><strong>(-) {=gd_global_currency_symbol()}<span id="totalGoodsDcPrice">{=gd_global_money_format(totalGoodsDcPrice)}</span>{=gd_global_currency_string()}</strong></dd>
+			</dl>
+			<!--{ / }-->
+			<!--{ ? totalSumMemberDcPrice > 0 }-->
+			<dl>
+				<dt>{=__('회원할인')}</dt>
+				<dd><strong>(-) {=gd_global_currency_symbol()}<span id="totalMinusMember">{=gd_global_money_format(totalSumMemberDcPrice)}</span>{=gd_global_currency_string()}</strong></dd>
+			</dl>
+			<!--{ / }-->
+			<!--{ ? totalCouponGoodsDcPrice > 0 }-->
+			<dl>
+				<dt>{=__('쿠폰할인')}</dt>
+				<dd><strong>(-) {=gd_global_currency_symbol()}<span id="totalCouponGoodsDcPrice">{=gd_global_money_format(totalCouponGoodsDcPrice)}</span>{=gd_global_currency_string()}</strong></dd>
+			</dl>
+			<!--{ / }-->
+			<!--{ ? totalMyappDcPrice > 0 }-->
+			<dl>
+				<dt>{=__('모바일앱할인')}</dt>
+				<dd><strong>(-) {=gd_global_currency_symbol()}<span id="totalMyappDcPrice">{=gd_global_money_format(totalMyappDcPrice)}</span>{=gd_global_currency_string()}</strong></dd>
+			</dl>
+			<!--{ / }-->
+			<!--{ ? !gGlobal.isFront }-->
+			<dl>
+				<dt>{=__('총 배송비')}</dt>
+				<dd id="deliveryCalculateNone">
+					<strong>{=gd_global_currency_symbol()}<span id="totalDeliveryCharge">{=gd_global_money_format(totalDeliveryCharge)}</span>{=gd_global_currency_string()}</strong>
+				</dd>
+			</dl>
+			<!--{ ? gd_is_login() === true && mileage.useFl == 'y' }-->
+			<dl>
+				<dt>{=__('적립예정')} {=mileage.name}</dt>
+				<dd><strong> <span id="totalGoodsMileage">{=gd_global_money_format(totalMileage)}</span> {=mileage.unit}</strong></dd>
+			</dl>
+			<!--{ / }-->
+			<!--{ / }-->
+			<dl class="le_cart_tax">
+				<dt>{=__('총 관부가세')}</dt>
+				<dd><strong><span>{=gd_global_money_format(totalGoodsDuty)}</span> {=mileage.unit}</strong></dd>
+			</dl>
+			<dl class="total">
+				<dt>{=__('총 결제금액')}</dt>
+				<dd>
+					<strong>{=gd_global_currency_symbol()}<span id="totalSettlePrice">{=gd_global_money_format(totalSettlePrice)}</span>{=gd_global_currency_string()}<br><small>{=gd_global_add_currency_display(totalSettlePrice)}</small></strong>
+				</dd>
+			</dl>
+			<span id="deliveryChargeText"></span>
+		</div>
+		<div class="btn_wish_bx">
+			<button type="button" class="cart_select_order_btn" data-action="orderSelect">{=__('구매하기')}</button>
+			{*<button type="button" class="cart_all_order_btn" data-action="orderAll">{=__('전체주문')}</button>*}
+		</div>
+
+		<div class="btn_payco">
+			<div>{payco}</div>
+			<div>{naverPay}</div>
+		</div>
+		<!--{ : }-->
+		<div class="no_data">
+			<p><strong>{=__('장바구니에 담긴 상품이 없습니다.')}</strong></p>
+		</div>
+		<!--{ / }-->
+	</form>
+</div>
+
+<script type="text/javascript">
+    <!--
+    $(document).ready(function () {
+
+        $(".my_goods .del").on('click',function (e){
+            $('input:checkbox').prop("checked",false);
+            $("#"+$(this).data('target-id')).prop("checked",true);
+            gd_cart_process('cartDelete');
+        });
+
+        $(".btn_wish_bx button").on('click',function (e){
+            if($(this).data('action') =='orderAll') {
+                gd_order_all();
+            } else {
+                gd_cart_process($(this).data('action'));
+            }
+        });
+        <!--{ ? couponUse == 'y' }-->
+        // 쿠폰 적용/변경 레이어
+        $('.js_coupon_order_apply').on('click', function(e){
+
+            var params = {
+                mode: 'coupon_apply',
+                cartSno: $(this).data('cartsno'),
+            };
+
+            $('#popupCouponApply').modal({
+                remote: '/order/layer_coupon_apply.php',
+                cache: false,
+                type : 'post',
+                params: params,
+                show: true
+            });
+        });
+
+        // 쿠폰 취소
+        $('.btn_coupon_cancel').bind('click', function(e){
+            var cartSno = $(this).data('cartsno');
+            $('[name="cart[cartSno]"]').val(cartSno);
+            $('#frmCart input[name=\'mode\']').val('couponDelete');
+            $('#frmCart').attr('method', 'post');
+            $('#frmCart').attr('target', 'ifrmProcess');
+            $('#frmCart').attr('action', '../order/cart_ps.php');
+            $('#frmCart').submit();
+
+            return false;
+        });
+        <!--{ / }-->
+        // 로그인 서비스에 대한 체크
+        $(document).on('click','.btn_alert_login',function (e){
+            alert("{=__('로그인하셔야 본 서비스를 이용하실 수 있습니다.')}");
+            document.location.href = "../member/login.php";
+            return false;
+        });
+        // 숫자 체크
+        //$('input[name*=\'goodsCnt\']').number_only();
+
+        <!--{ ? empty(cartCnt) === false }-->
+        // 선택한 상품에 따른 금액 계산
+        var totalDeliveryCharge = numeral().unformat($('#totalDeliveryCharge').text());
+        $('.gd_select_all_goods, input:checkbox[name="cartSno[]"]').click(function () {
+            // 체크박스 전체 선택상태에 따른 체크박스 변경처리
+            var checkedCount = 0;
+            var $eachCheckBox = $(this).closest('.cart_content_box').find('ul.my_goods li input[name="cartSno[]"]:checkbox');
+            // 전체 및 개별 상품 선택 처리
+            if ($(this).hasClass('gd_select_all_goods')) {
+                var allCheckFl = $(this).prop('checked');
+                $eachCheckBox.each(function() {
+                    $(this).prop('checked', allCheckFl);
+                });
+            } else {
+                $eachCheckBox.each(function(idx) {
+                    if ($(this).prop('checked') === true) {
+                        checkedCount++;
+                    }
+                });
+                if ($eachCheckBox.length == checkedCount) {
+                    $(this).closest('.cart_content_box').find('.allchk input[id*=allCheck_]').prop('checked', true);
+                } else {
+                    $(this).closest('.cart_content_box').find('.allchk input[id*=allCheck_]').prop('checked', false);
+                }
+            }
+
+            window.setTimeout(function(){
+                $.ajax({
+                    method: "POST",
+                    cache: false,
+                    url: "../order/cart_ps.php",
+                    data: "mode=cartSelectCalculation&" + $('#frmCart input:checkbox[name="cartSno[]"]:checked').serialize(),
+                    dataType: 'json',
+                    beforeSend: function(){
+                        $('input[name="cartSno[]"], .gd_select_all_goods').prop('disabled', true);
+                    }
+                }).success(function (data) {
+                    $('#totalGoodsCnt').html(numeral(data.cartCnt).format());
+                    $('#totalGoodsPrice').html(gd_money_format(data.totalGoodsPrice));
+                    $('#totalGoodsDcPrice').html(gd_money_format(data.totalGoodsDcPrice));
+                    $('#totalMinusMember').html(gd_money_format(data.totalMemberDcPrice));
+                    $('#totalCouponGoodsDcPrice').html(gd_money_format(data.totalCouponGoodsDcPrice));
+                    $('#totalMyappDcPrice').html(gd_money_format(data.totalMyappDcPrice));
+                    $('#totalSettlePrice').html(gd_money_format(data.totalSettlePrice));
+                    $('#totalGoodsMileage').html(gd_money_format(data.totalMileage));
+                    $('#deliveryChargeText').html('');
+                    $('#totalDeliveryCharge').html(gd_money_format(data.totalDeliveryCharge));
+                    $('input[name="cartSno[]"], .gd_select_all_goods').prop('disabled', false);
+                }).error(function (e) {
+                    alert(e);
+                    $('input[name="cartSno[]"], .gd_select_all_goods').prop('disabled', false);
+                });
+            }, 200);
+        });
+
+        <!--{ / }-->
+
+
+        $('.js_option_layer').on('click', function(e){
+            if($(this).data('coupon') == 'use') {
+                alert("{=__('쿠폰 적용 취소 후 옵션 변경 가능합니다.')}")
+                return false;
+            } else {
+                var params = {
+                    type : 'cart',
+                    sno: $(this).data('sno'),
+                    goodsNo: $(this).data('goodsno')
+                };
+
+                $('#popupOption').modal({
+                    remote: '../goods/layer_option.php',
+                    cache: false,
+                    params: params,
+                    type : 'POST',
+                    show: true
+                });
+
+            }
+        });
+
+		$('.js_possible_list_toggle').bind('click',function (e) {
+			e.preventDefault();
+			if($(this).closest('div').find('ul').is(':visible')){
+				$(this).removeClass('active');
+			}
+			else {
+				$(this).addClass('active');
+			}
+
+			$(this).closest('div').find('ul').toggle();
+		})
+
+		// leweekend 팝업
+		$('.cart .cart_content_box .le_cart_sub_title .btn_popup').click(function(){
+			$('.le_order_popup .popup_cont .order_popup_'+$(this).data('index')).show();
+			$('.le_order_popup').addClass('show');
+		});
+		$('.le_order_popup .btn_close').click(function(){
+			$('.le_order_popup').removeClass('show');
+			$('.le_order_popup .popup_cont > div').hide();
+		});
+
+		// leweekend 전체선택
+		if($('#le_cart_tatal_goods').length>0){
+			$('#le_cart_tatal_goods').text($('.cart .cart_content_box .my_goods li .mid_box .info').length);
+			le_cart_selected_goods();
+		}
+		<!--{ ? empty(cartCnt) === false }-->
+		$('.le_select_all_goods, input:checkbox[name="cartSno[]"]').click(function () {
+			var checkedCount = 0;
+            var $eachCheckBox = $('.cart .cart_content_box ul.my_goods li input[name="cartSno[]"]:checkbox');
+            // 전체 및 개별 상품 선택 처리
+            if ($(this).hasClass('le_select_all_goods')) {
+                var allCheckFl = $(this).prop('checked');
+                $eachCheckBox.each(function() {
+                    $(this).prop('checked', allCheckFl);
+                });
+            } else {
+                $eachCheckBox.each(function(idx) {
+                    if ($(this).prop('checked') === true) {
+                        checkedCount++;
+                    }
+                });
+                if ($eachCheckBox.length == checkedCount) {
+                    $('.le_select_all_goods').prop('checked', true);
+                } else {
+                    $('.le_select_all_goods').prop('checked', false);
+                }
+            }
+			le_cart_selected_goods();
+		});
+		<!--{ / }-->
+    });
+
+
+	function le_cart_selected_goods(){
+		var checked_cnt = 0;
+		$('.my_goods > li').find('.btn_list .inp_chk input').each(function(){
+			if($(this).prop("checked")==true) checked_cnt++;
+		});
+		$('#le_cart_selected_goods').text(checked_cnt);
+	}
+
+    /**
+     * 선택 상품 처리
+     */
+    function gd_cart_process(mode) {
+        <!--{ ? empty(cartCnt) === true }-->
+        alert("{=__('장바구니에 담겨있는 상품이 없습니다.')}");
+        <!--{ : }-->
+        // 선택한 상품 개수
+        var checkedCnt = $('input:checkbox[name="cartSno[]"]:checked').length;
+
+        console.log(mode);
+        console.log(checkedCnt);
+
+        // 모드에 따른 메시지 및 처리
+        if (mode == 'cartDelete') {
+            msg = "{=__('상품을 장바구니에서 삭제 하시겠습니까?')}";
+        } else if (mode == 'cartToWish') {
+            msg = "{=__('상품을 찜리스트에 담으시겠습니까?')}";
+        } else if (mode == 'orderSelect') {
+            msg = "{=__('상품만 주문합니다.')}";
+
+            var alertMsg = gd_cart_cnt_info();
+            if (alertMsg) {
+                alert(alertMsg);
+                return false;
+            }
+
+            // 구매 불가 체크
+            var orderPossible = 'y';
+            var chkCartSno = []; // 쿠폰 유효성 체크시 사용
+            $('input:checkbox[name="cartSno[]"]:checked').each(function() {
+                if ($(this).data('possible') == 'n') {
+                    orderPossible = 'n';
+                } else {
+                    chkCartSno.push($(this).val());
+                }
+            });
+            if (orderPossible == 'n') {
+                alert("{=__('구매 불가능한 상품이 존재합니다.%s장바구니 상품을 확인해 주세요!', '\n')}");
+                return false;
+            }
+
+            if (parseInt(checkedCnt) == parseInt({=cartCnt})) {
+                // 쿠폰 사용기간 체크
+                if ($('.btn_coupon_cancel').length > 0) {
+                    var checkCouponType = false;
+                    $.ajax({
+                        method: "POST",
+                        cache: false,
+                        async: false,
+                        url: "../order/cart_ps.php",
+                        data: {mode: 'CheckCouponTypeArr', cartSno : chkCartSno },
+                        success: function (data) {
+                            checkCouponType = data.isSuccess;
+                        },
+                        error: function (e) {
+                        }
+                    });
+
+                    if(checkCouponType) {
+                        alert('사용기간이 만료된 쿠폰이 포함되어 있어 제외 후 진행합니다.');
+                    }
+                }
+
+                <!--{ ? gd_is_login() === false }-->
+                $('#frmCart input[name=\'mode\']').val(mode);
+                $('#frmCart').attr('method', 'post');
+                $('#frmCart').attr('target', 'ifrmProcess');
+                $('#frmCart').attr('action', '../order/cart_ps.php');
+                $('#frmCart').submit();
+                <!--{ : }-->
+                location.href='../order/order.php';
+                <!--{ / }-->
+                return true;
+            }
+        } else {
+            return false;
+        }
+
+        if (checkedCnt == 0) {
+            alert("{=__('선택하신 상품이 없습니다.')}");
+            return false;
+        } else {
+            if (confirm(__('선택하신 %i개', checkedCnt) + " " + msg) === true) {
+                $('#frmCart input[name=\'mode\']').val(mode);
+                $('#frmCart').attr('method', 'post');
+                $('#frmCart').attr('target', 'ifrmProcess');
+                $('#frmCart').attr('action', '../order/cart_ps.php');
+                $('#frmCart').submit();
+            }
+            return true;
+        }
+        <!--{ / }-->
+    }
+
+    /**
+     * 전체 상품 주문
+     *
+     */
+    function gd_order_all() {
+        <!--{ ? empty(cartCnt) === true }-->
+        alert("{=__('장바구니에 담겨있는 상품이 없습니다.')}");
+        <!--{ : }-->
+        var alertMsg = gd_cart_cnt_info('all');
+        if (alertMsg) {
+            alert(alertMsg);
+            return false;
+        }
+        <!--{ ? orderPossible === true }-->
+        // 쿠폰 유효성 체크시 사용
+        var chkCartSno = [];
+        $('#frmCart  input:checkbox[name="cartSno[]"]:checked').each(function() {
+            chkCartSno.push($(this).val());
+        });
+
+        // 쿠폰 사용기간 체크
+        if ($('.btn_coupon_cancel').length > 0) {
+            var checkCouponType = false;
+            $.ajax({
+                method: "POST",
+                cache: false,
+                async: false,
+                url: "../order/cart_ps.php",
+                data: {mode: 'CheckCouponTypeArr', cartSno : chkCartSno },
+                success: function (data) {
+                    checkCouponType = data.isSuccess;
+                },
+                error: function (e) {
+                }
+            });
+
+            if(checkCouponType) {
+                alert('사용기간이 만료된 쿠폰이 포함되어 있어 제외 후 진행합니다.');
+            }
+        }
+
+        <!--{ ? gd_is_login() === false }-->
+        $('input[name="cartSno[]"]').prop('checked', true);
+        $('#frmCart input[name=\'mode\']').val('orderSelect');
+        $('#frmCart').attr('method', 'post');
+        $('#frmCart').attr('target', 'ifrmProcess');
+        $('#frmCart').attr('action', '../order/cart_ps.php');
+        $('#frmCart').submit();
+        <!--{ : }-->
+        location.href='../order/order.php';
+        <!--{ / }-->
+        <!--{ : }-->
+        <!--{ ? orderPossibleMessage }-->
+        alert("{=__(orderPossibleMessage)}");
+        <!--{ : }-->
+        alert("{=__('구매 불가능한 상품이 존재합니다.%s장바구니 상품을 확인해 주세요!', '\n')}");
+        <!--{ / }-->
+        <!--{ / }-->
+        <!--{ / }-->
+    }
+
+	function gd_cart_cnt_info(mode) {
+		var target = 'input[name="cartSno[]"]';
+		if (mode != 'all') target += ':checked';
+		var stockCheckFl = false;
+		var cartSno = [];
+
+		var goodsCntData = [];
+		$.each($(target), function(){
+			var $goodsCnt = $(this);
+			var goodsKey = $goodsCnt.data('goods-key');
+			if (goodsCntData[goodsKey]) {
+				stockCheckFl = true;
+				goodsCntData[goodsKey] += $goodsCnt.data('default-goods-cnt');
+			} else {
+				cartSno[goodsKey] = [];
+				goodsCntData[goodsKey] = $goodsCnt.data('default-goods-cnt');
+			}
+			cartSno[goodsKey].push($(this).val());
+		});
+
+		var msgByUnit = [];
+		var msgByCnt = [];
+		var msg;
+		$.each(goodsCntData, function(index, value){
+			if (_.isUndefined(value)) return true;
+
+			var $data = $(target + '[data-goods-key="' + index + '"]');
+
+			if ($data.data('fixed-sales') == 'goods') {
+				if (value % $data.data('sales-unit') > 0) {
+					msg = $data.data('goods-nm') + ' ' + $data.data('sales-unit') + __('개');
+					msgByUnit['goods'] = msgByUnit['goods'] ? msgByUnit['goods'] + '\n' + msg : msg;
+				}
+			} else {
+				$.each($data, function(){
+					if ($(this).data('default-goods-cnt') % $(this).data('sales-unit') > 0) {
+						msg = $(this).data('goods-nm') + '(' + $(this).data('option-nm') + ')' + ' ' + $(this).data('sales-unit') + __('개');
+						msgByUnit['option'] = msgByUnit['option'] ? msgByUnit['option'] + '\n' + msg : msg;
+					}
+				});
+			}
+			if ($data.data('fixed-order-cnt') == 'goods') {
+				if ($data.data('min-order-cnt') > 1 && $data.data('min-order-cnt') > value) {
+					msg = __('%1$s 상품당 최소 %2$s개 이상', [$data.data('goods-nm'), $data.data('min-order-cnt')]);
+					msgByCnt['goods'] = msgByCnt['goods'] ? msgByCnt['goods'] + '\n' + msg : msg;
+				}
+				if ($data.data('max-order-cnt') > 0 && $data.data('max-order-cnt') < value) {
+					msg = __('%1$s 상품당 최대 %2$s개 이하', [$data.data('goods-nm'), $data.data('max-order-cnt')]);
+					msgByCnt['goods'] = msgByCnt['goods'] ? msgByCnt['goods'] + '\n' + msg : msg;
+				}
+			} else if ($data.data('fixed-order-cnt') == 'id') {
+				var params = {
+					mode: 'check_memberOrderGoodsCount',
+					goodsNo: $data.data('goods-no'),
+				};
+				$.ajax({
+					method: "POST",
+					async: false,
+					cache: false,
+					url: '../order/order_ps.php',
+					data: params,
+					success: function (data) {
+						// error 메시지 예외 처리용
+						if (!_.isUndefined(data.error) && data.error == 1) {
+							alert(data.message);
+							return false;
+						}
+
+						if ($data.data('min-order-cnt') > 1 && $data.data('min-order-cnt') > (value + data.count)) {
+							msg = __('%1$s ID당 최소 %2$s개 이상', [$data.data('goods-nm'), $data.data('min-order-cnt')]);
+							msgByCnt['id'] = msgByCnt['id'] ?  msgByCnt['id'] + '\n' + msg : msg;
+						} else if ($data.data('min-order-cnt') > 1 && $data.data('min-order-cnt') > value) {
+							msg = __('%1$s ID당 최소 %2$s개 이상', [$data.data('goods-nm'), $data.data('min-order-cnt')]);
+							msgByCnt['id'] = msgByCnt['id'] ?  msgByCnt['id'] + '\n' + msg : msg;
+						} else if ($data.data('max-order-cnt') > 0 && $data.data('max-order-cnt') < (value + data.count)) {
+							msg = __('%1$s ID당 최대 %2$s개 이하', [$data.data('goods-nm'), $data.data('max-order-cnt')]);
+							msgByCnt['id'] = msgByCnt['id'] ?  msgByCnt['id'] + '\n' + msg : msg;
+						} else if ($data.data('max-order-cnt') > 0 && $data.data('max-order-cnt') < value) {
+							msg = __('%1$s ID당 최대 %2$s개 이하', [$data.data('goods-nm'), $data.data('max-order-cnt')]);
+							msgByCnt['id'] = msgByCnt['id'] ?  msgByCnt['id'] + '\n' + msg : msg;
+						}
+					},
+					error: function (data) {
+						alert(data.message);
+					}
+				});
+			} else {
+				$.each($data, function(){
+					if ($(this).data('min-order-cnt') > 1 && $(this).data('min-order-cnt') > $(this).data('default-goods-cnt')) {
+						msg = __('%1$s(%2$s) 옵션당 최소 %3$s개 이상', [$(this).data('goods-nm'), $(this).data('option-nm'), $(this).data('min-order-cnt')]);
+						msgByCnt['option'] = msgByCnt['option'] ?  msgByCnt['option'] + '\n' + msg : msg;
+					}
+					if ($(this).data('max-order-cnt') > 0 && $(this).data('max-order-cnt') < $(this).data('default-goods-cnt')) {
+						msg = __('%1$s(%2$s) 옵션당 최대 %3$s개 이하', [$(this).data('goods-nm'), $(this).data('option-nm'), $(this).data('max-order-cnt')]);
+						msgByCnt['option'] = msgByCnt['option'] ?  msgByCnt['option'] + '\n' + msg : msg;
+					}
+				});
+			}
+		});
+
+		var alertMsg = [];
+		var msg;
+		if (msgByUnit['option']) {
+			msg = __('옵션기준');
+			msg += '\n';
+			msg += __('%1$s단위로 묶음 주문 상품입니다.', msgByUnit['goods']);
+			alertMsg.push(msg);
+		}
+		if (msgByUnit['goods']) {
+			msg = __('상품기준');
+			msg += '\n';
+			msg += __('%1$s단위로 묶음 주문 상품입니다.', msgByUnit['goods']);
+			alertMsg.push(msg);
+		}
+		if (alertMsg.length) {
+			return alertMsg.join('\n\n');
+		}
+
+		if (msgByCnt['option']) {
+			if (msgByCnt['goods'] || msgByCnt['id']) {
+				alertMsg.push(__('%1$s', msgByCnt['option']));
+			} else {
+				alertMsg.push(__('%1$s구매가능합니다.', msgByCnt['option']));
+			}
+		}
+		if (msgByCnt['goods']) {
+			if (msgByCnt['id']) {
+				alertMsg.push(__('%1$s', msgByCnt['goods']));
+			} else {
+				alertMsg.push(__('%1$s구매가능합니다.', msgByCnt['goods']));
+			}
+		}
+		if (msgByCnt['id']) {
+			alertMsg.push(__('%1$s구매가능합니다.', msgByCnt['id']));
+		}
+		if (alertMsg.length) {
+			return alertMsg.join('\n');
+		}
+		if(stockCheckFl) {
+			var _cartSno = null;
+			for(var i in cartSno) {
+				if(cartSno[i].length > 1) {
+					if(_cartSno) _cartSno += ','+cartSno[i].join(',');
+					else _cartSno = cartSno[i].join(',');
+				}
+			}
+			if(_cartSno) {
+				$.ajax({
+					method: "POST",
+					cache: false,
+					url: "../order/cart_ps.php",
+					async: false,
+					data: {'mode': 'cartSelectStock', 'sno': _cartSno},
+					success: function (cnt) {
+						if (cnt) {
+							alertMsg.push(__('재고가 부족합니다. 현재 %s개의 재고가 남아 있습니다.', cnt));
+						}
+					},
+					error: function (data) {
+						alert(data.message);
+					}
+				});
+			}
+		}
+		if (alertMsg.length) {
+			return alertMsg.join('\n\n');
+		}
+		if(stockCheckFl) {
+			var _cartSno = null;
+			for(var i in cartSno) {
+				if(cartSno[i].length > 1) {
+					if(_cartSno) _cartSno += ','+cartSno[i].join(',');
+					else _cartSno = cartSno[i].join(',');
+				}
+			}
+			if(_cartSno) {
+				$.ajax({
+					method: "POST",
+					cache: false,
+					url: "../order/cart_ps.php",
+					async: false,
+					data: {'mode': 'cartSelectStock', 'sno': _cartSno},
+					success: function (cnt) {
+						if (cnt) {
+							alertMsg.push(__('재고가 부족합니다. 현재 %s개의 재고가 남아 있습니다.', cnt));
+						}
+					},
+					error: function (data) {
+						alert(data.message);
+					}
+				});
+			}
+		}
+		if (alertMsg.length) {
+			return alertMsg.join('\n\n');
+		}
+	}
+    //-->
+</script>
+{=fbCartScript}
+{ # footer }

@@ -1,0 +1,612 @@
+{*** 플러스리뷰 전체 게시판 | board/plus_review_article.php ***}
+<!--{ ? isMypage != 'y'}-->
+{ # header }
+<!--{/}-->
+<div class="content">
+    <div class="board_zone_sec">
+        <div class="board_zone_tit area_title">
+            <!--{ ? isMypage == 'y'}-->
+            <h2>{=__('나의 플러스리뷰')}</h2>
+            <!--{:}-->
+            <h2>{=__('전체후기')}
+                <!--{ ? plusReviewBtn }-->
+                <span class="button"><a class="skinbtn point2 btn_review_write js_plus_review_write" href="javascript:gd_layer_plus_review_write()"><em>{=__('리뷰등록')}</em></a></span>
+                <!--{/}-->
+            </h2>
+            <!--{/}-->
+        </div>
+        <!--{ ? isMypage != 'y'}-->
+        <div class="plus_review_goods_search">
+            <form id="searchForm">
+            <div class="plus_review_goods_option">
+                {=cateDisplay}
+                <div>
+                    <select class="chosen-select" name="sort" >
+                        <option value="regDt desc">최신순</option>
+                        <option value="goodsPt desc">평점순</option>
+                        <option value="recommend desc">추천순</option>
+                    </select>
+                </div>
+                <input type="text" name="searchWord" placeholder="상품명 검색" />
+                <input type="hidden" name="searchField" value="goodsNm" />
+                <a href="javascript:void(0);"  class="btn_search"><span>검색</span></a>
+            </div>
+            </form>
+        </div>
+        <!--{/}-->
+        <!--{ ? isMypage != 'y' && plusReviewConfig.addFormSearchFl == 'y' }-->
+        <div class="plus_review_alike_search_wrap" style="margin-left: 0px">
+            <p class="plus_review_alike_search_tit">{= plusReviewConfig.addFormSearchTitle}<a href="#" onclick="return false;" class=""><img src="../img/board/btn_plus_review_alike_search.png"  alt="{=__('열기')}" /></a></p>
+            <div class="plus_review_alike_search_area">
+                <div class="plus_review_alike_search_con">
+                    <table>
+                        <colgroup>
+                            <col style="width:160px;" />
+                            <col />
+                        </colgroup>
+                        <tbody>
+                        <!--{ ? plusReviewConfig.addFormFl == 'y' }-->
+                        <!--{ @ plusReviewConfig.serviceAddForm}-->
+                        <!--{ ? .inputType == 'select'}-->
+                        <tr>
+                            <th scope="row">{=.labelName}</th>
+                            <input type="hidden" name="labelNumber[]" value="{=.labelNumber}"/>
+                            <td>
+                                <div class="choice_option">
+                                    <div class="choice_all">
+                                        <div class="form_element">
+                                            <input type="checkbox" id="checkAll_{=.labelNumber}" class="js_check_all"/><label class="check_s" for="checkAll_{=.labelNumber}">전체</label>
+                                        </div>
+                                    </div>
+                                    <div class="choice_each">
+                                        <!--{@.labelValue}-->
+                                        <div class="form_element">
+                                            <input type="checkbox" name="labelValue[]" id="checkEach{=.labelNumber}_{=..index_}" value="{=..value_}"/><label class="check_s" for="checkEach{=.labelNumber}_{=..index_}">{=..value_}</label>
+                                        </div>
+                                        <!--{/}-->
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                        <!--{ / }-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- // plus_review_alike_search -->
+        <!--{ / }-->
+
+        <div class="board_zone_cont js_pr_list">
+
+        </div>
+        <!-- //board_zone_cont -->
+
+    </div>
+    <!-- //board_zone_sec -->
+</div>
+<!-- //content -->
+<div id="addPlusReviewGoodsLayer" class="dn"></div>
+
+<script id="plusPlusReviewCommentList" type="text/html">
+    <li class="reply-container js_pr_comment_row" data-sno="<%=sno%>">
+        <strong class="comment_name"><%=writer%> <span class="board_day_time"><%=regDate%></span></strong>
+        <p>
+            <em><%=viewMemo%></em>
+        </p>
+        <% if (auth.modifyAndRemove != 'n') {%>
+        <div class="btn_right_box">
+            <span class="btn_gray_list"><button type="button" class="btn_gray_small js_pr_btn_comment_modify" data-auth="<%=auth.modifyAndRemove%>"><span>{=__('수정')}</span></button></span>
+            <span class="btn_gray_list"><button type="button" class="btn_gray_small js_pr_btn_comment_remove" data-auth="<%=auth.modifyAndRemove%>"><span>{=__('삭제')}</span></button></span>
+        </div>
+        <% } %>
+
+
+        <div class="board_comment_box js_pr_comment_modify_form" style="display:none">
+            <form>
+                <input type="hidden" name="mode" value="modifyMemo"/>
+                <div class="board_comment_write">
+                    <% if(memNo != 0) {%>
+                    <div class="comment_textarea">
+                        <textarea name="memo" required><%=memo%></textarea>
+                        <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_pr_btn_comment_modify_save"><em>{=__('확인')}</em></button></span>
+                    </div>
+                    <% } else {%>
+                    <input type="text" name="writerNm" placeholder="{=__('이름')}" required />
+                    <input type="password" name="writerPw" placeholder="{=__('비밀번호')}" required/>
+                    <div class="comment_textarea">
+                        <textarea name="memo" required><%=memo%></textarea>
+                        <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_pr_btn_comment_modify_save"><em>{=__('확인')}</em></button></span>
+                    </div>
+                    <% }%>
+                </div>
+                <!-- //board_comment_write -->
+                <% if(memNo == 0) {%>
+                <div class="board_commen_agree">
+                    <div class="form_element">
+                        <input type="checkbox" name="agreeFl" value="y" name="checkCollectAgree require" class="checkbox" id="info_collection_agree_write<%=sno%>"/>
+                        <label for="info_collection_agree_write<%=sno%>">{=__('(비회원) 개인정보 수집항목 동의')}</label>
+                        <textarea cols="30" rows="5">{=__('- 수집항목: 이름, 전화번호, 이메일주소')}
+{=__('- 수집/이용목적: 게시글 접수 및 결과 회신')}
+{=__('- 이용기간: 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다.
+               단, 관계법령의 규정에 의하여 보전할 필요가 있는 경우 일정기간 동안 개인정보를 보관할 수 있습니다.
+그 밖의 사항은 (주) 000 개인정보처리방침을 준수합니다.')}
+                        </textarea>
+                    </div>
+                </div>
+                <!-- //board_commen_agree -->
+                <% }%>
+            </form>
+        </div>
+
+    </li>
+</script>
+
+<div id="lyPassword" class="layer_wrap password_layer js_password_layer dn" style="height: 226px">
+    <div class="layer_wrap_cont">
+        <div class="ly_tit">
+            <h4>{=__('비밀번호 인증')}</h4>
+        </div>
+        <div class="ly_cont">
+            <div class="scroll_box">
+                <p>{=__('글 작성시 설정한 비밀번호를 입력해 주세요.')}</p>
+                <input type="password" name="writerPw" class="text" autocomplete="off"/>
+            </div>
+            <!-- // -->
+            <div class="btn_center_box">
+                <button type="button" class="btn_ly_password js_submit"><strong>{=__('확인')}</strong></button>
+            </div>
+        </div>
+        <!-- //ly_cont -->
+        <a href="#close" class="ly_close layer_close"><img src="../img/common/layer/btn_layer_close.png" alt="{=__('닫기')}"></a>
+    </div>
+    <!-- //layer_wrap_cont -->
+</div>
+<!-- //password_layer -->
+
+<!--{ ? isMypage != 'y'}-->
+{ # footer }
+<!--{/}-->
+
+<script>
+    $(document).ready(function () {
+        var page = 1;
+        var activeSno = 0;
+        var order = "regDt+desc";
+        page = gd_get_hash_value('page');
+        activeSno = gd_get_hash_value('activeSno');
+        order = gd_get_hash_value('order');
+
+        if(window.location.hash) {
+            var hash = window.location.hash.substring(1); //Puts hash in variable, and removes the # character
+            var hashKey = hash.split('=')[0];
+            var hashValue = hash.split('=')[1];
+            if(hashKey == 'sno' &&  hashValue) {
+                var sno = hashValue.split('|')[0];
+                var index = hashValue.split('|')[1];
+                $.ajax({
+                    method: "get",
+                    data: {sno: sno,index : index},
+                    cache: false,
+                    url: "../board/plus_review_view.php",
+                    success: function (data) {
+                        photoLayer.show(data);
+                    },
+                    error: function (data) {
+                    }
+                });
+            }
+        }
+
+        $('.js_pr_row:even').addClass('view_point_bg');
+
+        $('.js_pr_list').on('click','.js_pr_btn_image', function () {
+            $('.js_pr_zoom_img').hide();
+            var index = $(this).closest('.file_upload_list').find('.js_pr_btn_image').index(this);
+            var sno = $(this).data('sno');
+            $.ajax({
+                method: "get",
+                data: {sno: sno, index: index},
+                cache: false,
+                url: "../board/plus_review_view.php",
+                success: function (data) {
+                    photoLayer.show(data);
+                    location.hash = "sno="+sno+"|"+index;
+                },
+                error: function (data) {
+                    alert('error');
+                }
+            });
+        }).css('cursor','pointer');
+
+
+        $('.js_pr_attach_list').on('click', '.file', function () {
+            index = $('.js_pr_attach_list').find('.file').index(this);
+            $('.js_pr_attach_list').find('.file').eq(index).remove();
+            $('[name^="uploadFileNm"]').eq(index).remove();
+            $('[name^="saveFileNm"]').eq(index).remove();
+        });
+
+        $('.js_pr_btn_sort').bind('click', function (e) {
+            var field = $(this).attr('data-field');
+            var sort = $(this).attr('data-sort');
+            if (sort == 'desc') {
+                sort = 'asc';
+                $(this).attr('data-sort', sort);
+            }
+            else {
+                sort = 'desc';
+                $(this).attr('data-sort', sort);
+            }
+            order = field + '+' + sort;
+        });
+/*
+        $('.js_pr_list').on('click', '.js_pr_comment textarea[name=memo]', function (e) {
+            e.stopPropagation();
+            <!--{ ? ! data.auth.canWriteMemo }-->
+                $(this).attr('readonly', 'true');
+                alert(__('작성권한이 없습니다.'));
+                return false;
+            <!--{/}-->
+        })*/
+
+        /**
+         *댓글 수정하기 버튼 클릭
+         **/
+        $('.js_pr_list').on('click', '.js_pr_btn_comment_modify', function (e) {
+            e.stopPropagation();
+            var row = $(this).closest('.js_pr_comment_row');
+            row.find('.js_pr_comment_modify_form').show();
+        });
+
+        /**
+         * 댓글수정 저장하기 버튼 클릭
+         * */
+        $('.js_pr_list').on('click', '.js_pr_btn_comment_modify_save', function (e) {
+            e.stopPropagation();
+            var row = $(this).closest('.js_pr_comment_row');
+            var articleSno = row.closest('.js_pr_row').data('sno');
+            var sno = row.data('sno');
+            var params = row.find('form').serialize();
+            params = params + '&sno=' + sno;
+            console.log(params);
+            $.ajax({
+                method: "POST",
+                data: params,
+                cache: false,
+                url: "../board/plus_review_ps.php",
+                success: function (data) {
+                    alert(data.msg);
+                    if (data.result == 'ok') {
+                        gd_load_list_comment(articleSno);
+                    }
+                },
+                error: function (data) {
+//                        alert(data.message);
+                }
+            });
+        });
+
+        /**
+         * 댓글삭제버튼 클릭
+         * **/
+        $('.js_pr_list').on('click', '.js_pr_btn_comment_remove', function () {
+            var auth = $(this).data('auth');
+            var row = $(this).closest('.js_pr_comment_row');
+            var articleSno = row.closest('.js_pr_row').data('sno');
+            var sno = row.data('sno');
+
+            if (auth == 'y') {
+                if (confirm(__('정말로 삭제하시겠습니까?'))) {
+                    gd_remove_comment(articleSno, sno);
+                }
+            }
+            else if (auth == 'c') {
+                passwordLayer.show();
+                passwordLayer.btn.unbind('click').bind('click', function () {
+                    gd_remove_comment(articleSno, sno, passwordLayer.value());
+                })
+            }
+            else {
+                alert(__('삭제권한이 없습니다.'));
+            }
+        });
+        /**
+         * 댓글삭제 처리
+         * **/
+        var gd_remove_comment = function (articleSno, sno, writerPw) {
+            $.ajax({
+                method: "POST",
+                data: {mode: 'deleteMemo', sno: sno, writerPw: writerPw},
+                cache: false,
+                url: "../board/plus_review_ps.php",
+                success: function (data) {
+                    alert(data.msg);
+                    if (data.result == 'ok') {
+                        {
+                            gd_load_list_comment(articleSno);
+                            passwordLayer.close();
+                        }
+                    }
+                },
+                error: function (data) {
+                    alert(data.message);
+                }
+            });
+        };
+
+        //더보기버튼
+        $('.js_pr_list').on('click', '.js_pr_btn_contents_more', function () {
+            var type = $(this).data('type');
+            var sno = $(this).closest('.js_pr_row').data('sno');
+            $('.js_pr_contents_short').show();
+            $('.js_pr_contents_desc').hide();
+            $('.js_pr_comment').hide();
+            if (type == 'open') {   //열림
+                $(this).closest('.js_pr_row').find('.js_pr_contents_short').hide();
+                $(this).closest('.js_pr_row').find('.js_pr_contents_desc').show();
+            }
+            else {
+                $(this).closest('.js_pr_row').find('.js_pr_contents_short').show();
+                $(this).closest('.js_pr_row').find('.js_pr_contents_desc').hide();
+            }
+        });
+
+        /**
+         * 댓글 노출 버튼
+         *
+         * **/
+        $('.js_pr_list').on('click', '.js_pr_btn_comment', function () {
+            var sno = $(this).closest('.js_pr_row').data('sno');
+            var row = $('.js_pr_row[data-sno="' + sno + '"]');
+            if(row.find('.js_pr_comment').is(':visible')){
+                row.find('.js_pr_comment').hide();
+            }
+            else {
+                row.find('.js_pr_comment').show();
+            }
+            gd_load_list_comment(sno);
+        });
+
+        /**
+         * 댓글 출력
+         * */
+        var gd_load_list_comment = function (sno) {
+            var row = $('.js_pr_row[data-sno="' + sno + '"]');
+            $.ajax({
+                method: "POST",
+                data: {mode: 'getMemo', sno: sno},
+                cache: false,
+                url: "../board/plus_review_ps.php",
+                success: function (data) {
+                    var commentList = row.find('.js_pr_comment_list');
+                    commentList.empty();
+                    $.each(data.data, function (key, val) {
+                        console.log(val);
+                        var commentRow = _.template($('#plusPlusReviewCommentList').html());
+                        commentList.append(commentRow(val));
+                    });
+                    row.find('.js_pr_comment_cnt').text(data.data.length);
+                },
+                error: function (data) {
+                }
+
+            });
+        };
+
+        /**
+         * 댓글저장
+         * */
+        $('.js_pr_list').on('click', '.js_pr_btn_comment_save', function (e) {
+            e.stopPropagation();
+            var form = $(this).closest('form');
+            var sno = $(this).closest('.js_pr_row').data('sno');
+            var params = form.serialize();
+            params = params + '&articleSno=' + sno;
+            $.ajax({
+                method: "POST",
+                data: params,
+                cache: false,
+                url: "../board/plus_review_ps.php",
+                success: function (data) {
+                    alert(data.msg);
+                    if (data.result == 'ok') {
+                        gd_load_list_comment(sno);
+                        form.find('[name=memo]').val('');
+                    }
+                },
+                error: function (data) {
+                    alert(data.message);
+                }
+            });
+        });
+
+
+        $('.js_pr_list').on('click', '.js_pr_btn_recommend', function () {
+            var row = $(this).closest('.js_pr_row');
+            var sno = row.data('sno');
+            $.ajax({
+                method: "POST",
+                data: {mode: 'recommend', sno: sno},
+                cache: false,
+                url: "../board/plus_review_ps.php",
+                success: function (data) {
+                    alert(data.msg);
+                    if (data.result == 'ok') {
+                        row.find('.js_pr_recommend_cnt').text(data.cnt);
+                    }
+                },
+                error: function (data) {
+                    alert(data.message);
+                }
+            })
+        });
+
+        /**
+         * 첨부파일 섬네일 롤오버 이벤트
+         * **/
+        $('.js_pr_list').on('mouseenter', '.js_pr_thum_img', function () {
+            $('.js_pr_zoom_img').hide();
+            $(this).next('.js_pr_zoom_img').show();
+        });
+        $('.js_pr_list').on('mouseleave', '.js_pr_thum_img', function () {
+            $('.js_pr_zoom_img').hide();
+        })
+
+        $('.js_check_all').on('click', function(e) {
+            var closest = $(this).closest('tr');
+            if ($(this).prop('checked')) {
+                $(closest).find('input[name=\'labelValue[]\']').prop('checked', true);
+                $(closest).find('label').addClass('on');
+            }else{
+                $(closest).find('input[name=\'labelValue[]\']').prop('checked', false);
+                $(closest).find('label').removeClass('on');
+            }
+
+            var searchFormData = $("#searchForm").serialize();
+            gd_load_plus_review_list(1, 0, order, gd_search_add_form(),searchFormData);
+        });
+
+        $('input[name=\'labelValue[]\']').on('click', function(e) {
+            var searchFormData = $("#searchForm").serialize();
+            gd_load_plus_review_list(1, 0, order, gd_search_add_form(),searchFormData);
+        });
+
+        var gd_load_plus_review_list = function (page, activeSno, order, addForm,searchFormData) {
+            if (_.isUndefined(order)) {
+                order = '';
+            }
+
+            $.ajax({
+                url: '../board/plus_review_article_list.php',
+                data: {page: page, activeSno: activeSno, sort: order, addForm :addForm, searchFormData :searchFormData,isMypage:'{=isMypage}'},
+                method: 'get',
+                type: 'text',
+                cache: false,
+            }).success(function (result) {
+                if (page > 1) {
+                    document.location.hash = "#page=" + page + "|order=" + order;
+                }
+                $('.js_pr_list').html(result);
+                $('.js_pr_row:even').addClass('view_point_bg');
+
+            }).error(function (e) {
+                console.log(e);
+            });
+        }
+
+        if (_.isUndefined(page) || _.isEmpty(page)) {
+            page = 1;
+        }
+        gd_load_plus_review_list(page, activeSno);
+
+        $('.btn_search').on('click', function(e) {
+            var searchFormData = $("#searchForm").serialize();
+            gd_load_plus_review_list(1, 0, order, gd_search_add_form(),searchFormData);
+        });
+
+        $('.plus_review_alike_search_tit > a').click(function(){
+            if($('.plus_review_alike_search_tit > a').hasClass('on')){
+                $(this).removeClass('on');
+                $(this).find('img').attr('alt', '열기');
+                $('.plus_review_alike_search_con').css({'display':'none'});
+            }else{
+                $(this).addClass('on');
+                $(this).find('img').attr('alt', '닫기');
+                $('.plus_review_alike_search_con').css({'display':'block'});
+            }
+        });
+
+        $( '.plus_review_alike_search_tit > a' ).trigger( "click" );
+
+    });
+
+    var photoLayer = {
+        show: function (data) {
+            $('#layerDim').removeClass('dn');
+            $('#plusReviewPhotoLayer').removeClass('dn');
+            $('#plusReviewPhotoLayer').html(data);
+            $('#plusReviewPhotoLayer').find('>div').center();
+        },
+        close: function () {
+            $('#plusReviewPhotoLayer').find('.close').trigger('click');
+        },
+    };
+
+    //패스워드입력 레이어 창
+    var passwordLayer = {
+        element: $('.js_password_layer'),
+        btn: $('.js_password_layer').find('.js_submit'),
+        value: function () {
+            return $('.js_password_layer').find('input[name="writerPw"]').val();
+        },
+        show: function () {
+            this.element.removeClass('dn');
+            this.element.currentCenter();
+            $('#layerDim').removeClass('dn');
+            $('#scroll_left, #scroll_right').addClass('dim');
+            $('.password_layer .ly_cont .text').focus();
+        },
+        close: function () {
+            $('.js_password_layer').find('input[name="writerPw"]').val('');
+            $('.password_layer .ly_close').trigger('click');
+        }
+    }
+
+    var gd_search_add_form = function(){
+        var labelValueArry = [];
+        $('input[name=\'labelValue[]\']').each(function (index) {
+            if($(this).is(":checked") == true){
+                var tmp = []
+                var closest = $(this).closest('tr');
+                var labelNumber = $(closest).find('input[name=\'labelNumber[]\']').val();
+                tmp.push(labelNumber);
+                tmp.push($(this).val());
+                labelValueArry.push(tmp);
+            }
+        });
+        return labelValueArry;
+    }
+
+    var gd_parse_query = function (qstr) {
+        var query = {};
+        var a = (qstr[0] === '?' ? qstr.substr(1) : qstr).split('&');
+        for (var i = 0; i < a.length; i++) {
+            var b = a[i].split('=');
+            query[decodeURIComponent(b[0])] = decodeURIComponent(b[1] || '');
+        }
+        return query;
+    };
+
+    var gd_get_hash_value = function(key) {
+        var matches = location.hash.match(new RegExp(key+'=([^|]*)'));
+        return matches ? matches[1] : null;
+    };
+
+    function goAjaxPage(queryString) {
+        var queryString = gd_parse_query(queryString);
+        var order = _.isUndefined(queryString.order) ? '' : queryString.order;
+        var addForm = gd_search_add_form();
+        var searchFormData = $("#searchForm").serialize();
+
+        $.ajax({
+            method: "GET",
+            cache: false,
+            url: "../board/plus_review_article_list.php",
+            data: {page: queryString.page, sort : order,addForm :addForm, searchFormData :searchFormData,isMypage:'{=isMypage}'},
+            dataType: 'text'
+        }).success(function (data) {
+            $('.js_pr_list').html(data);
+            document.location.hash = "#page=" + queryString.page+'|order='+order;
+            //            setTimeout(function () {
+
+            $("html,body").scrollTop($('.js_pr_list').offset().top-100);
+            //            }, 500);
+        }).error(function (e) {
+            alert(e.responseText);
+        });
+    }
+</script>
+<div id="plusReviewPhotoLayer" class="layer_wrap plus_review_view_layer dn"></div>

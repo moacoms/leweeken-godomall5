@@ -1,0 +1,315 @@
+{*** 상세보기 | view.php ***}
+<!--{ ? bdView.cfg.bdHeader}-->
+<div class="addition_zone">
+    <p>{=bdView.cfg.bdHeader}</p>
+</div>
+<!--{/}-->
+<!-- 모아컴즈 : 20220629 : 매거진용.js -->
+<script type="text/javascript" src="{=setBrowserCache('../../../js/moacoms/mc_common.js')}" charset="utf-8"></script>
+<div class="board_zone_sec view_magazine">
+    <div class="title_area">
+        <div class="button">
+            { ? bdView.data.prevInfo.sno }
+            <a href="/board/view.php?ctype={bdView.data.ctype}&bdId={req.bdId}&sno={bdView.data.prevInfo.sno}" class="prev"><img src="../../../img/board_view_prev.png" border="0" align="absmiddle">이전 매거진</a>
+            { / }
+            <a href="../board/list.php?bdId={req.bdId}&ctype={req.ctype}" class="home">매거진 홈</a>
+            { ? bdView.data.nextInfo.sno }
+            <a href="/board/view.php?ctype={bdView.data.ctype}&bdId={req.bdId}&sno={bdView.data.nextInfo.sno}" class="next">다음 매거진<img src="../../../img/board_view_next.png" border="0" align="absmiddle"></a>
+            { / }
+        </div>
+        <!--{ ? bdView.cfg.bdCategoryFl == 'y' && bdView.data.category && bdView.data.category != '미설정' }--><div class="category"><span>{bdView.data.category}</span></div><!--{ / }-->
+        <div class="title">{bdView.data.subject}</div>
+        <div class="brand">{bdView.data.subSubject}</div>
+        <div class="date">{ ? bdView.data.writerNm}by {bdView.data.writerNm}{ / }{ ? bdView.data.writerNm && bdView.data.writeDt != "0000-00-00" && bdView.data.writeDt} | { / }{ ? bdView.data.writeDt != "0000-00-00" && bdView.data.writeDt}{=gd_date_format('Y.m.d',bdView.data.writeDt)}{ / }</div>
+        <div class="desc dn">목공예 조예가 깊은 두 디자인의 만남으로 출발한 브랜드는 시간을 쌓은 끝에 세계 우든 램프의 대표 주자로 떠올랐다.<br>숙련된 장인의 땀으로 한땀한땀 만들어지는 덴마크 조명, SectoDesign 을 만나볼 시간이다.</div>
+    </div>
+
+    <div class="board_zone_cont">
+        <div class="board_zone_view">
+            <div class="board_view_content">
+                {=bdView.data.contents}
+            </div>
+            <a name="talk"></a>
+            <div class="bottom_area">
+                { ? bdView.data.sourceWriter }<div class="writer">글<span class="line"></span>{bdView.data.sourceWriter}</div>{ / }
+                { ? bdView.data.sourceNm }<div class="data">자료<span class="line"></span>{bdView.data.sourceNm}</div>{ / }
+                <div class="copy">※ 본 컨텐츠에 대한 저작권은 르위켄에 있으며, 상업 목적의 무단 사용은 불가합니다.</div>
+                <div class="icon" style="position:relative">
+                    <!--{? bdView.cfg.bdRecommendFl == 'y' }-->
+                    <a href="javascript:gd_recommend('{req.bdId}',{req.sno})"><img src="../../../img/board_icon_like.png" border="0" align="absmiddle"><span>{=bdView.data.recommend}</span></a>
+                    <!--{/}-->
+                    <a href="javascript:void(0)" onClick="socialShare(location.href, '{bdView.data.subject}');"><img src="../../../img/board_icon_share.png" border="0" align="absmiddle"></a>
+                </div>
+            </div>
+
+            <div class="board_view_comment">
+                <div class="view_comment js_comment_area" data-bdId="{req.bdId}" data-sno="{req.sno}">
+                    <!--{ ? bdView.cfg.bdMemoFl == 'y' || bdView.cfg.bdRecommendFl == 'y'}-->
+                    <div class="view_comment_top">
+                        <!--{ ? bdView.cfg.bdMemoFl == 'y' }-->
+                        <span class="comment_num">{=__('Talk')} ({=bdView.data.memoCnt})</span>
+                        <!--{/}-->
+                        <!--{ ? bdView.cfg.bdGoodsPtFl == 'y'}-->
+                        <span class="rating_star_box">
+                            <em>{=__('별점')}</em>
+                            <span class="rating_star">
+                                <span style="width:{(bdView.data.goodsPt)*20}%;">&nbsp;</span>
+                            </span>
+                        </span>
+                        <!--{/}-->
+                    </div>
+                    <!-- //view_comment_top -->
+                    <!--{/}-->
+
+                    <!--{ ? bdView.cfg.bdMemoFl == 'y'}-->
+                    <!--{? bdView.cfg.auth.memo == 'y'}-->
+                    <div class="board_comment_box js_form_write">
+                        <div class="board_comment_write">
+                            <!--{ ? gd_is_login() }-->
+                            <div class="comment_textarea">
+                                <textarea class="text" name="memo" placeholder="{=__('자유롭게 감상을 남겨주세요! 로그인 후 글을 남기실 수 있습니다.')}"></textarea>
+                                <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_comment_btn_write"><em>{=__('등록')}</em></button></span>
+                            </div>
+                            <!--{:}-->
+                            <input type="text" name="writerNm" placeholder="{=__('이름')}" autocomplete="off"/>
+                            <input type="password" name="password" placeholder="{=__('비밀번호')}" autocomplete="off"/>
+                            <div class="comment_textarea">
+                                <textarea class="text" name="memo" placeholder="{=__('자유롭게 감상을 남겨주세요! 로그인 후 글을 남기실 수 있습니다.')}"></textarea>
+                                <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_comment_btn_write"><em>{=__('등록')}</em></button></span>
+                            </div>
+                            <!--{/}-->
+                        </div>
+                        <!-- //board_comment_write -->
+                        <!--{ ? !gd_is_login() }-->
+                        <div class="board_commen_agree">
+                            <div class="form_element">
+                                <input type="checkbox" id="infoCollectionAgreeWrite" name="checkCollectAgree" class="checkbox"/>
+                                <label for="infoCollectionAgreeWrite">({=__('비회원')}) {=__('개인정보 수집항목 동의')}</label>
+                                <a href="javascript:void(0)" onclick="gd_redirect_collection_agree()">{=__('전체보기')}</a>
+                                <textarea cols="30" rows="5" class="w100">{=bdView.private}</textarea>
+                            </div>
+                        </div>
+                        <!-- //board_commen_agree -->
+                        <!--{/}-->
+                    </div>
+                    <!-- //board_comment_box -->
+                    <!--{:}-->
+                    <div class="board_comment_box js_form_write">
+                        <!--{ ? gd_is_login() }-->
+                        {=__('댓글 권한이 없습니다.')}
+                        <!--{:}-->
+                        <div class="board_comment_write">
+                            <div class="comment_textarea" onClick="alert('로그인 후 글을 남기실 수 있습니다');">
+                                <textarea class="text" name="memo" placeholder="{=__('자유롭게 감상을 남겨주세요! 로그인 후 글을 남기실 수 있습니다.')}" readonly></textarea>
+                                <span class="btn_comment_box"><button type="button" class="btn_comment_ok "><em>{=__('등록')}</em></button></span>
+                            </div>
+                        </div>
+                        <!--{/}-->
+                    </div>
+                    <!--{/}-->
+
+                    <!-- 모아컴즈 : 20220701 : 댓글 출력 -->
+                    <div class="mc_comment_list">
+                        <div class="view_comment_list">
+                            <ul>
+                                <!--{ @ memoList}-->
+                                <li data-memosno="{.sno}" data-memoauth="{.auth}" class="js_data_comment_row <!--{? .groupThread}-->comment_reply<!--{/}-->">
+                                    <p>
+                                        <em>{.workedMemo}</em>
+                                        <span class="board_day_time">{.regDt}</span>
+                                        <strong class="comment_name">{.writer}</strong>
+                                    </p>
+                                    <div>
+                                        <!--{?! .groupThread}-->
+                                        <span class="btn_gray_list"><button type="button" class="btn_gray_small js_comment_btn_reply"><span>{=__('답글')}</span></button></span>
+                                        <!--{/}-->
+                                        <!--{? .auth : 'y' : 'c'}-->
+                                        <span class="btn_gray_list"><button type="button" class="btn_gray_small js_comment_btn_modify"><span>{=__('수정')}</span></button></span>
+                                        <span class="btn_gray_list"><button type="button" class="btn_gray_small js_comment_btn_delete"><span>{=__('삭제')}</span></button></span>
+                                        <!--{/}-->
+                                        <div class="board_comment_box js_action_form" style="display: none">
+                                            <div class="board_comment_write">
+                                                <!--{ ? gd_is_login() }-->
+                                                <div class="comment_textarea">
+                                                    <textarea class="text" name="memo" placeholder="{=__('자유롭게 감상을 남겨주세요! 로그인 후 글을 남기실 수 있습니다.')}"></textarea>
+                                                    <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_comment_btn_action"><em>{=__('등록')}</em></button></span>
+                                                </div>
+                                                <!--{:}-->
+                                                <input type="text" name="writerNm" placeholder="{=__('이름')}" autocomplete="off"/>
+                                                <input type="password" name="password" placeholder="{=__('비밀번호')}" autocomplete="off"/>
+                                                <div class="comment_textarea">
+                                                    <textarea class="text" name="memo" placeholder="{=__('자유롭게 감상을 남겨주세요! 로그인 후 글을 남기실 수 있습니다.')}"></textarea>
+                                                    <span class="btn_comment_box"><button type="button" class="btn_comment_ok js_comment_btn_action"><em>{=__('등록')}</em></button></span>
+                                                </div>
+                                                <!--{/}-->
+                                            </div>
+                                            <!-- //board_comment_write -->
+                                            <!--{ ? !gd_is_login() }-->
+                                            <div class="board_commen_agree">
+                                                <div class="form_element">
+                                                    <input type="checkbox" id="infoCollectionAgreeAction" name="checkCollectAgree" class="checkbox"/>
+                                                    <label for="infoCollectionAgreeAction">({=__('비회원')}) {=__('개인정보 수집항목 동의')}</label>
+                                                    <a href="javascript:void(0)" onclick="gd_redirect_collection_agree()">{=__('전체보기')}</a>
+                                                    <textarea cols="30" rows="5" class="w100">{=bdView.private}</textarea>
+                                                </div>
+                                            </div>
+                                            <!-- //board_commen_agree -->
+                                            <!--{/}-->
+                                        </div>
+                                        <!-- //board_comment_box -->
+                                    </div>
+                                </li>
+                                <!--{/}-->
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- // 모아컴즈 : 20220701 : 댓글 출력 -->
+                    <!-- //view_comment_list -->
+                    <!--{/}-->
+                </div>
+            </div>
+        </div>
+        <!-- //board_zone_view -->
+
+        <div class="btn_right_box dn">
+            <!--{? bdView.data.auth.delete : 'y' : 'c'}--><button type="button" class="btn_board_del" onclick="gd_btn_delete('{req.bdId}',{req.sno},'{bdView.data.auth.modify}')"><strong>{=__('삭제')}</strong></button><!--{/}-->
+            <!--{? bdView.data.auth.modify : 'y' : 'c'}--><button type="button" class="btn_board_edit" onclick="gd_btn_modify_write('{req.bdId}',{req.sno},'{bdView.data.auth.modify}')"><strong>{=__('수정')}</strong></button><!--{/}-->
+            <!--{? bdView.data.auth.reply == 'y'}--><button type="button" class="btn_board_reply" onclick="gd_btn_reply_write('{req.bdId}',{req.sno})"><strong>{=__('답글')}</strong></button><!--{/}-->
+            <!--{? bdView.cfg.auth.list == 'y'}--><button type="button" class="btn_board_list" onclick="gd_btn_list('{req.bdId}')"><strong>{=__('목록')}</strong></button><!--{/}-->
+        </div>
+
+        <div class="bottom_btn_box">
+            { ? bdView.data.prevInfo.sno }
+            <a href="/board/view.php?ctype={bdView.data.ctype}&bdId={req.bdId}&sno={bdView.data.prevInfo.sno}" class="prev"><img src="../../../img/board_view_prev.png" border="0" align="absmiddle"><b>이전</b><span>{=bdView.data.prevInfo.subject}</span></a>
+            { / }
+            { ? bdView.data.nextInfo.sno }
+            <a href="/board/view.php?ctype={bdView.data.ctype}&bdId={req.bdId}&sno={bdView.data.nextInfo.sno}" class="next"><span>{=bdView.data.nextInfo.subject}</span><b>다음</b><img src="../../../img/board_view_next.png" border="0" align="absmiddle"></a>
+            { / }
+        </div>
+    </div>
+    <!-- //board_zone_cont -->
+</div>
+<!-- //board_zone_sec -->
+
+<!--{? bdView.cfg.bdFooter}-->
+<div class="addition_zone">
+    <p>{bdView.cfg.bdFooter}</p>
+</div>
+<!--{/}-->
+
+<div class="btn_bottom_fixed">
+    <ul>
+        { ? bdView.data.bottomLeftInfo.type == 'c' }
+        <li><a class="btn_red lw_popup_btn" data-popup="1">상담신청</a></li>
+        { / }
+        { ? bdView.data.bottomLeftInfo.type == 'e' }
+        <li><a class="btn_red lw_popup_btn" data-popup="2">견적문의</a></li>
+        { / }
+        <li><a href="#" class="btn_gray">URL복사</a></li>
+        <li><a href="../board/list.php?bdId={req.bdId}&ctype={req.ctype}" class="btn_gray">HOME</a></li>
+    </ul>
+</div>
+
+<div class="lw_popup_layer lw_popup_layer_1">
+    <div class="lw_popup_layer_cont">
+        <div class="lw_popup_layer_close"></div>
+        <h2>공간 디자인 스튜디오와 상담하기</h2>
+        <p>
+            ① 상담 신청하기 버튼을 누르시고<br>
+            ② 간단한 사전문의를 작성하시면<br>
+            <br>
+            해당 공간을 디자인 한 디자인 스튜디오와<br>
+            상담하고 견적을 받아보실 수 있습니다.<br>
+            <br>
+            견적 전 보다 상세한 설명이 필요하시면<br>
+            전화 또는 카톡으로 문의해주세요.<br>
+            <br>
+            *전화문의 : 050-7977-9796<br>
+            *카카오톡 : leweekendpartner<br>
+            <br>
+            ※ 상담 가능시간 : 오전 11시 ~ 오후 5시<br>
+        </p>
+        <a href="https://docs.google.com/forms/d/1j76_9XLGbsUzXHDLrgPdkTfTZMAwg1IdZ7gKUk7iojg">상담 신청하기</a>
+    </div>
+</div>
+
+<div class="lw_popup_layer lw_popup_layer_2">
+    <div class="lw_popup_layer_cont">
+        <div class="lw_popup_layer_close"></div>
+        <h2>견적 문의하기</h2>
+        <p>
+            견적 문의하기 버튼을 누르시고<br>
+            필수 문의사항을 기입해 주시면<br>
+            <br>
+            해당 디자인에 대한 견적을 받아보실 수 있습니다.<br>
+            <br>
+            견적 전 보다 상세한 설명이 필요하시면<br>
+            전화 또는 카톡으로 문의해주세요.<br>
+            <br>
+            *전화문의 : 050-7977-9796<br>
+            *카카오톡 : leweekendpartner<br>
+            <br>
+            ※ 상담 가능시간: 오전 11시 ~ 오후 5시
+        </p>
+        <a href="https://docs.google.com/forms/d/1j76_9XLGbsUzXHDLrgPdkTfTZMAwg1IdZ7gKUk7iojg">견적 문의하기</a>
+    </div>
+</div>
+
+<!-- 레이어 호출시 딤처리 -->
+<div id="layerDim" class="dn">&nbsp;</div>
+<!-- //레이어 호출시 딤처리 -->
+<!-- 비밀글 클릭시 인증 레이어 -->
+<div id="lyPassword" class="dn layer_wrap password_layer" style="height: 226px">
+    <div class="layer_wrap_cont">
+        <div class="ly_tit">
+            <h4>{=__('비밀번호 인증')}</h4>
+        </div>
+        <div class="ly_cont">
+            <div class="scroll_box">
+                <p>{=__('글 작성시 설정한 비밀번호를 입력해 주세요.')}</p>
+                <input type="password" name="writerPw" class="text"/>
+            </div>
+            <!-- // -->
+            <div class="btn_center_box">
+                <button type="button" class="btn_ly_password js_submit"><strong>{=__('확인')}</strong></button>
+            </div>
+        </div>
+        <!-- //ly_cont -->
+        <a href="#close" class="ly_close layer_close"><img src="../../../img/common/layer/btn_layer_close.png" alt="{=__('닫기')}"></a>
+    </div>
+    <!-- //layer_wrap_cont -->
+</div>
+<!-- //layer_wrap -->
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_view.js?a=3" charset="utf-8"></script>
+<script>
+    $(document).ready(function(){
+        $(".js_data_comment_row > p > em").each(function(){
+            if($(this).height() > 20){
+                $(this).closest('.js_data_comment_row').addClass('long');
+            }
+        });
+
+        $(".js_data_comment_row > p > em").click(function(){
+            if($(this).closest('.js_data_comment_row').hasClass('on')){
+                $(".js_data_comment_row").removeClass('on');
+            }else{
+                $(".js_data_comment_row").removeClass('on');
+                $(this).closest('.js_data_comment_row').addClass('on');
+            }
+        });
+
+        $(".lw_popup_btn").click(function(){
+            $(".lw_popup_layer_"+$(this).data('popup')).addClass('open');
+        });
+        if('{req.layeropen}' == 'y') {
+            $(".lw_popup_btn").trigger('click');
+        }
+
+        $(".lw_popup_layer_close").click(function(){
+            $(".lw_popup_layer").removeClass('open');
+        });
+
+        // 모아컴즈 : 20220701 : 댓글 조회
+        getMemo({sno: {req.sno}, ctype : '{bdView.data.ctype}', bdId : 'contents', page: 1});
+    });
+</script>

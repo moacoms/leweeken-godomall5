@@ -1,0 +1,160 @@
+{*** 쇼핑몰 메인본문 | main/index.php ***}
+{ # header }
+
+
+<!-- 모아컴즈 : 20220622 : 매거진/셀렉테리어 컨텐츠 출력용 -->
+<link type="text/css" rel="stylesheet" href="{=setBrowserCache('../css/board/board.css')}" />
+<script type="text/javascript" src="{=setBrowserCache('../../../js/moacoms/mc_common.js')}" charset="utf-8"></script>
+<script type="text/javascript" src="{=setBrowserCache('../js/gd_board_common.js')}" charset="utf-8"></script>
+<!-- // 모아컴즈 : 20220622 : 매거진/셀렉테리어 컨텐츠 출력용 -->
+
+<div class="main">
+
+	<div class="main_slide">
+		 {=includeWidget('proc/_slider_banner.html', 'bannerCode', '3606671697','le_main','y')}
+	</div>
+
+	<!-- 모아컴즈 : 20220617 : RANK 20 -->
+	<div class="main_prd_rank">{=includeWidget('main/_goods_theme.html', 'theme', 'populate')}</div>
+	<!-- // 모아컴즈 : 20220617 : RANK 20 -->
+	
+    <!-- 모아컴즈 : 20220617 : 트렌드 라이브 -->
+	<div class="main_prd_tab">{=includeWidget('main/_trend_live_list.html')}</div>
+    <!-- // 모아컴즈 : 20220617 : 트렌드 라이브 -->
+
+	<div class="main_sub_slide">{=includeWidget('proc/_slider_banner.html', 'bannerCode', '3179716329')}</div>
+
+	<div class="main_prd_sale">
+		<h4 class="main_title">SALE</h4>
+		<div thumbsSlider="" class="sale_title_swiper prd_title_swiper">
+			<div class="swiper-wrapper">
+				{?includeWidget('goods/_goods_display_main.html','sno','15','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','15','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','21','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','21','title_only','y')}</div>{/}				
+				{?includeWidget('goods/_goods_display_main.html','sno','16','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','16','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','17','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','17','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','18','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','18','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','19','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','19','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','20','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','20','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','22','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','22','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','23','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','23','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','24','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','24','title_only','y')}</div>{/}
+			</div>
+			<div class="rank-swiper-button-next"></div>
+			<div class="rank-swiper-button-prev"></div>
+		</div>
+		<div class="sale_prd_swiper prd_box_swiper">
+			<div class="swiper-wrapper">
+				{?includeWidget('goods/_goods_display_main.html','sno','15','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','15','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','018001','le_sale','y')}</div>{/} 	{* ALL *}
+				{?includeWidget('goods/_goods_display_main.html','sno','21','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','21','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_sale','y')}</div>{/}		{* 거실 *}				
+				{?includeWidget('goods/_goods_display_main.html','sno','16','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','16','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','011019','le_sale','y')}</div>{/} 	{* 가구 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','17','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','17','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','009021','le_sale','y')}</div>{/}	{* 조명 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','18','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','18','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','011002','le_sale','y')}</div>{/}	{* 의자 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','19','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','19','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','006012','le_sale','y')}</div>{/}	{* 키친 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','20','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','20','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001013','le_sale','y')}</div>{/}	{* 소품 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','22','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','22','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_sale','y')}</div>{/}		{* Sale #8 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','23','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','23','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_sale','y')}</div>{/}		{* Sale #9 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','24','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','24','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_sale','y')}</div>{/}		{* Sale #10 *}
+			</div>
+			<div class="sale-prd-swiper-button-next"></div>
+			<div class="sale-prd-swiper-button-prev"></div>
+		</div>
+	</div>
+	
+    <!-- 모아컴즈 : 20220622 : 매거진 컨텐츠 출력 -->
+    <div class="main_magazine">{=includeWidget('main/_board_contents.html', 'ctype', 'magazine', 'title', 'MAGAZINE')}</div>
+    <!-- 모아컴즈 : 20220622 : 매거진 컨텐츠 출력 -->
+
+	<div class="main_prd_pick">{=includeWidget('goods/_goods_display_main.html','sno','25','le_subtitle','y','le_pick','y')}</div>
+	
+	<div class="main_prd_new">
+		<!--h4 class="main_title">NEW IN</h4-->
+		<!--div thumbsSlider="" class="new_title_swiper prd_title_swiper">
+			<div class="swiper-wrapper">
+				{?includeWidget('goods/_goods_display_main.html','sno','26','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','26','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','27','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','27','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','28','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','28','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','29','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','29','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','30','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','30','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','31','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','31','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','32','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','32','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','33','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','33','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','34','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','34','title_only','y')}</div>{/}
+				{?includeWidget('goods/_goods_display_main.html','sno','35','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','35','title_only','y')}</div>{/}
+			</div>
+			<div class="rank-swiper-button-next"></div>
+			<div class="rank-swiper-button-prev"></div>
+		</div-->
+		<!--div class="new_prd_swiper prd_box_swiper">
+			<div class="swiper-wrapper">
+				{?includeWidget('goods/_goods_display_main.html','sno','26','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','26','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','019','le_new','y')}</div>{/} 		{* ALL *}
+				{?includeWidget('goods/_goods_display_main.html','sno','27','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','27','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','011021','le_new','y')}</div>{/} 	{* 가구 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','28','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','28','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','009023','le_new','y')}</div>{/} 	{* 조명 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','29','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','29','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','011002','le_new','y')}</div>{/} 	{* 의자 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','30','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','30','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','009002','le_new','y')}</div>{/} 	{* 팬던트램프 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','31','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','31','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','011018','le_new','y')}</div>{/} 	{* 모듈장식장 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','32','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','32','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_new','y')}</div>{/} 	{* New In #7 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','33','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','33','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_new','y')}</div>{/} 	{* New In #8 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','34','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','34','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_new','y')}</div>{/} 	{* New In #9 *}
+				{?includeWidget('goods/_goods_display_main.html','sno','35','title_only','y')}
+				<div class="swiper-slide">{=includeWidget('goods/_goods_display_main.html','sno','35','le_nested','y','le_rows',2,'le_wish','y','le_more_cate','001','le_new','y')}</div>{/} 	{* New In #10 *}
+			</div>
+			<div class="new-prd-swiper-button-next"></div>
+			<div class="new-prd-swiper-button-prev"></div>
+		</div-->
+	</div>
+
+    {*
+    <!-- 모아컴즈 : 20220622 : 셀렉테리어 컨텐츠 출력 -->
+    <div class="selecterior">{=includeWidget('main/_board_contents.html', 'ctype', 'selecterior')}</div>
+    <!-- 모아컴즈 : 20220622 : 셀렉테리어 컨텐츠 출력 -->
+
+    <!-- 모아컴즈 : 20220622 : 리뷰 위켄드 컨텐츠 출력 -->
+    <div class="main_review">{=includeWidget('main/_board_contents.html', 'ctype', 'reviewWeekend')}</div>
+    <!-- 모아컴즈 : 20220622 : 리뷰 위켄드 컨텐츠 출력 -->
+    *}
+
+    <!-- 모아컴즈 : 20220622 : 리뷰 위켄드 출력 -->
+    <div class="main_magazine">{=includeWidget('main/_board_contents.html', 'ctype', 'reviewWeekend', 'title', 'REVIEW WEEKEND')}</div>
+    <!-- 모아컴즈 : 20220622 : 리뷰 위켄드 출력 -->
+
+</div>
+{ # footer }

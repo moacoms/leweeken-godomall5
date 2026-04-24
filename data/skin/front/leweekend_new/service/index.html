@@ -1,0 +1,35 @@
+{*** 고객센터 | service/index.php ***}
+{ # header }
+<div class="content">
+    <div class="service_main">
+        <div class="board_zone_sec">
+            <div class="board_zone_cont">
+                <div class="board_zone_list">
+                    <iframe src="faq.php?noheader=y&isBest=y" id="faqIframe" width="100%" height="100%" marginwidth="0" marginheight="0" frameborder="no" scrolling="no" onload="gd_resize_frame(this)"></iframe>
+                </div>
+                <!-- //board_zone_list -->
+            </div>
+            <!-- //board_zone_cont -->
+        </div>
+        <!-- //board_zone_sec -->
+        <div class="service_main_cont">
+            <!--{ ? canNoticeList == 'y' && notice.list.data }-->
+            <div class="service_main_notice">
+                <h3>{=__(notice.cfg.bdNm)}<a href="../service/notice.php" class="btn_board_more">더보기</a></h3>
+                <ul>
+                    <!--{ @ notice.list.data }-->
+                    <li>
+                        <span>{.regDate}</span>
+                        <a href="../board/view.php?bdId={notice.cfg.bdId}&sno={.sno}">{.subject}</a>
+                    </li>
+                    <!--{ / }-->
+                </ul>
+            </div>
+            <!-- //service_main_notice -->
+            <!--{ / }-->
+        </div>
+        <!-- //service_main_cont -->
+    </div>
+</div>
+
+{ # footer }

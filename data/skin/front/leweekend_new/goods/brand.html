@@ -1,0 +1,153 @@
+{*** 브랜드 리스트 | goods/goods_list.php ***}
+{ # header }
+
+<div class="content_box">
+    <div class="goods_brand">
+        <div class="goods_brand_tit">
+			<h2><a href="../goods/brand.php">{=__('브랜드')}</a></h2>
+        </div>
+		<div class="le_hot_brands">
+			<ul><!--{ @dataBanner('767162924') }--><li>{.tag}</li><!--{ / }--></ul>
+		</div>
+        <div class="goods_brand_cont">
+            <div class="brand_all_list">
+                <div class="brand_search_box">
+					<!--<span class="brand_goods_cnt">총 <strong>2,022</strong>개</span>-->
+					<div class="input_box">
+						<input type="text"  title="{=__('브랜드 검색')}" placeholder="{=__('브랜드 검색')}" id="brand_search" autocomplete="off"/>
+						<input type="image" src="../img/icon_top_search.png" id="" class="btn_brand_search" title="{=__('검색')}" value="{=__('검색')}" alt="{=__('검색')}"/>
+					</div>
+                </div>
+				<div class="brand_filter">
+					<div class="alphabet">
+						<strong>ABC.</strong>
+						<!--{ @ english_alphabet }-->
+						<button type="button" data-key="{=.value_}">{=.value_}</button>
+						<!--{ / }-->
+						<button type="button" class="all"  data-key="etc">{=__('ETC')}</button>
+					</div>
+					<div>
+						<strong>가나다.</strong>
+						<!--{ @ korea_alphabet }-->
+						<button type="button" data-key="{=.value_}">{?.index_==0}가{:.index_==1}나{:.index_==2}다{:.index_==3}라{:.index_==4}마{:.index_==5}바{:.index_==6}사{:.index_==7}아{:.index_==8}자{:.index_==9}차{:.index_==10}카{:.index_==11}타{:.index_==12}파{:.index_==13}하{/}</button>
+						<!--{ / }-->
+						{*<button type="button" class="bnt_all_brand on" data-key="">{=__('전체')}</button>*}
+					</div>
+				</div>
+            </div>
+            <!-- //brand_all_list -->
+            <div class="gnb_allmenu_box">
+                <div class="gnb_scroll_box">
+					<h4 id="brand_value"></h4>
+                    <ul id="brandArea">
+                    </ul>
+                </div>
+                <div class="no_list">
+                    {=__('검색결과가 없습니다.')}
+                </div>
+            </div>
+        </div>
+        <!-- //goods_brand_cont -->
+    </div>
+    <!-- //goods_brand -->
+</div>
+<!-- //content_box -->
+
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+
+        $('.brand_all_list button').on('click', function(){
+            $('.brand_all_list button').removeClass('on');
+			$(this).addClass('on');
+			show_brand($(this).data('key'), false);
+        });
+
+        show_brand('', false);
+
+        $("#brand_search").on({
+            'keyup':function(e){
+                if(e.keyCode == 13) show_brand($(this).val(), true);
+            }
+        });
+
+        $('.btn_brand_search').on({
+            'click':function(e){
+                show_brand($("#brand_search").val(), true);
+            }
+        });
+
+		/*if ($('#brandArea > li').length>0){
+			//$('#le_brand_cnt > strong').text($('#brandArea > li').length.toLocaleString());
+		}*/
+	});
+
+    function show_brand(brand, search)
+    {
+        if(search && !$.trim(brand)) {
+            alert(__('브랜드명을 입력해주세요.'));
+            return false;
+        }
+        var data = {
+            'mode' : 'get_brand',
+            'brand' : brand,
+        }
+        if(search) data.search = true;
+        $.ajax({
+            method: "POST",
+            cache: false,
+            url: "./goods_ps.php",
+            data: data,
+            success: function(data) {
+                $(".no_list").hide();
+				var getData = $.parseJSON(data);
+				if (!search) {
+					if(!brand) brand='전체';
+					$("#brand_value").html(brand);
+				} else {
+					$("#brand_value").html('');
+				}
+                if(data =='false') {					
+                    $("#brandArea").html('');
+                    $(".no_list").show();
+                } else {
+                    var addHtml = "";
+					var brandCnt = 0;
+                    $.each(getData, function (brandKey, brandVal) {
+                        $.each(brandVal, function (key, val) {
+                            addHtml += '<li style="width:20%;"><div class="all_menu_cont"><a href="../goods/goods_list.php?brandCd='+val.cateCd+'"><strong>'+val.cateNm+'</strong><span>'+val.cateKNm+'</span></a>';
+                            if(val.children) {
+
+                                addHtml += '<ul class="all_depth1">';
+                                $.each(val.children, function (key1, val1) {
+                                    addHtml += '<li><a href="../goods/goods_list.php?brandCd='+val1.cateCd+'"><strong>'+val1.cateNm+'</strong><span>'+val1.cateKNm+'</span></a>';
+                                    if(val1.children) {
+                                        addHtml += '<ul class="all_depth2">';
+                                        $.each(val1.children, function (key2, val2) {
+                                            addHtml += '<li><a href="../goods/goods_list.php?brandCd='+val2.cateCd+'"><strong>'+val2.cateNm+'</strong><span>'+val2.cateKNm+'</span></a></li>';
+                                        });
+                                        addHtml += '</ul>';
+                                    }
+                                    addHtml += '</li>';
+                                });
+                                addHtml += '</ul>';
+                            }
+							brandCnt ++;
+                            addHtml += '</div></li>';
+                        });
+                    });
+
+                    //$(".brand_goods_cnt > strong").text(brandCnt.toLocaleString());
+                    $("#brandArea").html(addHtml);
+                }
+
+            },
+            error: function (data) {
+                alert(data.message);
+            }
+        });
+    }
+    //-->
+</script>
+
+{ # footer }

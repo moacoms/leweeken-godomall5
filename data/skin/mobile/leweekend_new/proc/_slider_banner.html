@@ -1,0 +1,270 @@
+{*** [위젯] 움직이는 배너 | proc/_slider_banner.php ***}
+{?le_main=='y'}
+<div  class="slider-wrap slider-banner-{=bannerCode}" moa-data = 1 >
+    <!--{ @ bannerInfo }-->
+    <div>
+        {=.value_}
+    </div>
+    <!--{ / }-->
+</div >
+{*
+<div class="slider-banner-{=bannerCode}">
+	<div class="main_swiper">
+		<div class="swiper-wrapper">
+			<!--{ @ bannerInfo }-->
+			<div class="swiper-slide">{=.value_}</div>
+			<!--{ / }-->
+		</div>
+		<div class="swiper-pagination"></div>
+	</div>
+	<div class="index_swiper">
+		<div class="swiper-wrapper">
+		<!--{ @ bannerInfo }--><span class="swiper-slide"><b>{.index_+1}</b> / {.size_}</span><!--{ / }-->
+		</div>
+	</div>
+</div>*}
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.slider-banner-{=bannerCode}').not('.slick-initialized').slick({
+            <!--{ ? bannerTime == 'manual' }-->
+            autoplay: false,
+            <!--{ : }-->
+            autoplay: true,
+            <!--{ / }-->
+            arrows: false,
+            infinite: true,
+            autoplaySpeed : {=bannerSliderTime},
+            speed: {=bannerSpeed},
+            slidesToShow: 1,
+            <!--{ ? bannerEffect === 'fade' }-->
+            fade: true,
+            <!--{ / }-->
+            adaptiveHeight: true,
+			customPaging : function(slider, i) {
+				return '<a><strong>'+(i+1)+'</strong> / '+slider.slideCount+'</a>';
+			},
+			dots: true,
+    });
+	$('.slider-banner-{=bannerCode}').on('afterChange',function(event,slick,currentSlide){
+		if(currentSlide==(slick.slideCount-1)){
+			$('.slider-banner-{=bannerCode}').slick('slickPause');
+		}
+	});
+	/*
+	var index_swiper = new Swiper(".slider-banner-{=bannerCode} .index_swiper", {
+		slidesPerView: "auto",
+		effect: "fade",
+		watchSlidesProgress: true,
+	});
+	var main_swiper = new Swiper(".slider-banner-{=bannerCode} .main_swiper", {
+		infinite: true,
+		<!--{ ? bannerTime == 'manual' }-->
+		<!--{ : }-->
+		autoplay: {
+          delay: {=bannerSliderTime},
+          disableOnInteraction: false,
+        },
+		<!--{ / }-->
+		pagination: {
+		  el: ".swiper-pagination",
+		  type: "progressbar",
+		},
+		thumbs: {
+		  swiper: index_swiper,
+		},
+	});*/
+});
+</script>
+{:le_goods_list=='y'}
+<div class="swiper-wrapper">
+	<!--{ @ bannerInfo }--><div class="swiper-slide">{=.value_}</div><!--{ / }-->
+</div>
+<div class="goods-list-swiper-pagination"></div>
+<script type="text/javascript">
+$(document).ready(function(){
+	var goods_list_bn_swiper = new Swiper(".le_goods_list_swiper_bn", {
+		infinite: true,
+		<!--{ ? bannerTime == 'manual' }-->
+		<!--{ : }-->
+		autoplay: {
+          delay: {=bannerSliderTime},
+          disableOnInteraction: false,
+        },
+		<!--{ / }-->
+		pagination: {
+			el: ".goods-list-swiper-pagination",
+			type: "progressbar",
+		},
+	});
+});
+</script>
+{:}
+<!--{ ? bannerUseFl === 'y' }-->
+<style>
+.slider-banner-{=bannerCode}>div {
+    width: 100%;
+    display: table-cell;
+}
+.slider-banner-{=bannerCode}>div img, .slider-banner-{=bannerCode} .slick-slide img {
+    width: 100%;
+}
+.slider-banner-{=bannerCode} .slick-prev , .slider-banner-{=bannerCode} .slick-next {
+    font-size: 0;
+    line-height: 0;
+    position: absolute;
+    top: 45%;
+    display: block;
+    width: 27px;
+    height: 44px;
+    padding: 0;
+    -webkit-transform: translate(0, -45%);
+    -ms-transform: translate(0, -45%);
+    transform: translate(0, -45%);
+    cursor: pointer;
+    z-index:10;
+	border:none;
+	background:none;
+}
+
+.slider-banner-{=bannerCode}   .slick-prev {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23{=str_replace('#', '', bannerSideButton['activeColor'])}'%2F%3E%3C%2Fsvg%3E");
+    background-repeat:no-repeat;
+    left: 10px;
+    right: auto;
+}
+.slider-banner-{=bannerCode}    .slick-next {
+    background-image:   url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23{=str_replace('#', '', bannerSideButton['activeColor'])}'%2F%3E%3C%2Fsvg%3E");
+    background-repeat:no-repeat;
+    right: 10px;
+    left: auto;
+}
+
+.slider-banner-{=bannerCode}  .slick-dots {
+    position: absolute;
+    bottom: 10px;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+.slider-banner-{=bannerCode}  .slick-dots li {
+    position: relative;
+    display: inline-block;
+    margin: 0 5px;
+    padding: 0;
+    cursor: pointer;
+}
+<!--{ ? bannerPageButton['useFl'] == 'c' }-->
+.slider-banner-{=bannerCode}  .slick-dots li {
+    width:25%;
+    margin:0 !important;
+}
+.slider-banner-{=bannerCode}  .slick-dots li button {
+    font-size:12px;
+    width:100%;
+    height:30px;
+    text-align:center;
+    background:#000000;
+    border-radius:0;
+    color:#fff;
+    opacity:1;
+}
+
+.slider-banner-{=bannerCode} .slick-dots li.slick-active button {
+    background:#cfcfcf;
+}
+<!--{ : }-->
+.slider-banner-{=bannerCode}  .slick-dots li button {
+    font-size: 0;
+    line-height: 0;
+    display: block;
+    width: {=bannerPageButton['size']}px;
+    height: {=bannerPageButton['size']}px;
+    padding: 5px;
+    cursor: pointer;
+    border: 0;
+    outline: none;
+    border-radius: {=bannerPageButton['radius']}%;
+    background: {=bannerPageButton['inactiveColor']};
+    opacity:0.75;
+}
+
+.slider-banner-{=bannerCode} .slick-dots li.slick-active button {
+    background: {=bannerPageButton['activeColor']};
+    opacity:1;
+}
+<!--{ / }-->
+</style>
+
+<div  class="slider-wrap slider-banner-{=bannerCode}">
+    <!--{ @ bannerInfo }-->
+    <div>
+        {=.value_}
+    </div>
+    <!--{ / }-->
+</div >
+<script src="../js/slider/slick/slick.js" type="text/javascript" charset="utf-8"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.slider-banner-{=bannerCode}').not('.slick-initialized').slick({
+            <!--{ ? bannerTime == 'manual' }-->
+            autoplay: false,
+            <!--{ : }-->
+            autoplay: true,
+            <!--{ / }-->
+            <!--{ ? bannerPageButton['useFl'] != 'n' }-->
+            dots: true,
+            <!--{ : }-->
+            dots: false,
+            <!--{ / }-->
+            <!--{ ? bannerSideButton['useFl'] === 'n' }-->
+            arrows: false,
+            <!--{ / }-->
+            infinite: true,
+            autoplaySpeed : {=bannerSliderTime},
+            speed: {=bannerSpeed},
+            slidesToShow: 1,
+            <!--{ ? bannerEffect === 'fade' }-->
+            fade: true,
+            <!--{ / }-->
+            adaptiveHeight: true,
+			<!--{ ? le_custom_paging ==='y' }-->
+			customPaging : function(slider, i) {
+				return '<a><strong>'+(i+1)+'</strong> / '+slider.slideCount+'</a>';
+			},
+			dots: true,
+            <!--{ / }-->
+        });
+		<!--{ ? le_multi_popup !='y'}-->
+		$('.slider-banner-{=bannerCode}').on('afterChange',function(event,slick,currentSlide){
+			if(currentSlide==(slick.slideCount-1)){
+				$('.slider-banner-{=bannerCode}').slick('slickPause');
+			}
+		});
+        <!--{ / }-->
+        <!--{ ? bannerPageButton['useFl'] == 'c' }-->
+        var slickIndex = $('.slider-banner-{=bannerCode}').slick('getSlick').instanceUid;
+        var navWidth, navHeight, defaultNavCSS, defaultNavBtnCSS, activeNavCSS, activeNavBtnCSS;
+        var navFontStyle = "font-size:0 !important;";
+        <!--{ @ bannerImgInfo }-->
+        <!--{ ? .value_['act'] }-->
+        navWidth = "width: {=.value_['act']['width']}px !important;";
+        navHeight = "height: {=.value_['act']['height']}px !important;";
+        activeNavCSS = ".slider-banner-{=bannerCode} .slick-dots li.slick-active#slick-slide" + slickIndex + "{=sprintf('%d', .key_)} \{" + navWidth + navHeight + "\}";
+        activeNavBtnCSS = ".slider-banner-{=bannerCode} .slick-dots li.slick-active#slick-slide" + slickIndex + "{=sprintf('%d', .key_)} button {" + navWidth + navHeight + navFontStyle + "background: url({=.value_['act']['img']}) no-repeat !important;}";
+        <!--{ / }-->
+        <!--{ ? .value_['inact']}-->
+        $(".slider-banner-{=bannerCode} .slick-dots li#slick-slide" + slickIndex + "{=sprintf('%d', .key_)}").addClass('default-slick-banner');
+        navWidth = "width: {=.value_['inact']['width']}px;";
+        navHeight = "height: {=.value_['inact']['height']}px;";
+        defaultNavCSS = ".slider-banner-{=bannerCode} .slick-dots li#slick-slide" + slickIndex + "{=sprintf('%d', .key_)}:not(.slick-active) \{" + navWidth + navHeight + "\}";
+        defaultNavBtnCSS = ".slider-banner-{=bannerCode} .slick-dots li#slick-slide" + slickIndex + "{=sprintf('%d', .key_)}:not(.slick-active) button {" + navWidth + navHeight + navFontStyle + "background: url({=.value_['inact']['img']}) no-repeat;}";
+        <!--{ / }-->
+        $('.slider-banner-{=bannerCode}').siblings('style').append(defaultNavCSS + defaultNavBtnCSS + activeNavCSS + activeNavBtnCSS);
+        <!--{ / }-->
+        <!--{ / }-->
+    });
+</script>
+<!--{ / }-->
+{/}

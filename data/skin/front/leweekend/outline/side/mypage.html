@@ -1,0 +1,60 @@
+{*** 측면 마이페이지 | mypage/index.php ***}
+<div class="sub_menu_box mypage">
+    <h2>{=gMemberInfo.memNm}</h2>
+	<ul class="member_info">
+		<li><a href="../order/cart.php">장바구니<strong>{=dataCartGoodsCnt()}</strong></a></li>
+		<li><a href="../mypage/wish_list.php">좋아요<strong>51</strong></a></li>
+	</ul>
+    <ul class="sub_menu_mypage">
+        <li>My {=__('쇼핑정보')}
+            <ul class="sub_depth1">
+                <li><a href="../mypage/order_list.php">{=__('주문내역')}/{=__('배송조회')}</a></li>
+                <li><a href="../mypage/cancel_list.php">{=__('교환')}/{=__('반품')}/{=__('취소 내역')}</a></li>
+                <!--{? gd_use_mileage()}-->
+                <li><a href="../mypage/mileage.php">{=gd_display_mileage_name()} 내역</a></li>
+                <!--{/}-->
+                <!--{? gd_use_coupon()}-->
+                <li><a href="../mypage/coupon.php">{=__('쿠폰 내역')}</a></li>
+                <!--{/}-->
+            </ul>
+        </li>
+		<li>My {=__('활동')}
+            <ul class="sub_depth1">
+				<!--{ ? canGoodsReview }-->
+                <li><a href="../main/html.php?htmid=add/write_review_list.html" {? gCurrentPageName == 'mypage/mypage_goods_review'}class="active"{/}>{=__('나의 상품 리뷰')}</a></li>
+                <!--{/}-->
+				<!--{ ? plusReviewConfig.useFl == 'y' }-->
+                <li><a href="../mypage/mypage_plus_review_article">{=__('나의 플러스리뷰')}</a></li>
+                <!--{/}-->
+				<!--{ ? canGoodsQa }-->
+                <li><a href="../mypage/mypage_goods_qa.php">{=__('나의 상품')} Q&A</a></li>
+				<!--{/}-->
+                <li><a href="../mypage/wish_list.php">{=__('나의 좋아요 리스트')}</a></li>
+            </ul>
+        </li>
+        <!--{ ? canQa }-->
+        <li>{=__('고객센터')}
+            <ul class="sub_depth1">
+                <li><a href="../main/html.php?htmid=mypage/mypage_qa_write.html">1:1 {=__('문의하기')}</a></li>
+                <li><a href="../mypage/mypage_qa.php">{=__('문의내역 확인하기')}</a></li>
+            </ul>
+        </li>
+        <!--{/}-->
+        <li>My {=__('계정')}
+            <ul class="sub_depth1">
+                <li><a href="../mypage/my_page_password.php">{=__('회원정보 변경')}</a></li>
+                <li><a href="../mypage/shipping.php">{=__('배송지 관리')}</a></li>
+                <li><a href="../mypage/hack_out.php">{=__('회원 탈퇴')}</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<!-- //sub_menu_box -->
+<script type="text/javascript">
+    // 메뉴 선택
+    $('.sub_menu_mypage li > a').each(function(){
+		if($(this).attr('href').indexOf(document.location.pathname+document.location.search)>0){
+			$(this).addClass('active');
+		}
+	});
+</script>

@@ -1,0 +1,408 @@
+{*** 선택강조형 | goods/list/list_04.html ***}
+{?le_nested=='y'}
+<div class="nested_swiper_{mainData.sno}g{mainData.groupSno}">
+	<ul class="swiper-wrapper main_prd_list goods_content{mainData.sno}g{mainData.groupSno}">
+		<!--{ ? goodsList }-->
+		<!--{ @ goodsList }-->
+		<!--{ @ .value_}-->
+		{?((le_sale=='y'||le_new=='y')&&.index_%8==0) || (le_rank=='y'&&.index_%4==0) || (le_live=='y'&&.index_%5==0)}
+		<li class="swiper-slide">
+			<ul class="slide_prd_list">
+		{/}
+		<li class="<!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_overlay != '0' }-->item_soldout<!--{ / }-->">
+			<div class="item_cont" style="text-align:center;">
+                <div class="item_photo_box" <!--{ ? ..goodsData }-->{=..goodsData}<!--{ / }-->>
+                    <a href="{=gd_goods_url(..goodsUrl, ..goodsNo)}" <!--{ ? themeInfo.relationLinkFl == 'blank' }--> target="_blank"<!--{ / }-->>
+						{?le_rank=='y'}<span class="le_prd_rank">{1*.index_+1}</span>{/}
+                        <!--{ ? in_array('img', themeInfo.displayField) && gd_isset(..goodsImage) }-->
+                        {..goodsImage}
+						<img src="../../img/goods_img.jpg" alt="{..goodsNm}" class="size"/>
+                        <!--{ / }-->
+                        <!--{ ? ..timeSaleFl }-->
+                        <span class="icon_time_sale"><img src="../../img/icon/goods_icon/icon_time_sale.png" alt="{=__('타임세일')}" /></span>
+                        <!--{ / }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_overlay != '0' }-->
+                        <strong class="item_soldout_bg" style="background-image:url({soldoutDisplay.soldout_overlay_img});">SOLD OUT</strong>
+                        <!--{ / }-->
+                    </a>
+					{?le_wish=='y'}
+					<!--{ ? ..soldOut != 'y' }-->
+                    <div class="item_link">
+                        <button type="button" class="btn_basket_get btn_add_wish_{mainData.sno}{mainData.groupSno}" data-goods-no="{..goodsNo}" data-goods-nm="{=gd_remove_only_tag(..goodsNm)}" data-goods-price="{..goodsPrice}" data-goods-image-src="{..goodsImageSrc}" data-optionfl="{..optionFl}" data-min-order-cnt="{..minOrderCnt}" data-option-sno="{..optionSno}" data-goods-image="{..social}" data-sales-unit="{=..salesUnit}" data-fixed-sales="{=..fixedSales}" data-fixed-order-cnt="{=..fixedOrderCnt}"><img src="../../img/icon/goods_icon/icon_basket_get.png" alt="{=__('찜하기')}"><span>{=__('찜하기')}</span></button>
+                    </div>
+                    <!--{ / }-->
+					{/}
+                </div>
+                <!--{ ? in_array('goodsColor', themeInfo.displayField) }-->
+                {..goodsColor}
+                <!--{ / }-->
+                <!-- //item_photo_box -->
+                <div class="item_info_cont" style="display:block;">
+                    <div class="item_tit_box">
+                        <!--{ ?  in_array('brandCd', themeInfo.displayField) && gd_isset(..brandNm)  || in_array('makerNm',themeInfo.displayField) && gd_isset(..makerNm) }-->
+                        <span class="item_brand">
+                            <!--{ ? in_array('brandCd', themeInfo.displayField) && gd_isset(..brandNm) }-->
+                            <strong>{..brandNm}</strong>
+                            <!--{ / }-->
+                            <!--{ ? in_array('makerNm', themeInfo.displayField) && gd_isset(..makerNm) }-->
+                            {..makerNm}
+                            <!--{ / }-->
+                        </span>
+                        <!--{ / }-->
+                        <a href="{=gd_goods_url(..goodsUrl, ..goodsNo)}" <!--{ ? themeInfo.relationLinkFl == 'blank'  }-->target="_blank"<!--{ / }-->>
+                            <!--{ ? in_array('goodsNm', themeInfo.displayField) && gd_isset(..goodsNm) }-->
+                            <strong class="item_name" style="direction:ltr;">{..goodsNm}</strong>
+                            <!--{ / }-->
+                            <!--{ ? in_array('shortDescription', themeInfo.displayField) && gd_isset(..shortDescription) }-->
+                            <span class="item_name_explain">{..shortDescription}</span>
+                            <!--{ / }-->
+                        </a>
+                    </div>
+                    <!-- //item_tit_box -->
+                    <div class="item_money_box">
+                        <!--{ ? in_array('goodsPrice', themeInfo.displayField) && gd_isset(..goodsPrice) }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_price == 'text' }-->
+                        <strong class="item_price">{=soldoutDisplay.soldout_price_text}</strong>
+                        <!--{ : themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_price == 'custom' }-->
+                        <strong class="item_price"><img src="{soldoutDisplay.soldout_price_img}" alt="{soldoutDisplay.soldout_price_img_filename}" /></strong>
+                        <!--{ : }-->
+                        <strong class="item_price">
+                            <!--{ ? ..goodsPriceString != '' }-->
+                            {..goodsPriceString}
+                            <!--{ : }-->
+                            <!--{ ? ..timeSaleFl && ..timeSaleGoodsPriceViewFl == 'y' && ..goodsPriceDisplayFl =='y'}-->
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..oriGoodsPrice)}{=gd_global_currency_string()} {=gd_global_add_currency_display(..oriGoodsPrice)}<br />
+                            <!--{ / }-->
+                            <span <!--{ ? ..timeSaleFl }-->class='{..cssTimeSaleIcon}'<!--{ / }--> style='<!--{ ? ..timeSaleFl }-->padding-top:3px; display:-webkit-inline-box;<!--{ : }--><!--{ ? in_array('goodsPrice', themeInfo.priceStrike) && ((in_array('coupon', themeInfo.displayField) && ..couponPrice != '' && ..goodsPriceDisplayFl =='y') || (in_array('goodsDiscount', themeInfo.displayField) && ..dcPrice > 0)) }-->text-decoration:line-through<!--{ / }--><!--{ / }-->'>{=gd_global_money_format(..goodsPrice)}</span>
+                            <!--{ / }-->
+                            <!--{ ? ..timeSaleFl && gd_isset(..timeSaleLeftTimeTxt) }--><span class='time_sale_text'>{..timeSaleLeftTimeTxt}</span><!--{ / }-->
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsDiscount', themeInfo.displayField) && ..dcPrice > 0 && ..goodsPriceDisplayFl =='y' }-->
+                        <strong class="item_price">
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..goodsPrice - ..dcPrice)}{=gd_global_currency_string()} {=gd_global_add_currency_display(..goodsPrice - ..dcPrice)}<!--{ ? in_array('dcRate', themeInfo.displayAddField) && gd_isset(..goodsDcRate) }--> <span class="item_number_box">({=..goodsDcRate}%)</span><!--{ / }-->
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ ? in_array('coupon', themeInfo.displayField) && ..couponPrice != '' && ..goodsPriceDisplayFl =='y'}-->
+                        <strong class="item_sale">
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..couponPrice)} {=gd_global_currency_string()} {=gd_global_add_currency_display(..couponPrice)}
+                            <!--{ ? in_array('dcRate', themeInfo.displayAddField) && gd_isset(..couponDcRate) }--> <span class="item_number_box">({=..couponDcRate}%)</span><!--{ / }-->
+                            <a class="icon_item_coupon"><img src="../../img/icon/goods_icon/icon_coupon.png" alt="{=__('쿠폰')}" title="{=__('쿠폰')}" /></a>
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsDcPrice',themeInfo.displayField) && gd_isset(..goodsDcPrice) && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="mileage"><img src="../../img/icon/goods_icon/icon_discount.png" alt="{=__('상품할인금액')}"> {=gd_global_money_format(..goodsDcPrice)} {=gd_global_currency_string()}</span><br/><!--{ / }-->
+                        <!--{ ? in_array('mileage', themeInfo.displayField) && gd_isset(..mileageBasic) && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="item_mileage">
+                            <img src="../../img/icon/goods_icon/icon_mileage.png" alt="{=__('마일리지')}" title="{=__('마일리지')}" /> {..mileageBasic} {=mileageData['unit']}
+                        </span>
+                        <!--{ / }-->
+						<!--{ ? in_array('fixedPrice', themeInfo.displayField) && gd_isset(..fixedPrice) && ..fixedPrice > 0 && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="fixed_price" style="<!--{ ? in_array('fixedPrice', themeInfo.priceStrike)}-->color:#888; text-decoration:line-through;<!--{ / }-->">{=gd_global_money_format(..fixedPrice)}</span>
+						{?..fixedPrice!=..goodsPrice && ..fixedPrice-..goodsPrice>0}<span class="PJ_percent">{=gd_number_figure(((..fixedPrice-..goodsPrice)/..fixedPrice*100),0.1,'round')}</span>{/}
+                        <!--{ / }-->
+                    </div>
+                    <!-- //item_money_box -->
+                    <!--{ ? (in_array('goodsModelNo', themeInfo.displayField) && gd_isset(..goodsModelNo)) || (in_array('goodsNo',themeInfo.displayField) && gd_isset(..goodsNo)) }-->
+                    <div class="item_number_box">
+                        <!--{ ? in_array('goodsModelNo',themeInfo.displayField) && gd_isset(..goodsModelNo) }-->
+                        <span class="num_model">{=__('모델번호')} : {..goodsModelNo}</span>
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsNo', themeInfo.displayField) && gd_isset(..goodsNo) }-->
+                        <span class="num_code">{=__('상품코드')} : {..goodsNo}</span>
+                        <!--{ / }-->
+                    </div>
+                    <!--{ / }-->
+                    <!-- //item_number_box -->
+					<!--{ ? themeInfo.iconFl == 'y' || (themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_icon != 'disable') }-->
+                    <div class="item_icon_box">
+                        <!--{ ? themeInfo.iconFl == 'y' }-->
+                        {..goodsIcon}
+                        <!--{ / }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_icon != 'disable' }-->
+                        <img src="{soldoutDisplay.soldout_icon_img}" alt="{=__('품절')}" />
+                        <!--{ / }-->
+                    </div>
+                    <!--{ / }-->
+                    <!-- //item_icon_box -->
+                </div>
+                <!-- //item_info_cont -->
+            </div>
+            <!-- //item_cont -->
+		</li>
+		{?((le_sale=='y'||le_new=='y')&&(.index_%8==7||.index_==.size_-1)) || (le_rank=='y'&&(.index_%4==3||.index_==.size_-1)) || (le_live=='y'&&(.index_%5==4||.index_==.size_-1))}
+			</ul>
+		</li>
+		{/}
+		<!--{ / }-->
+		<!--{ / }-->
+		<!--{ / }-->
+	</ul>
+	
+	<div class="swiper-button-next-{mainData.sno}g{mainData.groupSno} swiper-btn-next"></div>
+	<div class="swiper-button-prev-{mainData.sno}g{mainData.groupSno} swiper-btn-prev"></div>
+	<div class="swiper-pagination-{mainData.sno}g{mainData.groupSno}"></div>
+</div>
+
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+        <!--{ ? imageLazyFl == 'y' }-->
+        $("img.gd_image_lazy").lazyload({event:'load'});
+        <!--{ / }-->
+
+		var swiper = new Swiper(".nested_swiper_{mainData.sno}g{mainData.groupSno}", {		
+			{?le_nested=='y'}
+			slidesPerView: 1,
+			{/}
+			{?le_sale=='y'||le_new=='y'}
+			slidesPerGroup: 1,
+			{/}
+			spaceBetween: 0,
+			direction: 'horizontal',
+			nested: true,
+			pagination: {
+				el: ".swiper-pagination-{mainData.sno}g{mainData.groupSno}",
+				clickable: true,
+			},
+			navigation: {
+			  nextEl: ".swiper-button-next-{mainData.sno}g{mainData.groupSno}",
+			  prevEl: ".swiper-button-prev-{mainData.sno}g{mainData.groupSno}",
+			},
+		});
+
+		$('.item_photo_box').on('click', '.btn_add_wish_{mainData.sno}{mainData.groupSno}', function(){
+            <!--{ ? gd_is_login() === false }-->
+            alert("{=__('로그인하셔야 본 서비스를 이용하실 수 있습니다.')}");
+            document.location.href = "../member/login.php";
+            return false;
+            <!--{ : }-->
+
+            {wishScript}
+            var minOrderCnt = 1;
+            if ($(this).data('min-order-cnt')) {
+                minOrderCnt = parseInt($(this).data('min-order-cnt'));
+                if (minOrderCnt > 1) {
+                    alert(__('최소 %s개 이상 구매가능합니다', minOrderCnt));
+                }
+            }
+            $('#frmWishTemplateView input[name=\'cartMode\']').val($(this).data('goods-no'));
+            $('#frmWishTemplateView input[name=\'optionFl\']').val($(this).data('optionfl'));
+            $('#frmWishTemplateView input[name=\'mode\']').val('wishIn');
+
+            var params = $('#frmWishTemplateView').serialize();
+
+            $.ajax({
+                method: "POST",
+                cache: false,
+                url: '../mypage/wish_list_ps.php',
+                data: params,
+                success: function (data) {
+                    // error 메시지 예외 처리용
+                    if (!_.isUndefined(data.error) && data.error == 1) {
+                        alert(data.message);
+                        return false;
+                    }
+
+                    <!--{ ? cartInfo.wishPageMoveDirectFl == 'y' || (cartInfo.wishPageMoveDirectFl == 'n' && cartInfo.moveWishPageDeviceFl == 'mobile') }-->
+                    location.href = "../mypage/wish_list.php";
+                    return false;
+                    <!--{ / }-->
+
+                    $("#addWishLayer").removeClass('dn');
+                    $('#layerDim').removeClass('dn');
+                    $("#addWishLayer").find('> div').center();
+                },
+                error: function (data) {
+                    alert(data.message);
+                }
+            });
+
+            return false;
+            <!--{ / }-->
+        });
+
+		$('.btn_move_wish').click(function() {
+            location.href = '../mypage/wish_list.php';
+        });
+    });
+    //-->
+</script>
+{:}
+<div class="item_slide_horizontal" <!--{ ? themeInfo.detailSet == 'L' }--> dir="rtl"<!--{ / }-->>
+    <!--{ ? goodsList }-->
+    <ul class="slide_horizontal_{mainData.sno}">
+        <!--{ @ goodsList }-->
+        <!--{ @ .value_ }-->
+        <li <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_overlay != '0' }-->class="item_soldout"<!--{ / }-->>
+            <div class="item_cont" style="text-align:center;">
+                <div class="item_photo_box" <!--{ ? ..goodsData }-->{=..goodsData}<!--{ / }-->>
+                    <a href="{=gd_goods_url(..goodsUrl, ..goodsNo)}" <!--{ ? themeInfo.relationLinkFl == 'blank' }--> target="_blank"<!--{ / }-->>
+                        <!--{ ? in_array('img', themeInfo.displayField) && gd_isset(..goodsImage) }-->
+                        {..goodsImage}
+						<img src="../../img/goods_img.jpg" alt="{..goodsNm}" class="size"/>
+                        <!--{ / }-->
+                        <!--{ ? ..timeSaleFl }-->
+                        <span class="icon_time_sale"><img src="../../img/icon/goods_icon/icon_time_sale.png" alt="{=__('타임세일')}" /></span>
+                        <!--{ / }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_overlay != '0' }-->
+                        <strong class="item_soldout_bg" style="background-image:url({soldoutDisplay.soldout_overlay_img});">SOLD OUT</strong>
+                        <!--{ / }-->
+                    </a>
+					{?le_wish=='y'}
+					<!--{ ? ..soldOut != 'y' }-->
+                    <div class="item_link">
+                        <button type="button" class="btn_basket_get btn_add_wish_{mainData.sno}{mainData.groupSno}" data-goods-no="{..goodsNo}" data-goods-nm="{=gd_remove_only_tag(..goodsNm)}" data-goods-price="{..goodsPrice}" data-goods-image-src="{..goodsImageSrc}" data-optionfl="{..optionFl}" data-min-order-cnt="{..minOrderCnt}" data-option-sno="{..optionSno}" data-goods-image="{..social}" data-sales-unit="{=..salesUnit}" data-fixed-sales="{=..fixedSales}" data-fixed-order-cnt="{=..fixedOrderCnt}"><img src="../../img/icon/goods_icon/icon_basket_get.png" alt="{=__('찜하기')}"><span>{=__('찜하기')}</span></button>
+                    </div>
+                    <!--{ / }-->
+					{/}
+                </div>
+                <!--{ ? in_array('goodsColor', themeInfo.displayField) }-->
+                {..goodsColor}
+                <!--{ / }-->
+                <!-- //item_photo_box -->
+                <div class="item_info_cont" style="display:block;">
+                    <div class="item_tit_box">
+                        <!--{ ?  in_array('brandCd', themeInfo.displayField) && gd_isset(..brandNm)  || in_array('makerNm',themeInfo.displayField) && gd_isset(..makerNm) }-->
+                        <span class="item_brand">
+                            <!--{ ? in_array('brandCd', themeInfo.displayField) && gd_isset(..brandNm) }-->
+                            <strong>{..brandNm}</strong>
+                            <!--{ / }-->
+                            <!--{ ? in_array('makerNm', themeInfo.displayField) && gd_isset(..makerNm) }-->
+                            {..makerNm}
+                            <!--{ / }-->
+                        </span>
+                        <!--{ / }-->
+                        <a href="{=gd_goods_url(..goodsUrl, ..goodsNo)}" <!--{ ? themeInfo.relationLinkFl == 'blank'  }-->target="_blank"<!--{ / }-->>
+                            <!--{ ? in_array('goodsNm', themeInfo.displayField) && gd_isset(..goodsNm) }-->
+                            <strong class="item_name" style="direction:ltr;">{..goodsNm}</strong>
+                            <!--{ / }-->
+                            <!--{ ? in_array('shortDescription', themeInfo.displayField) && gd_isset(..shortDescription) }-->
+                            <span class="item_name_explain">{..shortDescription}</span>
+                            <!--{ / }-->
+                        </a>
+                    </div>
+                    <!-- //item_tit_box -->
+                    <div class="item_money_box">
+						{?le_pick=='y'}
+						<!--{ ? in_array('fixedPrice', themeInfo.displayField) && gd_isset(..fixedPrice) && ..fixedPrice > 0 && ..goodsPriceDisplayFl =='y'}-->
+						{?..fixedPrice!=..goodsPrice && ..fixedPrice-..goodsPrice>0}<span class="PJ_percent">{=gd_number_figure(((..fixedPrice-..goodsPrice)/..fixedPrice*100),0.1,'round')}</span>{/}
+						<!--{ / }-->
+						{/}
+                        <!--{ ? in_array('goodsPrice', themeInfo.displayField) && gd_isset(..goodsPrice) }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_price == 'text' }-->
+                        <strong class="item_price">{=soldoutDisplay.soldout_price_text}</strong>
+                        <!--{ : themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_price == 'custom' }-->
+                        <strong class="item_price"><img src="{soldoutDisplay.soldout_price_img}" alt="{soldoutDisplay.soldout_price_img_filename}" /></strong>
+                        <!--{ : }-->
+                        <strong class="item_price">
+                            <!--{ ? ..goodsPriceString != '' }-->
+                            {..goodsPriceString}
+                            <!--{ : }-->
+                            <!--{ ? ..timeSaleFl && ..timeSaleGoodsPriceViewFl == 'y' && ..goodsPriceDisplayFl =='y'}-->
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..oriGoodsPrice)}{=gd_global_currency_string()} {=gd_global_add_currency_display(..oriGoodsPrice)}<br />
+                            <!--{ / }-->
+                            <span <!--{ ? ..timeSaleFl }-->class='{..cssTimeSaleIcon}'<!--{ / }--> style='<!--{ ? ..timeSaleFl }-->padding-top:3px; display:-webkit-inline-box;<!--{ : }--><!--{ ? in_array('goodsPrice', themeInfo.priceStrike) && ((in_array('coupon', themeInfo.displayField) && ..couponPrice != '' && ..goodsPriceDisplayFl =='y') || (in_array('goodsDiscount', themeInfo.displayField) && ..dcPrice > 0)) }-->text-decoration:line-through<!--{ / }--><!--{ / }-->'>{=gd_global_money_format(..goodsPrice)}</span>
+                            <!--{ / }-->
+                            <!--{ ? ..timeSaleFl && gd_isset(..timeSaleLeftTimeTxt) }--><span class='time_sale_text'>{..timeSaleLeftTimeTxt}</span><!--{ / }-->
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsDiscount', themeInfo.displayField) && ..dcPrice > 0 && ..goodsPriceDisplayFl =='y' }-->
+                        <strong class="item_price">
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..goodsPrice - ..dcPrice)}{=gd_global_currency_string()} {=gd_global_add_currency_display(..goodsPrice - ..dcPrice)}<!--{ ? in_array('dcRate', themeInfo.displayAddField) && gd_isset(..goodsDcRate) }--> <span class="item_number_box">({=..goodsDcRate}%)</span><!--{ / }-->
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ ? in_array('coupon', themeInfo.displayField) && ..couponPrice != '' && ..goodsPriceDisplayFl =='y'}-->
+                        <strong class="item_sale">
+                            {=gd_global_currency_symbol()}{=gd_global_money_format(..couponPrice)} {=gd_global_currency_string()} {=gd_global_add_currency_display(..couponPrice)}
+                            <!--{ ? in_array('dcRate', themeInfo.displayAddField) && gd_isset(..couponDcRate) }--> <span class="item_number_box">({=..couponDcRate}%)</span><!--{ / }-->
+                            <a class="icon_item_coupon"><img src="../../img/icon/goods_icon/icon_coupon.png" alt="{=__('쿠폰')}" title="{=__('쿠폰')}" /></a>
+                        </strong>
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsDcPrice',themeInfo.displayField) && gd_isset(..goodsDcPrice) && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="mileage"><img src="../../img/icon/goods_icon/icon_discount.png" alt="{=__('상품할인금액')}"> {=gd_global_money_format(..goodsDcPrice)} {=gd_global_currency_string()}</span><br/><!--{ / }-->
+                        <!--{ ? in_array('mileage', themeInfo.displayField) && gd_isset(..mileageBasic) && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="item_mileage">
+                            <img src="../../img/icon/goods_icon/icon_mileage.png" alt="{=__('마일리지')}" title="{=__('마일리지')}" /> {..mileageBasic} {=mileageData['unit']}
+                        </span>
+                        <!--{ / }-->
+						<!--{ ? in_array('fixedPrice', themeInfo.displayField) && gd_isset(..fixedPrice) && ..fixedPrice > 0 && ..goodsPriceDisplayFl =='y'}-->
+                        <span class="fixed_price" style="<!--{ ? in_array('fixedPrice', themeInfo.priceStrike)}-->color:#888; text-decoration:line-through;<!--{ / }-->">{=gd_global_money_format(..fixedPrice)}</span>
+						{?..fixedPrice!=..goodsPrice && le_pick!='y' && ..fixedPrice-..goodsPrice>0}<span class="PJ_percent">{=gd_number_figure(((..fixedPrice-..goodsPrice)/..fixedPrice*100),0.1,'round')}</span>{/}
+                        <!--{ / }-->
+                    </div>
+                    <!-- //item_money_box -->
+                    <!--{ ? (in_array('goodsModelNo', themeInfo.displayField) && gd_isset(..goodsModelNo)) || (in_array('goodsNo',themeInfo.displayField) && gd_isset(..goodsNo)) }-->
+                    <div class="item_number_box">
+                        <!--{ ? in_array('goodsModelNo',themeInfo.displayField) && gd_isset(..goodsModelNo) }-->
+                        <span class="num_model">{=__('모델번호')} : {..goodsModelNo}</span>
+                        <!--{ / }-->
+                        <!--{ ? in_array('goodsNo', themeInfo.displayField) && gd_isset(..goodsNo) }-->
+                        <span class="num_code">{=__('상품코드')} : {..goodsNo}</span>
+                        <!--{ / }-->
+                    </div>
+                    <!--{ / }-->
+                    <!-- //item_number_box -->
+					<!--{ ? themeInfo.iconFl == 'y' || (themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_icon != 'disable') }-->
+                    <div class="item_icon_box">
+                        <!--{ ? themeInfo.iconFl == 'y' }-->
+                        {..goodsIcon}
+                        <!--{ / }-->
+                        <!--{ ? themeInfo.soldOutIconFl == 'y' && ..soldOut =='y' && soldoutDisplay.soldout_icon != 'disable' }-->
+                        <img src="{soldoutDisplay.soldout_icon_img}" alt="{=__('품절')}" />
+                        <!--{ / }-->
+                    </div>
+                    <!--{ / }-->
+                    <!-- //item_icon_box -->
+                </div>
+                <!-- //item_info_cont -->
+				{?le_pick=='y'}
+				<ul class="le_pick_btn_box">
+					<li class="detail"><a href="{=gd_goods_url(..goodsUrl, ..goodsNo)}">자세히보기</a></li>
+					<li class="consult"><a href="../goods/goods_view.php?goodsNo={..goodsNo}&le_bottom_btn_case=2&le_popup=consult">상담하고 혜택받기</a></li>
+				</ul>
+				{/}
+            </div>
+            <!-- //item_cont -->
+        </li>
+        <!--{ / }-->
+        <!--{ / }-->
+    </ul>
+    <!--{ : }-->
+    <div class="goods_no_data"><strong>{=__('상품이 존재하지 않습니다.')}</strong></div>
+    <!--{ / }-->
+</div>
+
+<!-- //item_slide_horizontal -->
+<script src="\{=c.PATH_SKIN}js/slider/slick/slick.js" type="text/javascript" charset="utf-8"></script>
+<script type="text/javascript">
+    <!--
+    $(document).ready(function(){
+        <!--{ ? imageLazyFl == 'y' }-->
+        $("img.gd_image_lazy").lazyload({event:'load'});
+        <!--{ / }-->
+
+        $('.item_slide_horizontal .slide_horizontal_{mainData.sno}')
+            .on('init', function(){
+                <!--{ ? themeInfo.detailSet =='L' }-->
+                $('[dir="rtl"] .slick-slide').css({'float':'left'});
+                <!--{ / }-->
+            }).slick({
+                draggable : false,
+                autoplay: true,
+                infinite: true,
+                slidesToShow: {?le_goods_view_brand=='y'}5{:}{themeInfo.lineCnt}{/},
+                <!--{ ? themeInfo.detailSet =='L' }-->rtl : true,
+                <!--{ / }-->
+                slidesToScroll: 1
+            }).on('beforeChange', function(){
+                <!--{ ? imageLazyFl == 'y' }-->
+                $(window).trigger('scroll');
+                <!--{ / }-->
+            });
+    });
+    //-->
+</script>
+{/}

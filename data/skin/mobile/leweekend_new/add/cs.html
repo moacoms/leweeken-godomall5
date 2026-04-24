@@ -1,0 +1,376 @@
+{*** 고객센터 | add/cs.php ***}
+{ # header }
+<style>
+.le_cs {}
+.le_cs > div { border-bottom:10px solid #f5f5f5; }
+.le_cs .cs_tit { position:relative; font-size:18px; line-height:1; padding:25px 20px; }
+.le_cs .cs_tit span { font-family:'Roboto'; letter-spacing:0; }
+.le_cs .cs_tit a { position:absolute; top:25px; line-height:18px; right:20px; font-size:12px; display:block; font-weight:400; padding-right:14px;}
+.le_cs .cs_tit a img { display:inline-block; position:absolute; right:0; top:50%; margin-top:-5px; max-height:10px; }
+.le_cs .cs_info { position:relative; }
+.le_cs .cs_info .cs_tit { padding-bottom:10px; }
+.le_cs .cs_info p { font-size:14px; line-height:22px; padding:0 20px 20px; }
+.le_cs .cs_info p span { font-family:'Roboto'; letter-spacing:0; }
+.le_cs .cs_info a { position:absolute; right:20px; width:50px; text-align:right; height:100%; top:0; display:block; }
+.le_cs .cs_info a img { max-height:13px; padding-top:52px;}
+.le_cs .cs_menu {}
+.le_cs .cs_menu ul { display:block; width:100%; border-left:1px solid #ededed; border-top:1px solid #ededed; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; box-sizing:border-box;}
+.le_cs .cs_menu ul:after { clear:both; content:''; display:block; }
+.le_cs .cs_menu ul li { display:inline-block; float:left; width:33.33%; }
+.le_cs .cs_menu ul li:nth-child(3n+1) { clear:both; }
+.le_cs .cs_menu ul li a { display:block; line-height:48px; border-right:1px solid #ededed; border-bottom:1px solid #ededed; text-align:center; font-size:14px; }
+.le_cs .faq_box .faq_tab { padding:0 20px 25px; }
+.le_cs .faq_box .faq_tab > ul { display:block; width:100%; border-left:1px solid #ededed; border-top:1px solid #ededed; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; box-sizing:border-box;}
+.le_cs .faq_box .faq_tab > ul:after { clear:both; content:''; display:block; }
+.le_cs .faq_box .faq_tab > ul li { display:inline-block; float:left; width:33.33%; }
+.le_cs .faq_box .faq_tab > ul li:nth-child(3n+1) { clear:both; }
+.le_cs .faq_box .faq_tab > ul li a { position:relative; display:block; line-height:48px; border-right:1px solid #ededed; border-bottom:1px solid #ededed; text-align:center; font-size:14px; }
+.le_cs .faq_box .faq_tab > ul li.selected a { background:#000; color:#fff; }
+.le_cs .faq_box .faq_tab > ul li.selected a:before { content:''; position:absolute; display:block; top:-1px; left:0px; width:100%; height:1px; background:#000; }
+.le_cs .faq_box .faq_tab > ul li.selected a:after { content:''; position:absolute; display:block; top:-1px; left:-1px; width:1px; height:calc(100% + 1px); background:#000; }
+.le_cs .faq_box .faq_list_box {}
+.le_cs .faq_box .faq_list_box > li { display:none; }
+.le_cs .faq_box .faq_list_box > li.show { display:block; }
+.le_cs .le_board_list { border-top:1px solid #ededed; }
+.le_cs .le_board_list > li { border-bottom:1px solid #ededed; }
+.le_cs .le_board_list > li .board_title { position:relative; cursor:pointer; padding:15px 20px; font-size:14px; }
+.le_cs .le_board_list > li .board_title:after { content:''; display:block; position:absolute; right:20px; top:0; width:13px; height:100%; background:url('../img/btn_fold.png') no-repeat center; background-size:13px 7.5px; transform:rotate(180deg); -webkit-transform:rotate(180deg);-moz-transform:rotate(180deg); -ms-transform:rotate(180deg); -o-transform:rotate(180deg); }
+.le_cs .le_board_list > li .board_title span { display:inline-block; vertical-align:top; font-family:'Roboto'; letter-spacing:0; font-size:12px; color:#999999; padding-right:10px; line-height:22px; }
+.le_cs .le_board_list > li .board_title strong { display:inline-block; vertical-align:top; font-size:14px; font-weight:400; }
+.le_cs .le_board_list > li .board_cont { display:none; padding:20px; background:#f8f8f8; border-top:1px solid #ededed; }
+.le_cs .le_board_list > li.opened .board_title:after { transform:rotate(0); -webkit-transform:rotate(0);-moz-transform:rotate(0); -ms-transform:rotate(0); -o-transform:rotate(0);}
+
+</style>
+<div class="le_cs">
+	<div class="cs_info">
+		<h3 class="cs_tit">전화문의 <span>02-541-7421(2)</span></h3>
+		<p>
+			운영시간 <span>10:00 - 17:00</span> (평일)<br>
+			점심시간 <span>12:30 - 13:30</span>
+		</p>
+		<a href="tel:02-541-7421"><img src="../img/btn_more.png" alt="cs_info"/></a>
+	</div>
+	<div class="cs_menu">
+		<ul>
+			<li><a href="../board/write.php?bdId=qa&memNo={gSess.memNo}">1:1 문의하기</a></li>
+			<li><a href="../mypage/order_list.php">주문/배송조회</a></li>
+			<li><a href="#none">B2B 견적문의</a></li>
+			<li><a href="#none">홈스타일상담</a></li>
+			<li><a href="#none">프리미엄 상품상담</a></li>
+			<li><a href="../main/html.php?htmid=service/bt_menu4.html">입점/제휴문의</a></li>
+		</ul>
+	</div>
+	<div class="faq_box">
+		<h3 class="cs_tit">자주묻는질문 <span>(FAQ)</span> <a href="../service/faq_list.php?category=00">더보기<img src="../img/btn_more_s2.png" alt="더보기"/></a></h3>
+		<iframe src="../service/faq.php?noheader=y&isBest=y" id="faqIframe" width="100%" height="100%" marginwidth="0" marginheight="0" frameborder="no" scrolling="no" style="display:block;" onload="gd_resize_frame_faq(this)"></iframe>
+		{*
+		<div class="faq_tab">
+			<ul>
+				<li class="selected"><a data-target="#le_faq_list_1">전체</a></li>
+				<li><a data-target="#le_faq_list_2">주문/결제</a></li>
+				<li><a data-target="#le_faq_list_3">배송</a></li>
+				<li><a data-target="#le_faq_list_4">교환/반품/취소</a></li>
+				<li><a data-target="#le_faq_list_5">상품</a></li>
+				<li><a data-target="#le_faq_list_6">기타</a></li>
+			</ul>
+		</div>
+		<ul class="faq_list_box">
+			<li id="le_faq_list_1" class="show">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 배송이 얼마나 걸리나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+			<li id="le_faq_list_2">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 두번째 탭?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+			<li id="le_faq_list_3">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 세번째 탭?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+			<li id="le_faq_list_4">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 네번째 탭?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+			<li id="le_faq_list_5">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 다섯번째 탭?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+			<li id="le_faq_list_6">
+				<ul class="le_board_list">
+					<li>
+						<div class="board_title"><span>Q.</span> 여섯번째 탭?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 단순 변심으로 반품 신청하고 싶어요</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 아이디/비밀번호 찾기는 어디서 하나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+					<li>
+						<div class="board_title"><span>Q.</span> 현금영수증은 어디서 발급받나요?</div>
+						<div class="board_cont">
+							<p>
+								상품마다 배송에 소요되는 기간이 다릅니다.<br><br>
+								각 상품 상세페이지 상단에 예상 배송기간이 표기되어 있으니 확인 부탁드립니다.<br><br>
+								안내 된 기간은 예상 기간이며, 재고 사정에 따라 배송이 지연될 수 있습니다.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</li>
+		</ul>*}
+	</div>
+	<div class="notice_box">
+		<h3 class="cs_tit">공지사항 <span>(Notice)</span> <a href="../board/list.php?bdId=notice">더보기<img src="../img/../img/btn_more_s2.png" alt="더보기"/></a></h4>
+		<ul class="le_board_list">
+			<!--{ @getArticles( 'notice' , 3 , 25 ) }-->
+			<li>
+				<div class="board_title"><span>{=gd_date_format('Y.m.d', .regDt)}</span><strong>{.subject}</strong></div>
+				<div class="board_cont">{.contents}</div>
+			</li>
+			<!--{ / }-->
+		</ul>
+	</div>
+</div>
+<script type="text/javascript">
+	$(document).ready(function(){
+
+		$('.le_cs .faq_box .faq_tab > ul li a').click(function(e){
+			$('.le_cs .faq_box .faq_tab > ul li').removeClass('selected');
+			$('.le_cs .faq_box .faq_list_box > li').removeClass('show');
+			$(this).parent().addClass('selected');
+			$($(this).data('target')).addClass('show');
+		});
+		$('.le_cs .le_board_list > li .board_title').click(function(e){
+			if($(this).parent().hasClass('opened')){
+				$(this).parent().removeClass('opened');
+				$(this).parent().find('.board_cont').slideUp('fast');
+			} else {
+				$(this).parent().addClass('opened');
+				$(this).parent().find('.board_cont').slideDown('fast');
+			}
+		});
+	});
+</script>
+{ # footer }

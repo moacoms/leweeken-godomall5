@@ -1,0 +1,103 @@
+{*** 하단 레이아웃 | main/index.php ***}
+                <!--{ ? tpls.side_inc && layout.outline_sidefloat == 'right' }-->
+                <div class="side_cont">
+                    { # side_inc // 측면디자인 }
+                </div>
+                <!--{ / }-->
+            </div>
+            <!-- //sub_content -->
+        </div>
+        <!-- //본문 끝 contents -->
+    </div>
+    <!-- //container -->
+
+    <!--{ ? tpls.footer_inc }-->
+    <div id="footer_wrap">
+        { # footer_inc // 하단디자인 }
+    </div>
+    <!--{ / }-->
+    <!-- //footer_wrap -->
+
+
+    <div class="scroll_wrap">
+
+        <!-- 좌측 스크롤 배너 -->
+        <div id="scroll_left">
+            { # scroll_banner_left // 좌측 스크롤 배너 }
+        </div>
+        <!-- //scroll_left -->
+        <!-- //좌측 스크롤 배너 -->
+
+
+        <!-- 우측 스크롤 배너 -->
+        <div id="scroll_right">
+            { # scroll_banner_right // 우측 스크롤 배너 }
+        </div>
+        <!-- //scroll_right -->
+        <!-- //우측 스크롤 배너 -->
+
+        <!--{ ? is_array(gd_isset(footerScript)) }-->
+        <!-- Add footer script : start -->
+        <!--{ @ footerScript }-->
+        <script type="text/javascript" src="{=.value_}"></script>
+        <!--{ / }-->
+        <!-- Add footer script : end -->
+        <!--{ / }-->
+
+    </div>
+    <!-- //scroll_wrap -->
+
+
+    <!-- 퀵 검색 폼 -->
+    <!--{ ? tpls.quick_search }-->
+    {=includeWidget('proc/_quick_search.html')}
+    <!--{ / }-->
+    <!-- 퀵 검색 폼 -->
+
+</div>
+<!-- //wrap -->
+
+<!-- 쇼핑 카트 탭 -->
+{=plusShop('proc/_cart_tab.html')}
+<!-- //쇼핑 카트 탭 -->
+
+<!-- 회원가입 유도 푸시 -->
+{=plusShop('proc/_simple_join_push.html')}
+<!-- //회원가입 유도 푸시 -->
+
+<!-- 절대! 지우지마세요 : Start -->
+<div id="layerDim" class="dn">&nbsp;</div>
+<iframe name="ifrmProcess" src='/blank.php' style="display:none<!--{ ? !isProduction }-->block<!--{ / }-->" width="100%" height="<!--{ ? !isProduction }-->50<!--{ / }-->0" bgcolor="#000"></iframe>
+<!-- 절대! 지우지마세요 : End -->
+
+<!-- 외부 스크립트 -->
+{=customFooter}
+<!-- WIDERPLANET HOME SCRIPT START 2022.10.17 -->
+<div id="wp_tg_cts" style="display:none;"></div>
+<script type="text/javascript">
+var wp_conf = 'ti=28590&v=1&device=web';
+</script>
+<script type="text/javascript" defer src="//cdn-aitg.widerplanet.com/js/wp_astg_2.0_mall.js"></script>
+<!-- // WIDERPLANET HOME SCRIPT END 2022.10.17 -->
+
+<!-- Enliple Tracker Start -->
+<script type="text/javascript">
+		(function(a,g,e,n,t){a.enp=a.enp||function(){(a.enp.q=a.enp.q||[]).push(arguments)};n=g.createElement(e);n.async=!0;n.defer=!0;n.src="https://cdn.megadata.co.kr/dist/prod/enp_tracker_godomall_rent.min.js";t=g.getElementsByTagName(e)[0];t.parentNode.insertBefore(n,t)})(window,document,"script");
+    enp('create', 'common', 'wmtr', { device: 'W' });    
+    enp('send', 'common', 'wmtr');
+</script>
+<!-- Enliple Tracker End -->
+
+<!-- ADN Tracker[방문자] start -->
+<script type="text/javascript">
+window.addEventListener('load', function() {
+    var across_adn_contain = new fn_across_adn_contain();
+    var across_adn_param = [];
+    across_adn_param = {"ut":"Home","ui":"107521"};
+    across_adn_contain.init(across_adn_param);
+});
+</script>
+<!-- ADN Tracker[방문자] end -->
+
+</body>
+</html>

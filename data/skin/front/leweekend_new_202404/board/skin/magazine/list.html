@@ -1,0 +1,284 @@
+{*** 목록 | list.php ***}
+<!--{?bdList.cfg.bdHeader && !inList}-->
+<div class="addition_zone">
+    <p>{=bdList.cfg.bdHeader}</p>
+</div>
+<!--{/}-->
+<!-- 모아컴즈 : 20220629 : 매거진용.js -->
+<script type="text/javascript" src="{=setBrowserCache('../../../js/moacoms/mc_common.js')}" charset="utf-8"></script>
+<div class="board_zone_sec magazine">
+    <div class="title_area">
+        { ? req.ctype == 'magazine' }
+        <h2>MAGAZINE</h2>
+        <h5>아름다운 주말을 위한 라이프스타일 매거진</h5>
+        { : req.ctype == 'reviewWeekend' }
+        <h2>REVIEW WEEKEND</h2>
+        <h5>일상이 곧 주말, 르위켄</h5>
+        { / }
+    </div>
+
+    <!--{ @dataBanner('2843441853') }--><!--div class="bn_area">{.tag}</div--><!--{ / }-->
+
+    <div class="filter_area">
+        { ? category }
+        <div class="filter_contents" id="filter_contents">
+            <ul>
+                <li class="{ ? req.category == ''}on{ / }"><a href="/board/list.php?bdId=contents&ctype={req.ctype}&sort={req.sort}&category=#filter_contents">ALL</a></li>
+                { @ category }
+                <li class="{ ? req.category == .value_}on{ / }"><a href="/board/list.php?bdId=contents&ctype={req.ctype}&sort={req.sort}&category={.value_}#filter_contents">{.value_}</a></li>
+                { / }
+            </ul>
+        </div>
+        { / }
+        <div class="inner">
+            <div class="filter_order">
+                <select class="chosen-select sort">
+                    <option value="regDt" <!--{ ? req.sort == "regDt"}-->selected<!--{ / }-->>{=__('최신등록순')}</option>
+                    <option value="recommend" <!--{ ? req.sort == "recommend"}-->selected<!--{ / }-->>{=__('좋아요많은순')}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!--{ ? bdList.noticeList }-->
+    <div class="board_zone_cont">
+        <div class="board_zone_list" align="{bdList.cfg.bdAlign}">
+            <table class="board_list_table" {bdList.cfg.bdWidthStyle}>
+                <colgroup>
+                    <col style="width:60px">
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <col style="width:80px">
+                    <!--{/}-->
+                    <col>
+                    <col style="width:100px">
+                    <col style="width:80px">
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <col style="width:60px">
+                    <!--{/}-->
+                </colgroup>
+                <thead>
+                <tr>
+                    <th>{=__('번호')}</th>
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <th>{=__('말머리')}</th>
+                    <!--{/}-->
+                    <th>{=__('제목')}</th>
+                    <th>{=__('날짜')}</th>
+                    <th>{=__('작성자')}</th>
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <th>{=__('조회')}</th>
+                    <!--{/}-->
+                </tr>
+                </thead>
+                <tbody>
+                <!--{ @ bdList.noticeList }-->
+                <tr class="notice_point">
+                    <td> <img src="{bdList.cfg.iconImage.notice.url}" alt="{=__('공지')}"/> </td>
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    <td>
+                        <!--{? .category }-->[{.category}]<!--{/}-->
+                    </td>
+                    <!--{/}-->
+                    <td class="board_tit">
+                        <a href="{.detailLink}">
+                            <strong>{.subject}</strong>
+                        </a>
+                    </td>
+                    <td> {.regDate} </td>
+                    <td> {.writer} </td>
+                    <!--{ ? bdList.cfg.bdPcHitFl == 'y'}-->
+                    <td> {.hit} </td>
+                    <!--{/}-->
+                </tr>
+                <!--{/}-->
+                </tbody>
+            </table>
+        </div>
+        <!-- //board_zone_list -->
+    </div>
+    <!-- //board_zone_cont -->
+    <!--{ / }-->
+
+    <div class="board_zone_cont">
+        <div class="board_zone_list">
+            <!--{ ? bdList.list }-->
+            <div class="board_list_gallery">
+                <ul>
+                    <!--{ @ bdList.list }-->
+                    <li>
+                        <div class="goods_gallery_img">
+                            <a href="{.detailLink}">
+								<span class="board_icon">
+									<div>
+                                        { ? .displayRecommendFl == 'y' }
+										<span class="board_icon_1 btn-like" data-bdid="{req.bdId}" data-sno="{.sno}">{.recommend}</span>
+                                        { / }
+                                        { ? .displayMemoFl == 'y' }
+										<span class="board_icon_2 btn-memo" data-url="{=.detailLink}">{.memoCnt}</span>
+                                        { / }
+                                        { ? .displayShareFl == 'y' }
+										<span class="board_icon_3 btn-share" data-url="http://{=gMall.mallDomain}/board/view.php?ctype={req.ctype}&bdId={req.bdId}&sno={.sno}" data-title="{.subject}">&nbsp;</span>
+                                        { / }
+									</div>
+								</span>
+                                { ? .category && .category != "미설정" }<span class="board_category">{.category}</span>{/}
+                                <img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="js_image_load" style="object-fit:cover;width:440px;height:430px;">
+                            </a>
+                        </div>
+                        <div class="goods_gallery_content">
+                            <div class="goods_list_info">
+                                <a href="{.detailLink}">
+                                    <div class="board_subject">{.subject}</div>
+                                    {?.subSubject}
+                                        {?.subSubjectGroupFl == 'y'}
+                                        <a href="/board/list.php?bdId={req.bdId}&ctype={req.ctype}&subSubject={.subSubject}#filter_contents"><div class="board_from"><span>{.subSubject}</span></div></a>
+                                        { : }
+                                        <a href="javascript:void(0)"><div class="board_from"><span>{.subSubject}</span></div></a>
+                                        { / }
+                                    {/}
+                                    {?.copyText}<a href="{=.detailLink}"><span class="board_contents">{.copyText}</span></a>{/}
+                                    { ? .hashtag }
+                                    <div class="board_tag"><span>{.hashtag}</span></div>
+                                    { / }
+                                </a>
+                            </div>
+                            { ? .displayBottomFl == 'y' }
+                            { ? .displayDetailTitleFl == 'y' }
+                            <div class="goods_list_button" style="padding-top:20px">
+                                <a href="{.detailLink}" class="button_full_black">{ ? .detailTitle }{=.detailTitle}{ : }자세히 보기{ / }</a>
+                            </div>
+                            { / }
+                            { / }
+                        </div>
+                    </li>
+                    <!--{/}-->
+                </ul>
+            </div>
+            <!--{:}-->
+            <div class="board_list_gallery">{=__('게시글이 존재하지 않습니다.')}</div>
+            <!--{/}-->
+            <!-- //board_list_gallery -->
+
+            {bdList.pagination}
+            <!-- //pagination -->
+
+            <div class="board_search_box">
+                <form name="frmList" id="frmList" action="list.php" method="get">
+                    <input type="hidden" name="bdId" value="{bdList.cfg.bdId}"/>
+                    <input type="hidden" name="memNo" value="{req.memNo}"/>
+                    <input type="hidden" name="noheader" value="{req.noheader}"/>
+                    <input type="hidden" name="ctype" value="{req.ctype}"/>
+
+                    <!--{ ? bdList.cfg.bdCategoryFl == 'y'}-->
+                    {=gd_select_box('category', 'category', category, null, gd_isset(req.category), __('선택'), 'style="width: 120px;"','chosen-select')}
+                    <!--{/}-->
+                    <select class="chosen-select" name="searchField">
+                        <option value="subject"
+                        <!--{ ? req.searchField == 'subject'}-->selected<!--{/}--> >{=__('제목')}</option>
+                        <option value="contents"
+                        <!--{ ? req.searchField == 'contents'}-->selected<!--{/}--> >{=__('내용')}</option>
+                        <option value="writerNm"
+                        <!--{ ? req.searchField == 'writerNm'}-->selected<!--{/}--> >{=__('작성자')}</option>
+                    </select>
+
+                    <input type="text" class="text" name="searchWord" value="{=req.searchWord}"/>
+                    <button class="btn_board_search"><em>{=__('검색')}</em></button>
+                </form>
+            </div>
+            <!-- //board_search_box -->
+
+        </div>
+        <!-- //board_zone_list -->
+        <!--{? !inList && bdList.cfg.auth.write == 'y'}-->
+        <div class="btn_right_box">
+            <button type="button" class="btn_write" onclick="javascript:gd_btn_write('{req.bdId}')"><strong>{=__('글쓰기')}</strong></button>
+        </div>
+        <!--{/}-->
+    </div>
+    <!-- //board_zone_cont -->
+
+</div>
+<!-- //board_zone_sec -->
+<!--{?bdList.cfg.bdFooter && !inList}-->
+<div class="addition_zone">
+    <p>{=bdList.cfg.bdFooter}</p>
+</div>
+<!--{/}-->
+
+<form id="frmWritePassword">
+    <div id="lyPassword" class="dn layer_wrap password_layer" style="height: 226px">
+        <div class="layer_wrap_cont">
+            <div class="ly_tit">
+                <h4>{=__('비밀번호 인증')}</h4>
+            </div>
+            <div class="ly_cont">
+                <div class="scroll_box">
+                    <p>{=__('비밀번호를 입력해 주세요.')}</p>
+                    <input type="password" name="writerPw" class="text"/>
+                </div>
+                <!-- // -->
+                <div class="btn_center_box">
+                    <button type="button" class="btn_ly_password js_submit"><strong>{=__('확인')}</strong></button>
+                </div>
+            </div>
+            <!-- //ly_cont -->
+            <a href="#close" class="ly_close layer_close"><img src="../../../img/common/layer/btn_layer_close.png" alt="{=__('닫기')}"></a>
+        </div>
+        <!-- //layer_wrap_cont -->
+    </div>
+    <!-- //layer_wrap -->
+</form>
+
+<div id="layerDim" class="dn">&nbsp;</div>
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script>
+    $(document).ready(function () {
+        $('img.js_image_load').error(function () {
+            $(this).css('background', 'url("img/etc/noimg.png") no-repeat center center');
+            $(this).attr('src', '../../../img/etc/blank.gif');
+        }).each(function () {
+            $(this).attr("src", $(this).attr("src"));
+        });
+
+        $('.btn-like').on('click', function(event)
+        {
+            event.preventDefault();
+            <!--{ ? gd_is_login() }-->
+            gd_recommend($(this).data('bdid'), $(this).data('sno'));
+            <!--{ : }-->
+            alert('회원 로그인을 해주세요');
+            <!--{ / }-->
+        });
+
+        $('.btn-memo').on('click', function()
+        {
+            event.preventDefault();
+            location.href = $(this).data('url') + '#talk';
+        });
+
+        $('.btn-share').on('click', function(event)
+        {
+            event.preventDefault();
+            socialShare($(this).data('url'));
+        });
+
+        $('.sort').chosen().change(function () {
+            console.log($(this).val());
+            var url = location.href;
+            url = url.replace('#filter_contents', '');
+            url = gd_replace_url_param(url, 'sort', $(this).val());
+            location.href = url + '#filter_contents';
+        });
+    });
+</script>
+
+<script>
+    $(function()
+    {
+        // 모아컴즈 : 202208238 : 특정 위치로 스크롤
+        if(location.href.indexOf('#filter_contents') > 0) {
+            var offset = $("#filter_contents").offset(); //해당 위치 반환
+            $("html, body").animate({scrollTop: offset.top - 170}, 50); // 선택한 위치로 이동. 두번째 인자는 0.4초를 의미한다.
+        }
+    });
+</script>

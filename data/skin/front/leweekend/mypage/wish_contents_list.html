@@ -1,0 +1,160 @@
+{*** 나의 좋아요 | mypage/wish_list.php ***}
+{#header}
+<div class="content">
+    <div class="mypage_cont">
+        <div class="mypage_wish_list">
+            <div class="mypage_zone_tit">
+                <h3>{=__('좋아요')}</h3>
+            </div>
+
+            <div class="like_tab">
+                <ul>
+                    <li class="{?ctype == 'goods'}on{/}"><a href="../mypage/wish_list.php">상품 ({=dataWishGoodsCnt()})</a></li>
+                    <li class="{?ctype == 'magazine'}on{/}"><a href="../mypage/wish_list.php?ctype=magazine">매거진 ({=number_format(contentsLikeCount['magazine'])})</a></li>
+                    <li class="{?ctype == 'selecterior'}on{/}"><a href="../mypage/wish_list.php?ctype=selecterior">셀렉테리어 ({=number_format(contentsLikeCount['selecterior'])})</a></li>
+                    {*<li><a href="#">My Custom #1 (0)</a></li>
+                    <li><a href="#">My Custom #2 (0)</a></li>*}
+                </ul>
+            </div>
+
+            <form id="frmMagazine" name="frmMagazine" method="post" target="ifrmProcess">
+                <div class="like_choice">
+                    <div class="form_element">
+                        <input type="checkbox" id="allCheck" name="allCheck" class="gd_checkbox_all" data-target-name="sno[]" data-target-form="#frmMagazine"/>
+                        <label for="allCheck" class="check_20">전체선택</label>
+                    </div>
+                    <span class="line"></span>
+                    <button class="btn_choice_del"><em>{=__('선택 상품 삭제')}</em></button>
+
+                    {?ctype == 'magazine'}<font class="cnt"><b>{=number_format(contentsLikeCount['magazine'])}</b>개의 매거진</font>{ / }
+                    {?ctype == 'selecterior'}<font class="cnt"><b>{=number_format(contentsLikeCount['selecterior'])}</b>개의 셀렉테리어</font>{ / }
+                </div>
+
+                <div class="board_zone_sec magazine">
+                    <div class="board_zone_cont">
+                        <div class="board_zone_list">
+                            <div class="board_list_gallery">
+                                <ul>
+                                    <!--{ @ bdList.list }-->
+                                    <li>
+                                        <div class="form_element lw_choice_like wish_sno_{.sno}">
+                                            <input type="checkbox" id="wishSno{.sno}" name="sno[]" value = "{.sno}"/>
+                                            <label for="wishSno{.sno}" class="check_20"></label>
+                                        </div>
+
+                                        {?ctype == 'magazine'}
+
+                                        <div class="goods_gallery_img">
+                                            <a href="javascript:gd_btn_view('{req.bdId}', {.sno}, '{.auth.view}')">
+                                                <span class="board_icon">
+                                                    <div>
+                                                        <span class="board_icon_1 btn-like" data-bdid="{req.bdId}" data-sno="{.sno}">{.recommend}</span>
+                                                        <span class="board_icon_2">{.memoCnt}</span>
+                                                        <span class="board_icon_3 btn-share" data-url="http://{=gMall.mallDomain}/board/view.php?ctype={req.ctype}&bdId={req.bdId}&sno={.sno}" data-title="{.subject}">&nbsp;</span>
+                                                    </div>
+                                                </span>
+                                                { ? .category && .category != "미설정" }<span class="board_category">{.category}</span>{/}
+                                                <img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="js_image_load" style="object-fit:cover;width:440px;height:430px;">
+                                            </a>
+                                        </div>
+                                        <div class="goods_gallery_content">
+                                            <div class="goods_list_info">
+                                                <a href="javascript:gd_btn_view('{req.bdId}', {.sno}, '{.auth.view}')">
+                                                    <div class="board_subject">{.subject}</div>
+                                                    {?.subSubject}
+                                                    {?.subSubjectGroupFl == 'y'}
+                                                    <div class="board_from"><a href="/board/list.php?bdId={req.bdId}&ctype={req.ctype}&subSubject={.subSubject}">{.subSubject}<span style="font-size:16px;font-family:'Arial Black';">&nbsp;&gt;</span></a></div>
+                                                    { : }
+                                                    <div class="board_from"><a href="javascript:void(0)">{.subSubject}</a></div>
+                                                    { / }
+                                                    {/}
+                                                    <div class="board_contents">{.contents}</div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        { : }
+                                        <div class="goods_gallery_img">
+                                            <a href="javascript:gd_btn_view('{req.bdId}', {.sno}, '{.auth.view}')">
+                                                <span class="board_icon">
+                                                    <div>
+                                                        <span class="board_icon_1 btn-like" data-bdid="{req.bdId}" data-sno="{.sno}">{.recommend}</span>
+                                                        <span class="board_icon_2">{.memoCnt}</span>
+                                                        <span class="board_icon_3 btn-share" data-url="http://{=gMall.mallDomain}/board/view.php?ctype={req.ctype}&bdId={req.bdId}&sno={.sno}" data-title="{.subject}">&nbsp;</span>
+                                                    </div>
+                                                </span>
+                                                <span class="board_category">{.category}</span>
+                                                <img src="{.viewListImage}" alt="{=__('상품이미지')}" title="{=__('상품이미지')}" class="js_image_load" style="object-fit:cover;width:440px;height:430px;">
+                                            </a>
+                                        </div>
+                                        <div class="goods_gallery_content selecterior">
+                                            <div class="goods_list_info">
+                                                <a href="javascript:gd_btn_view('{req.bdId}', {.sno}, '{.auth.view}')">
+                                                    <div class="board_subject">{.subject}</div>
+                                                    {?.subSubject}
+                                                    {?.subSubjectGroupFl == 'y'}
+                                                    <div class="board_from"><a href="/board/list.php?bdId={req.bdId}&ctype={req.ctype}&subSubject={.subSubject}">{.subSubject} &gt;</a></div>
+                                                    { : }
+                                                    <div class="board_from"><a href="javascript:void(0)">{.subSubject}</a></div>
+                                                    { / }
+                                                    {/}
+                                                    <div class="board_contents">{.contents}</div>
+                                                    <div class="board_tag"><span>{.hashtag}</span></div>
+                                                </a>
+                                            </div>
+                                            <div class="goods_list_button">
+                                                {*
+                                                {?.index_==1}
+                                                <a href="#" class="button_full_black">자세히보기</a>
+                                                {:.index_==3}
+                                                <a class="button_left_gray lw_popup_btn" data-popup="2">견적문의</a>
+                                                <a href="#" class="button_right_black">디자인 자세히보기</a>
+                                                {:}
+                                                <a class="button_left_gray lw_popup_btn" data-popup="1">상담요청</a>
+                                                <a href="#" class="button_right_black">포트폴리오 자세히보기</a>
+                                                {/}
+                                                *}
+
+                                                { ? .bottomLeftInfo.title || .bottomRightInfo.title}
+                                                { ? .bottomLeftInfo.title && .bottomLeftInfo.link}
+                                                <a class="button_left_gray lw_popup_btn" href="{=.bottomLeftInfo.link}">{=.bottomLeftInfo.title}</a>
+                                                { / }
+                                                { ? .bottomRightInfo.title && .bottomRightInfo.link}
+                                                <a class="button_right_black" href="{=.bottomRightInfo.link}" >{=.bottomRightInfo.title}</a>
+                                                { / }
+                                                { / }
+                                            </div>
+                                        </div>
+                                        { / }
+                                    </li>
+                                    <!--{/}-->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- 페이징 -->
+            {bdList.pagination}
+            <!-- // 페이징 -->
+        </div>
+    </div>
+</div>
+<link type="text/css" rel="stylesheet" href="../css/mypage/mypage.css">
+<link type="text/css" rel="stylesheet" href="../css/board/board.css">
+
+<div id="layerDim" class="dn">&nbsp;</div>
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_list.js" charset="utf-8"></script>
+<script type="text/javascript" src="\{=c.PATH_SKIN}js/gd_board_common.js" charset="utf-8"></script>
+<script type="text/javascript" src="{=setBrowserCache('../js/moacoms/mc_common.js')}" charset="utf-8"></script>
+<script>
+    $(document).ready(function () {
+        $('.btn-share').on('click', function(event)
+        {
+            event.preventDefault();
+            socialShare($(this).data('url'), $(this).data('title'));
+        });
+    });
+</script>
+
+{#footer}

@@ -1,0 +1,396 @@
+{*** 상단 기본파일 | main/index.php ***}
+
+{?gd_get('brandCd')}
+<style>
+	.body-goods-list.scroll_down #header_wrap header.h_on { top:-50px; }
+	.goods_list .goods_list_content .goods_top_box .inner.top_fixed { top:50px !important; -webkit-transition: all .5s ease;
+    -moz-transition: all .5s ease;
+    -o-transition: all .5s ease;
+    -ms-transition: all .5s ease;
+    transition: all .5s ease; }
+	body.scroll_up .goods_list .goods_list_content .goods_top_box .inner.top_fixed { top:101px !important; }
+</style>
+{/}
+	<!--{ ? gCurrentPageName == 'main/index' }-->
+	<div class="le_app_notice">
+		<p><b>르위켄 APP</b> 설치하고 <b class="red">15%</b> 할인 받기</p>
+		<a href="#none">앱으로 보기</a>
+	</div>
+	<!--{ / }-->
+<div id="header_wrap">
+	<header>
+		<div class="header_box">
+			<div class="head_1">
+				<div class="h_logo"><!--{ @dataBanner('3669836725') }-->{.tag}<!--{ / }--></div> <!-- 로고 -->
+				<!-- 좌측 메뉴 -->
+				<ul class="left_menu">
+					<li><a href="#" class="side_menu"><span>{=__('메뉴')}</span></a></li>
+					<!--{?gCurrentPageName=='goods/goods_search'}-->
+					<li>
+						<!--{ ? gReturnUrl }-->
+						<a href="{=gReturnUrl}" class="all_page_prev">{=__('이전')}</a><!--{ : }--><a href="{=gReferer}" class="all_page_prev js_bn_back">{=__('이전')}</a>
+						<!--{ / }-->
+					</li>
+					<!--{ / }-->
+				</ul>
+				<!-- 우측 메뉴 -->
+				<ul class="right_menu">
+					<!--{ ? gCurrentPageName != 'goods/brand' && gCurrentPageName != 'goods/goods_search' }-->
+					<li><a class="top_search" href="../main/html.php?htmid=service/search.html"><span>{=__('검색')}</span></a></li>
+					<!--{ / }-->
+					{*<li><a href="../mypage/index.php" class="mypage"><span>=__('마이페이지')}</span></a></li>*}
+					<li>
+						<a href="../order/cart.php" class="cart"><span>=__('장바구니')}</span></a>
+						{?dataCartGoodsCnt()>0}<span class="cart_count">{=dataCartGoodsCnt()}</span>{/}
+					</li>
+				</ul>
+			</div>
+			<!--{ ? gCurrentPageName == 'goods/goods_list' }-->
+			<div class="goods_list_navi">
+				{?cateType=='brand'}
+				<ul class="navi_box brand">
+					<li><a href="/goods/brand.php">{=__('브랜드 홈')}</a></li>
+					<li>{=dataCategoryPosition(brandCd,'</li>
+					<li>',cateType)}</li>		
+				</ul>
+				{=includeWidget("proc/category_all.html",'cateType','brand','le_cateCd',brandCd)} 
+				{:}
+				<ul class="navi_box">
+					<li><a href="/">{=__('홈')}</a></li>
+					<li>{=dataCategoryPosition(cateCd,'</li>
+					<li>',cateType)}</li>				
+				</ul>
+				{=includeWidget("proc/category_all.html",'cateType','category','le_cateCd',cateCd)} 
+				{/}
+			</div>
+			{?gd_get('brandCd')}
+			{:}
+			<div class="head_2 goods_list_head_2">
+				<!--{ ? dataSubCategory( cateCd, cateType ) }-->
+				<div class="le_swiper_cate">
+					<ul class="swiper-wrapper category_top">
+						<!--{ @ dataSubCategory( cateCd, cateType ) }-->
+						{?.index_==0}
+						<li class="swiper-slide {?cateCd != .cateCd&&cateCd==substr(.cateCd, 0, strlen(cateCd))}selected{/}"><a href="?{cateType}Cd={=substr(.cateCd, 0, (strlen(.cateCd)-3))}">전체</a></li>
+						{/}
+						<li class="swiper-slide<!--{ ? cateCd == .cateCd }--> selected<!--{ / }-->"><a href="?{cateType}Cd={.cateCd}" >{.cateNm}<!--{ ? naviDisplay.naviCount =='y' }--><span>({.goodsCnt+0})</span><!--{ / }--></a></li>
+						<!--{ / }-->
+					</ul>
+					{*<div class="swiper-button-next"></div>
+					<div class="swiper-button-prev"></div>*}
+				</div>
+				<!--{ / }-->
+			</div>
+			{/}
+			<!--{ : gCurrentPageName == 'goods/populate' }-->
+			<div class="goods_list_navi">				
+				<ul class="navi_box">
+					<li><a href="/">홈</a></li>
+					<li><a href="../goods/populate.php?sno=1">베스트</a></li>
+					{?gd_get('sno')=='2'}
+					<li><a href="../goods/populate.php?sno=1">가구</a></li>
+					{:gd_get('sno')=='3'}
+					<li><a href="../goods/populate.php?sno=1">조명</a></li>
+					{:gd_get('sno')=='4'}
+					<li><a href="../goods/populate.php?sno=1">키친</a></li>
+					{:gd_get('sno')=='5'}
+					<li><a href="../goods/populate.php?sno=1">소품</a></li>
+					{:gd_get('sno')=='6'}
+					<li><a href="../goods/populate.php?sno=1">티&기타</a></li>
+					{/}			
+				</ul>
+				<ul class="navi_category">{=includeFile('add/best_category.html')}</ul>
+			</div>
+			<div class="head_2 goods_list_head_2">
+				<div class="le_swiper_cate">
+					<ul class="swiper-wrapper category_top">{=includeFile('add/best_category.html')}</ul>
+				</div>
+			</div>
+			<!--{ : gCurrentPageName == 'goods/goods_view' }-->
+			<div class="goods_view_navi">
+				<ul>
+					<!--{ @ goodsCategoryList }-->
+					<!--{ ? .cateNm }-->
+					<li class="navi">
+						<div class="this">
+							<a href="../goods/goods_list.php?cateCd={?.index_==0}{=substr(goodsView['cateCd'],0,3)}{:.index_==1}{=substr(goodsView['cateCd'],0,6)}{:.index_==2}{=substr(goodsView['cateCd'],0,9)}{:.index_==3}{=substr(goodsView['cateCd'],0,12)}{/}">{=.cateNm}</a>
+							{*<div>
+								<!--{ @ .data }-->
+								<a href="./goods_list.php?cateCd={..key_}">{=..value_}</a>
+								<!--{ / }-->
+							</div>*}
+						</div>
+					</li>
+					<!--{ / }-->
+					<!--{ / }-->
+				</ul>
+			</div>
+			<!--{ : gCurrentPageName == 'goods/goods_search' }-->
+			<div class="goods_search_box">{=includeWidget("proc/_header_search.html",'mode','top')}</div>
+			<!--{ : gCurrentPageName == 'main/index' }-->
+			<div class="head_2">{=includeWidget("proc/category_all.html",'cateType','category','le_type','top')}</div>
+			<!--{ / }-->
+
+			<!-- 네비게이터 -->
+			<!--{ ? layout.current_page == 'y' && layout.page_name && gCurrentPageName != 'goods/goods_list'}-->
+			<div class="navi_g">
+				<ul>
+					<li>{=__('홈')}</li>
+					<!--{ ? gCurrentPageName == 'goods/goods_list' }-->
+					<li>{=dataCategoryPosition(cateCd,'</li>
+					<li>',cateType)}</li>
+					<!--{ : }-->
+					<li>{=layout.page_name}</li>
+					<!--{ / }-->
+				</ul>
+			</div>
+			<!--{ / }-->
+			<!--{ ? gCurrentPageName != 'main/index' && gCurrentPageName != 'goods/goods_search'}-->
+			<div class="sub_top">
+				<div class="sub_top_left">
+					<!--{ ? gd_get('bdId')=='selecterior' && gCurrentPageName == 'board/view' }-->
+					<a class="side_menu top_selecterior_menu"><span>{=__('메뉴')}</span></a>
+					<!--{ / }-->
+					<!--{ ? gReturnUrl }-->
+					<a href="{=gReturnUrl}" class="all_page_prev">{=__('이전')}</a>
+					<!--{ : }-->
+					<a href="{=gReferer}" class="all_page_prev js_bn_back">{=__('이전')}</a>
+					<!--{ / }-->
+				</div>
+				<h2><a href="#" class="js_page_reload ">{?gd_get('mypageFl')=='y'&&gd_get('bdId')=='goodsqa'}나의 상품 Q&A{:gCurrentPageName=='mypage/order_list' && gd_get('mode')=='cancel'}주문취소내역{:gCurrentPageName=='mypage/mileage'}{=gd_display_mileage_name()} 내역{:gCurrentPageName=='board/write'&&gd_get('bdId')=='goodsreview'}상품리뷰 작성하기{:gCurrentPageName=='board/write'&&gd_get('bdId')=='goodsqa'}상품 Q&A 작성하기{:}<!--{ ? gPageName }-->{=gPageName}<!--{:}-->{=layout.page_name}<!--{/}-->{/}</a></h2>
+				<!--{ ? (gCurrentPageName == 'board/list' || gCurrentPageName == 'mypage/mypage_qa' || gCurrentPageName == 'mypage/mypage_goods_qa' || gCurrentPageName == 'mypage/mypage_goods_review') && bdList.cfg.auth.write == 'y'}-->
+
+				<!--{ ? req.bdId=='goodsqa' || req.bdId=='goodsreview' || req.bdId=='qa' }-->
+				<!--{ : }-->
+				<div class="sub_top_right2"><a href="../board/write.php?bdId={req.bdId}&mypageFl={req.mypageFl}&goodsNo={goodsView.goodsNo}&gboard=r&noheader=y" data-toggle="modal" data-target="#popupBoard" class="board_btn">{=__('글쓰기')}</a></div>
+				<!--{ / }-->
+
+				<!--{ / }-->
+				<!--{ ? gCurrentPageName == 'board/view' }-->
+				{*<div class="sub_top_right2"><a href="../board/list.php?bdId={req.bdId}&mypageFl={req.mypageFl}" class="board_btn">{=__('목록가기')}</a></div>*}
+				<!--{ / }-->
+				<!--{ ? gCurrentPageName == 'board/plus_review_article' || gCurrentPageName == 'board/plus_review_photo' || gCurrentPageName == 'board/plus_review_goods' }-->
+				<div class="sub_top_right2 btn_plus_review_register"><a href="../board/plus_review_popup_write.php?mode=addPopup" class="ogl_reviewrite" data-toggle="modal" data-target="#popupBoard">{=__('리뷰등록')}</a></div>
+				<!--{ / }-->
+				<!--{ ? gd_get('bdId')=='magazine' || (gd_get('bdId')=='selecterior' && gCurrentPageName !== 'board/view') }-->
+				<div class="sub_top_right">
+					<ul class="right_menu">
+						<li><a class="top_search" href="../main/html.php?htmid=service/search.html"><span>{=__('검색')}</span></a></li>
+						<li>
+							<a href="../order/cart.php" class="cart"><span>=__('장바구니')}</span></a>
+							{?dataCartGoodsCnt()>0}<span class="cart_count">{=dataCartGoodsCnt()}</span>{/}
+						</li>
+					</ul>
+				</div>
+				<!--{ : gd_get('bdId')=='selecterior' && gCurrentPageName == 'board/view' }-->
+				<div class="sub_top_right">
+					<ul class="right_menu">
+						<li><a class="top_home" href="../main/index.php"><span>{=__('홈')}</span></a></li>
+					</ul>
+				</div>
+				<!--{ / }-->
+			</div>
+			<!--{ / }-->
+		</div>
+	</header>
+</div>
+<!-- //header_wrap -->
+<nav>
+	<div class="bg"></div>
+	<div class="left_close"></div>
+					
+	<div class="nav_login">
+		<ul>
+			<!--{ ? gd_is_login() === false }-->
+			<li><a href="../member/login.php">{=__('로그인')}</a></li>
+			<li><a href="../member/join_method.php">{=__('회원가입')}</a></li>
+			<!--{ : }-->
+			<li><a href="../mypage/index.php"><strong>{=gd_get_login_name()}</strong>님 {=__('마이페이지')}</a></li>
+
+			<li><a href="../member/logout.php">{=__('로그아웃')}</a></li>
+			<!--{ / }-->
+		</ul>
+	</div>
+	<div class="nav_board_box">
+		<ul class="board_cate">
+			<li><a href="../main/html.php?htmid=add/cs.html">{=__('고객센터')}</a></li>
+			<li><a href="../board/list.php?bdId=notice">{=__('공지사항')}</a></li>
+			<li><a href="../board/list.php?bdId=event">{=__('이벤트')}</a></li>
+			<li><a href="https://www.instagram.com/" target="_blank">{=__('인스타그램')}</a></li>
+		</ul>
+	</div>
+	<div class="nav_bg_box">
+		<div class="nav_box">
+			<div class="nav_iscroll_box">
+				<div class="nav_content_box">
+					<div class="nav_language">
+						{=includeWidget('proc/_global_select.html')}
+					</div>
+					<div class="nav_banner">
+					</div>
+					<div class="nav_category">
+						<div class="nav_tabmenu_box">							
+							<div class="prd_cate">
+								{*=includeWidget("proc/category_all.html",'cateType','category')*}
+								{=includeFile('add/category.html')}
+							</div>
+							<div class="add_cate">
+								<ul>
+									<li><a href="../goods/brand.php">브랜드<span>3,000여개의 프리미엄 브랜드 모음</span></a></li>
+									<li><a href="#none">홈 스타일링 상담<span>맞춤 인테리어 서비스</span></a></li>
+									<li><a href="../board/list.php?bdId=selecterior">셀렉테리어<span>공간 디자인 스타일링 서비스</span></a></li>
+
+									<li><a href="../board/list.php?bdId=magazine">매거진<span>아름다운 주말을 위한 매거진</span></a></li>
+									<li><a href="../board/list.php?bdId=lifestyle">라이프스타일<span>트렌디 라이프스타일 큐레이션</span></a></li>
+								</ul>
+							</div>
+							<div class="bn_list">
+								<h5>바로가기</h5>
+								<ul>
+									<!--{ @dataBanner('3147383427', true) }--><li><a href="{.bannerLink}" target="{.bannerTarget}"><img src="{.bannerImageUrl}" alt="{.bannerImageAlt}"/><span>{.bannerImageAlt}</span></a></li><!--{ / }-->			
+								</ul>
+							</div>
+						</div>		
+					</div>
+				</div>
+				<!-- //nav_content_box -->
+			</div>
+		</div>
+		<!-- //nav_box -->
+	</div>
+	<!-- //nav_bg_box -->
+</nav>
+<div id="le_filter_layer">
+	<div class="bg"></div>
+	<div class="btn_close"></div>
+	<div class="filter_bottom">
+		<span><a class="filter_init"><img src="../../img/filter_icon_reset.png" border="0" align="absmiddle" alt=""/>초기화</a></span>
+		<span><a class="filter_apply"><img src="../../img/filter_icon_apply.png" border="0" align="absmiddle" alt=""/>필터적용</a></span>
+	</div>
+
+	<div class="filter_box brand">
+		<div class="inner">
+			<h3>브랜드<span class="btn_fold"><img src="../../img/btn_fold.png" alt="브랜드"/></span></h3>
+			<div class="searchForm">
+				<input type="search" name="keyword" class="js_auto_focus" id="le_search_brand" placeholder="브랜드 검색" autocomplete="off"/>
+				<button type="submit" class="search_btn"><img src="../../img/icon_search.png" alt="{=__('검색')}"/></button>
+			</div>
+			<div class="list_box">
+
+				<ul class="barnd_search">
+					<!--{ @ search.brandSearchList }-->
+					<!--{ ?  .brandNm && .brandCnt }-->
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" id="brand_{.brandCd}" name="brand[]" value="{.brandCd}" <!--{ ?  is_array(search.brand) && in_array(.brandCd,search.brand) }--> checked='checked'   <!--{ / }-->  <!--{ ?  .disabledFl }--> disabled='disabled'<!--{ / }-->>
+							<label for="brand_{.brandCd}" class="<!--{ ?  is_array(search.brand) && in_array(.brandCd,search.brand) }--> on <!--{ / }-->">{.brandNm}<span>({.brandCnt})</span></label>
+						</div>
+					</li>
+					<!--{ / }-->
+					<!--{ / }-->
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div class="filter_box detail">
+		<div class="inner">
+			{*<h3>상품정보/혜택</h3>
+			<div class="list_box">
+				<ul class="info">
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_info1" value="y" id="goods_filter_info1">
+							<label for="goods_filter_info1">무료배송</label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_info2" value="y" id="goods_filter_info2">
+							<label for="goods_filter_info2">국내배송</label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_info3" value="y" id="goods_filter_info3">
+							<label for="goods_filter_info3">해외배송</label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_info4" value="y" id="goods_filter_info4">
+							<label for="goods_filter_info4">쿠폰있는 상품</label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_info5" value="y" id="goods_filter_info5">
+							<label for="goods_filter_info5">세일 상품</label>
+						</div>
+					</li>
+				</ul>
+			</div>*}
+<!--			<h3>브랜드</h3>
+			<div class="searchForm">
+				<input type="search" name="keyword" class="js_auto_focus" id="le_search_brand" placeholder="브랜드 검색" autocomplete="off"/>
+				<button type="submit" class="search_btn"><img src="../../img/filter_icon_search.png" alt="{=__('검색')}"/></button>
+			</div>-->
+			<!--<div class="list_box">
+				<ul>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_brand1" value="y" id="goods_filter_brand1">
+							<label for="goods_filter_brand1">브랜드1<span>(101)</span></label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_brand2" value="y" id="goods_filter_brand2">
+							<label for="goods_filter_brand2">브랜드2<span>(101)</span></label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_brand3" value="y" id="goods_filter_brand3">
+							<label for="goods_filter_brand3">브랜드3<span>(101)</span></label>
+						</div>
+					</li>
+					<li>
+						<div class="inp_chk">
+							<input type="checkbox" name="goods_filter_brand4" value="y" id="goods_filter_brand4">
+							<label for="goods_filter_brand4">브랜드4<span>(101)</span></label>
+						</div>
+					</li>
+				</ul>
+			</div>-->
+			<h3>가격대</h3>
+			<div class="list_box">
+				<ul class="price">
+					<li class="inp_chk">
+						<input type="checkbox" name="goodsFilterPrice[]" value="10" id="goods_filter_price1">
+						<label for="goods_filter_price1">10만원 이하</label>
+					</li>
+					<li class="inp_chk">
+						<input type="checkbox" name="goodsFilterPrice[]" value="30" id="goods_filter_price2">
+						<label for="goods_filter_price2">10만원 ~ 30만원</label>
+					</li>
+					<li class="inp_chk">
+						<input type="checkbox" name="goodsFilterPrice[]" value="50" id="goods_filter_price3">
+						<label for="goods_filter_price3">30만원 ~ 50만원</label>
+					</li>
+					<li class="inp_chk">
+						<input type="checkbox" name="goodsFilterPrice[]" value="100" id="goods_filter_price4">
+						<label for="goods_filter_price4">50만원 ~ 100만원</label>
+					</li>
+					<li class="inp_chk">
+						<input type="checkbox" name="goodsFilterPrice[]" value="and" id="goods_filter_price5">
+						<label for="goods_filter_price5">100만원 이상</label>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="container">
+	<div id="contents_wrap">

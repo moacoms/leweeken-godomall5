@@ -1,0 +1,178 @@
+{*** FAQ | service/faq_list.php ***}
+{ # header }
+{?req.isBest=='y'}
+<style>
+	#header_wrap, #footer, .board_search, .faq_cate, .faq_list .boardlist h3, .fixed_btn_top, .ft_fixed_bar { display:none !important; }
+	.faq_list .board_faq_box .board_faq li.data_row .faq_subject { position:relative; }
+	.faq_list .board_faq_box .board_faq li.data_row .faq_subject > span { color:#999; font-weight:400; font-size:12px; padding-right:10px; }
+	.faq_list .board_faq_box .board_faq li.data_row .faq_subject:after { content: ''; display: block; position: absolute; right: 20px; top: 0; width: 13px; height: 100%; background: url(../img/btn_fold.png) no-repeat center; background-size: 13px 7.5px; transform: rotate(180deg); -webkit-transform: rotate(180deg); -moz-transform: rotate(180deg); -ms-transform: rotate(180deg); -o-transform: rotate(180deg);}
+	.faq_list .board_faq_box .board_faq li.data_row .faq_subject.on:after { transform: rotate(0); -webkit-transform: rotate(0); -moz-transform: rotate(0); -ms-transform: rotate(0); -o-transform: rotate(0); }
+</style>
+{/}
+<div class="faq_list">
+	<div id="boardlist" class="boardlist">
+		<form name="frmList" id="frmList" action="faq_list.php" method="get">
+			<input type="hidden" name="searchField" value="all"/>
+			<input type="hidden" name="isBest" value="{req.isBest}"/>
+			<input type="hidden" name="category" value="{req.category}"/>
+			<div class="board_search">
+				<div class="search_input"><input type="search" name="searchWord" value="{=req.searchWord}" placeholder="{=__('검색어를 입력해 주세요')}"/></div>
+				<div class="search_btn"><button type="submit" class="faq_search_btn">{=__('검 색')}</button></div>
+			</div>
+		</form>
+		{*<div class="sel_box">
+			<div class="inp_sel">
+				<select name="category">
+					<!--{ @ faqCode }--><option value="{.key_}" <!--{ ? req.category == .key_ }-->selected<!--{/}-->>{=__(.value_)}</option><!--{/}-->
+				</select>
+			</div>
+		</div>*}
+		<div class="faq_cate">
+			<ul>
+				<!--{ @ faqCode }--><li{?req.category == .key_} class="selected"{/}><a href="/service/faq_list.php?category={.key_}">{=__(.value_)}</a></li><!--{/}-->
+			</ul>
+		</div>
+		<!--{ ? req.isBest == 'y'}-->
+		<h3>BEST FAQ</h3>
+		<!--{/}-->
+		<div class="board_faq_box">
+			<ul class="board_faq">
+				<!--{ ? faqList.data }-->
+				<!--{ @ faqList.data }-->
+				<li class="data_row"><div class="faq_subject js_link_subject" data-sno="{.sno}"><span>Q.</span> {.subject}</div></li>
+				<!--{/}-->
+				<!--{:}-->
+				<li class="data_row"><div class="no_data">{=__('검색결과가 없습니다.')}</div></li>
+				<!--{/}-->
+			</ul>
+		</div>
+		<!--{ ? faqList.totalCount > 10}-->
+		<div class="btn_box">
+			<button type="button" class="faq_more_btn js_more_btn" data-page="1">{=__('더보기')} (<span></span>/{faqList.totalCount})</button>
+		</div>
+		<!--{:}-->
+		{?req.isBest!=='y'}<div style="width:100%; height:53px; "></div>{/}
+		<!--{/}-->
+	</div>
+</div>
+{ # footer }
+<script>
+    $(document).ready(function () {
+        var totalCount = {faqList.totalCount};
+        var loaderImg = "<p class='faq_loader'><img src='\{=c.PATH_MOBILE_SKIN}js/slider/slick/ajax-loader.gif' class='js_ajax_loader'></p>";
+
+		$('.faq_more_btn > span').text($('.faq_list .board_faq_box .board_faq li.data_row').length);
+
+        $('.js_more_btn').bind('click', function () {
+            var thisObj = $(this);
+            var currentPage = thisObj.data('page') + 1;
+            params = $("#frmList").serialize() + '&page=' + currentPage;
+            $('.board_faq').append(loaderImg);
+            $.ajax({
+                method: "get",
+                url: "./faq_list.php",
+                data: params,
+                async: true,
+                dataType: 'json'
+            }).success(function (data) {
+                if (data == '') {
+                    alert("{=__('더 이상 FAQ가 없습니다.')}");
+                    return;
+                }
+                thisObj.data('page', currentPage);
+
+                $.each(data, function (key, val) {
+                    var faqRow = _.template($('#faq_row').html())(val);
+                    $('.board_faq').append(faqRow);
+                })
+				$('.js_link_subject').css('cursor','pointer');
+                $('.js_ajax_loader').remove();
+
+                if (parseInt(totalCount / 10) < currentPage) {
+                    $('.js_more_btn').hide();
+                }
+				$('.faq_more_btn > span').text($('.faq_list .board_faq_box .board_faq li.data_row').length);
+				
+				{?req.isBest=='y'}
+				$(top.document).find("#faqIframe").attr("height",document.body.clientHeight+'px');
+				{/}
+            }).error(function (e) {
+                alert(e.responseText);
+            });
+        });
+
+
+		$('body').on('click', '.js_link_subject', function () {
+
+			var thisObj = $(this);
+			var sno = thisObj.data('sno');
+
+
+			if (thisObj.closest('.data_row').find('.js_contents').length > 0) {
+				if(thisObj.closest('.data_row').find('.js_contents').is(':visible')){
+					thisObj.closest('.data_row').find('.js_contents').hide();
+					thisObj.removeClass('on');
+					{?req.isBest=='y'}
+					$(top.document).find("#faqIframe").attr("height",document.body.clientHeight+'px');
+					{/}
+				}
+				else {
+					thisObj.closest('.data_row').find('.js_contents').show();
+					thisObj.addClass('on');
+				}
+				return;
+			}
+			else {
+				thisObj.after(loaderImg);
+				thisObj.addClass('on');
+			}
+			$.ajax({
+				method: "get",
+				url: "./faq_list.php",
+				data: {mode: 'getAnswer', sno: sno},
+				async: true,
+				dataType: 'json'
+			}).success(function (data) {
+				var faqContents = _.template($('#faq_contents').html())(data);
+				thisObj.after(faqContents);
+				$('.js-smart-img').css('max-width', '100%');
+				$('.js_ajax_loader').remove();
+				{?req.isBest=='y'}
+				$(top.document).find("#faqIframe").attr("height",document.body.clientHeight+'px');
+				{/}
+			}).error(function (e) {
+				alert(e.responseText);
+			});
+
+		});
+
+		$('.js_link_subject').css('cursor','pointer');
+
+        $('select[name=category]').bind('change', function () {
+            self.location.href='faq_list.php?category='+$(this).val();
+        });
+		$('.le_board_list > li .board_title ').click(function(e){
+			if($(this).parent().hasClass('opened')){
+				$(this).parent().removeClass('opened');
+				$(this).parent().find('.board_cont').slideUp('fast');
+			} else {
+				$(this).parent().addClass('opened');
+				$(this).parent().find('.board_cont').slideDown('fast');
+			}
+		});
+    });
+</script>
+<script type="text/template" id="faq_contents">
+	<div class="faq_row_box js_contents">
+		<dl>
+			<dt><span class="icon_q">Q</span><%=questionContents%></dt>
+			<dd><span class="icon_a">A</span><%=answerContents%></dd>
+		</dl>
+	</div>
+</script>
+
+<script type="text/template" id="faq_row">
+	<li class="data_row">
+		<div class="faq_subject js_link_subject" data-sno="<%=sno%>"><span>Q.</span><%=subject%></div>
+	</li>
+</script>

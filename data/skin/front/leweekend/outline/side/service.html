@@ -1,0 +1,23 @@
+{*** 측면 고객센터 | mypage/index.php ***}
+<div class="sub_menu_box">
+    <h1>{=__('고객센터')}</h1>
+    <ul class="sub_menu">
+        <li>
+			<a href="../service/faq.php">{=__('자주 묻는 질문')}</a>
+            <ul class="sub_depth1">
+                <li><a href="../service/faq.php?category=03001001">{=__('주문/결제')}</a></li>
+                <li><a href="../service/faq.php?category=03001002">{=__('배송')}</a></li>
+                <li><a href="../service/faq.php?category=03001003">{=__('교환/반품/취소')}</a></li>
+                <li><a href="../service/faq.php?category=03001004">{=__('상품')}</a></li>
+                <li><a href="../service/faq.php?category=03001005">{=__('사이트이용/기타')}</a></li>
+            </ul>
+        </li>
+        <!--{?canQa}--><li><a href="../service/qa.php">1:1{=__('문의하기')}</a></li><!--{/}-->
+        <!--{?canNotice}--><li><a href="../service/notice.php">{=__('공지사항')}</a></li><!--{/}-->
+    </ul>
+</div>
+<!-- //sub_menu_box -->
+<script type="text/javascript">
+    // 메뉴 선택
+    //$('.sub_menu li > a[href*="' + document.location.pathname + '"]').addClass('active');
+</script>
